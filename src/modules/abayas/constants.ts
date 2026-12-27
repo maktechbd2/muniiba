@@ -1,7 +1,7 @@
 export const ABAYAS_ROUTES = {
   HOME: "/",
   ABAYAS: "/abayas",
-  PRODUCT_PREFIX: "/products/",
+  PRODUCT_PREFIX: "/abayas/",
 } as const;
 
 export const ABAYAS_IDS = {
