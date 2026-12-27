@@ -34,6 +34,16 @@ export interface AbayaSellerProfile {
   readonly shopHref: string;
 }
 
+export interface AbayaCustomerReview {
+  readonly id: string;
+  readonly author: string;
+  readonly timestampLabel: string;
+  readonly rating: number;
+  readonly comment: string;
+  readonly avatarSrc: string;
+  readonly avatarAlt: string;
+}
+
 export interface AbayaDetailProduct {
   readonly id: string;
   readonly slug: string;

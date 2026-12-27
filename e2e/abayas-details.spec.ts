@@ -109,6 +109,67 @@ test.describe("Abayas Details Page E2E workflows", () => {
 
     expect(pageErrors).toEqual([]);
   });
+
+  test("opens Customer Feedback review modal when clicking 4.9 (312) row with valid WebP avatars and responsive layout", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(FEATURED_DETAIL_PATH, { waitUntil: "networkidle" });
+
+    const ratingButton = page.getByRole("button", { name: /4\.9.*312/i });
+    expect(
+      await ratingButton.evaluate((el) => getComputedStyle(el).cursor)
+    ).toBe("pointer");
+
+    await ratingButton.click();
+
+    const reviewDialog = page.getByRole("dialog", {
+      name: "Customer Feedback",
+    });
+    await expect(reviewDialog).toBeVisible();
+    await expect(reviewDialog.locator("article")).toHaveCount(13);
+    await expect(reviewDialog.getByText("Darrell Steward")).toBeVisible();
+    await expect(reviewDialog.getByText("Brooklyn Simmons")).toBeVisible();
+
+    // Verify all reviewer avatar images loaded locally without broken images
+    const brokenAvatars = await reviewDialog.evaluate((dialogEl) => {
+      const imgs = Array.from(dialogEl.querySelectorAll("img"));
+      return imgs
+        .filter((img) => img.complete && img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"));
+    });
+    expect(brokenAvatars).toEqual([]);
+
+    // Verify zero horizontal overflow on mobile S (320px) while modal is open
+    await page.setViewportSize({ width: 320, height: 740 });
+    const mobileOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth
+    );
+    expect(mobileOverflow).toBe(true);
+
+    // Close via close button
+    const closeButton = reviewDialog.getByRole("button", {
+      name: "Close customer feedback",
+    });
+    expect(
+      await closeButton.evaluate((el) => getComputedStyle(el).cursor)
+    ).toBe("pointer");
+    await closeButton.click();
+    await expect(reviewDialog).toBeHidden();
+
+    // Re-open and close via Escape
+    await ratingButton.click();
+    await expect(reviewDialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(reviewDialog).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+  });
 });
 
 test.describe("Abayas Details Page responsive layout across all 7 breakpoints", () => {

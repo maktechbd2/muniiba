@@ -20,15 +20,19 @@ import {
   ABAYA_DETAILS_IDS,
   ABAYA_DETAILS_ROUTES,
 } from "../constants";
+import { ABAYA_CUSTOMER_REVIEWS } from "../data";
 import { useAbayaGallery } from "../hooks/useAbayaGallery";
 import { useAbayaPurchaseOptions } from "../hooks/useAbayaPurchaseOptions";
 import { useAbayasDetailsBag } from "../hooks/useAbayasDetailsBag";
+import { useReviewModal } from "../hooks/useReviewModal";
 import { useSellerMessageModal } from "../hooks/useSellerMessageModal";
 import type { AbayaDetailProduct } from "../types";
+import { buildStarIndices } from "../utils";
 import { AbayaGallery } from "./AbayaGallery";
 import { AbayaGarmentSpecs } from "./AbayaGarmentSpecs";
 import { AbayaPurchaseControls } from "./AbayaPurchaseControls";
 import { AbayaRecommendationShelf } from "./AbayaRecommendationShelf";
+import { AbayaReviewModal } from "./AbayaReviewModal";
 import { AbayaSellerCard } from "./AbayaSellerCard";
 import { SellerMessageModal } from "./SellerMessageModal";
 
@@ -61,6 +65,8 @@ interface AbayaProductSummaryProps {
   readonly ratingCountLabel: string;
   readonly starCount: number;
   readonly description: string;
+  readonly isReviewsOpen: boolean;
+  readonly onOpenReviews: () => void;
 }
 
 function AbayaProductSummary({
@@ -70,31 +76,36 @@ function AbayaProductSummary({
   ratingCountLabel,
   starCount,
   description,
+  isReviewsOpen,
+  onOpenReviews,
 }: AbayaProductSummaryProps) {
-  const starIndices = Array.from({ length: starCount }, (_, index) => index);
+  const starIndices = buildStarIndices(starCount);
 
   return (
     <div className="flex flex-col gap-[16px]">
       <div className="flex flex-col gap-[10px]">
         <div className="flex flex-col gap-[4px]">
-          <div className="flex items-center gap-[4px]">
-            <div
-              className="flex items-center gap-[2px]"
-              aria-label={`Rated ${ratingValue} out of ${starCount}`}
-            >
+          <button
+            type="button"
+            onClick={onOpenReviews}
+            aria-haspopup="dialog"
+            aria-expanded={isReviewsOpen}
+            aria-label={`View customer feedback: rated ${ratingValue} out of ${starCount} ${ratingCountLabel}`}
+            className="group inline-flex w-fit cursor-pointer items-center gap-[4px] rounded-[4px] py-[2px] text-left transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f3d33]"
+          >
+            <span className="flex items-center gap-[2px]" aria-hidden="true">
               {starIndices.map((starIndex) => (
                 <Star
                   key={starIndex}
-                  aria-hidden="true"
                   className="size-[12px] shrink-0 fill-[#f59e0b] text-[#f59e0b] sm:size-[13px]"
                 />
               ))}
-            </div>
-            <p className="font-[family-name:var(--font-inter)] text-[12px] font-normal leading-[16px]">
+            </span>
+            <span className="font-[family-name:var(--font-inter)] text-[12px] font-normal leading-[16px] group-hover:underline">
               <span className="text-[#6a7282]">{ratingValue} </span>
               <span className="text-[#191919]">{ratingCountLabel}</span>
-            </p>
-          </div>
+            </span>
+          </button>
 
           <h1
             className="font-[family-name:var(--font-fraunces)] text-[24px] font-semibold leading-[1.2] text-[#1e2621] sm:text-[26px] xl:text-[28px]"
@@ -159,6 +170,7 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
   const bag = useAbayasDetailsBag();
   const mobileNav = useAbayasMobileNav();
   const messageModal = useSellerMessageModal();
+  const reviewModal = useReviewModal();
 
   const breadcrumbItems = buildAbayaDetailBreadcrumbs(product.title);
 
@@ -242,6 +254,8 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
                 ratingCountLabel={product.ratingCountLabel}
                 starCount={product.starCount}
                 description={product.description}
+                isReviewsOpen={reviewModal.isOpen}
+                onOpenReviews={reviewModal.open}
               />
 
               <AbayaGarmentSpecs specifications={product.specifications} />
@@ -291,6 +305,12 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
       </main>
 
       <LandingFooter />
+
+      <AbayaReviewModal
+        isOpen={reviewModal.isOpen}
+        reviews={ABAYA_CUSTOMER_REVIEWS}
+        onClose={reviewModal.close}
+      />
 
       <SellerMessageModal
         isOpen={messageModal.isOpen}

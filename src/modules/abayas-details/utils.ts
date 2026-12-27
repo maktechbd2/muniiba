@@ -15,6 +15,11 @@ import {
 } from "./data";
 import type { AbayaDetailProduct } from "./types";
 
+export function buildStarIndices(starCount: number): readonly number[] {
+  const safeCount = Math.max(ABAYA_DETAILS_COUNTS.EMPTY_COUNT, starCount);
+  return Array.from({ length: safeCount }, (_, index) => index);
+}
+
 export function clampAbayaQuantity(value: number): number {
   if (value < ABAYA_DETAILS_COUNTS.MIN_QUANTITY) {
     return ABAYA_DETAILS_COUNTS.MIN_QUANTITY;

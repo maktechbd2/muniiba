@@ -12,6 +12,12 @@ export const ABAYA_DETAILS_ASSETS = {
   GALLERY_THUMB_3: "/assets/abayas-details/gallery-thumb-3.webp",
   GALLERY_THUMB_4: "/assets/abayas-details/gallery-thumb-4.webp",
   SELLER_AMINA: "/assets/abayas-details/seller-amina.webp",
+  REVIEWER_DARRELL: "/assets/abayas-details/reviewers/darrell.webp",
+  REVIEWER_BROOKLYN: "/assets/abayas-details/reviewers/brooklyn.webp",
+  REVIEWER_KATHRYN: "/assets/abayas-details/reviewers/kathryn.webp",
+  REVIEWER_GUY: "/assets/abayas-details/reviewers/guy.webp",
+  REVIEWER_ROBERT: "/assets/abayas-details/reviewers/robert.webp",
+  REVIEWER_ESTHER: "/assets/abayas-details/reviewers/esther.webp",
 } as const;
 
 export const ABAYA_DETAILS_IDS = {
@@ -23,6 +29,8 @@ export const ABAYA_DETAILS_IDS = {
   YOU_MIGHT_ALSO_LIKE_HEADING: "you-might-also-like-heading",
   MESSAGE_TEXTAREA: "seller-message-textarea",
   MESSAGE_ERROR: "seller-message-error",
+  REVIEW_MODAL_HEADING: "customer-feedback-modal-heading",
+  REVIEW_MODAL_BACKDROP: "review-modal-backdrop",
 } as const;
 
 export const ABAYA_DETAILS_COUNTS = {
@@ -33,6 +41,9 @@ export const ABAYA_DETAILS_COUNTS = {
   COLOR_OPTIONS: 6,
   SIZE_OPTIONS: 6,
   STAR_COUNT: 5,
+  REVIEW_COUNT: 13,
+  REVIEW_ESTHER_REPEAT_COUNT: 8,
+  REVIEW_AVATAR_SIZE: 48,
   RECOMMENDATION_CARDS: 5,
   MIN_QUANTITY: 1,
   MAX_QUANTITY: 10,
@@ -107,6 +118,9 @@ export const ABAYA_DETAILS_COPY = {
   BAG_TOAST_PREFIX: "Added",
   BAG_TOAST_SUFFIX: "to your bag",
   DISMISS_TOAST_ARIA: "Dismiss notification",
+  REVIEW_MODAL_HEADING: "Customer Feedback",
+  REVIEW_MODAL_CLOSE_ARIA: "Close customer feedback",
+  REVIEW_TIMESTAMP_SEPARATOR: "•",
 } as const;
 
 export const ABAYA_DETAILS_SEO = {

@@ -7,6 +7,7 @@ import {
 } from "./constants";
 import type {
   AbayaColorOption,
+  AbayaCustomerReview,
   AbayaGalleryImage,
   AbayaGarmentSpec,
   AbayaSellerProfile,
@@ -127,3 +128,75 @@ export const YOU_MIGHT_ALSO_LIKE_PRODUCTS = ABAYAS_CATALOG_PRODUCTS.slice(
   ABAYA_DETAILS_COUNTS.RECOMMENDATION_CARDS +
     ABAYA_DETAILS_COUNTS.RECOMMENDATION_CARDS
 );
+
+const FEATURED_CUSTOMER_REVIEWS: readonly AbayaCustomerReview[] = [
+  {
+    id: "review-darrell-steward",
+    author: "Darrell Steward",
+    timestampLabel: "Just now",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "I absolutely love the quality of this abaya! The fabric feels so soft, and the design is even more beautiful in person. Definitely ordering again!",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_DARRELL,
+    avatarAlt: "Darrell Steward profile photo",
+  },
+  {
+    id: "review-brooklyn-simmons",
+    author: "Brooklyn Simmons",
+    timestampLabel: "2 mins ago",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "The hijab collection is amazing! Beautiful colors, premium fabric, and very comfortable to wear throughout the day.",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_BROOKLYN,
+    avatarAlt: "Brooklyn Simmons profile photo",
+  },
+  {
+    id: "review-kathryn-murphy",
+    author: "Kathryn Murphy",
+    timestampLabel: "21 mins ago",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "I ordered an occasion dress, and I'm beyond impressed. The fitting, detailing, and overall quality are just perfect!",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_KATHRYN,
+    avatarAlt: "Kathryn Murphy profile photo",
+  },
+  {
+    id: "review-guy-hawkins",
+    author: "Guy Hawkins",
+    timestampLabel: "1 hour ago",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "Finally found a store that understands modest fashion so well. The designs are elegant, modern, and incredibly comfortable.",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_GUY,
+    avatarAlt: "Guy Hawkins profile photo",
+  },
+  {
+    id: "review-robert-fox",
+    author: "Robert Fox",
+    timestampLabel: "1 day ago",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "My new abaya is absolutely gorgeous! The stitching is neat, the material is lightweight, and it fits perfectly.",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_ROBERT,
+    avatarAlt: "Robert Fox profile photo",
+  },
+];
+
+const REPEATED_ESTHER_REVIEWS: readonly AbayaCustomerReview[] = Array.from(
+  { length: ABAYA_DETAILS_COUNTS.REVIEW_ESTHER_REPEAT_COUNT },
+  (_, index): AbayaCustomerReview => ({
+    id: `review-esther-howard-${index + ABAYA_DETAILS_COUNTS.QUANTITY_STEP}`,
+    author: "Esther Howard",
+    timestampLabel: "1 day ago",
+    rating: ABAYA_DETAILS_COUNTS.STAR_COUNT,
+    comment:
+      "Great collection of modest wear! I especially love the variety of styles and colors. The shopping experience was smooth and easy.",
+    avatarSrc: ABAYA_DETAILS_ASSETS.REVIEWER_ESTHER,
+    avatarAlt: "Esther Howard profile photo",
+  })
+);
+
+export const ABAYA_CUSTOMER_REVIEWS: readonly AbayaCustomerReview[] = [
+  ...FEATURED_CUSTOMER_REVIEWS,
+  ...REPEATED_ESTHER_REVIEWS,
+];
