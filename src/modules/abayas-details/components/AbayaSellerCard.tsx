@@ -19,6 +19,7 @@ export function AbayaSellerCard({ seller }: AbayaSellerCardProps) {
             src={seller.avatarSrc}
             alt={seller.avatarAlt}
             fill
+            unoptimized
             sizes="80px"
             className="object-cover"
           />

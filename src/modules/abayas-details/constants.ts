@@ -6,12 +6,12 @@ export const ABAYA_DETAILS_ROUTES = {
 } as const;
 
 export const ABAYA_DETAILS_ASSETS = {
-  GALLERY_MAIN: "/assets/abayas-details/gallery-main.png",
-  GALLERY_THUMB_1: "/assets/abayas-details/gallery-thumb-1.png",
-  GALLERY_THUMB_2: "/assets/abayas-details/gallery-thumb-2.png",
-  GALLERY_THUMB_3: "/assets/abayas-details/gallery-thumb-3.png",
-  GALLERY_THUMB_4: "/assets/abayas-details/gallery-thumb-4.png",
-  SELLER_AMINA: "/assets/abayas-details/seller-amina.png",
+  GALLERY_MAIN: "/assets/abayas-details/gallery-main.webp",
+  GALLERY_THUMB_1: "/assets/abayas-details/gallery-thumb-1.webp",
+  GALLERY_THUMB_2: "/assets/abayas-details/gallery-thumb-2.webp",
+  GALLERY_THUMB_3: "/assets/abayas-details/gallery-thumb-3.webp",
+  GALLERY_THUMB_4: "/assets/abayas-details/gallery-thumb-4.webp",
+  SELLER_AMINA: "/assets/abayas-details/seller-amina.webp",
 } as const;
 
 export const ABAYA_DETAILS_IDS = {

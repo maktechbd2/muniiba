@@ -33,6 +33,7 @@ export function AbayaGallery({
           alt={activeImage.alt}
           fill
           priority
+          unoptimized
           sizes="(max-width: 1023px) 100vw, 50vw"
           className="object-cover transition-opacity duration-300"
         />
@@ -65,6 +66,7 @@ export function AbayaGallery({
                 src={thumb.src}
                 alt={thumb.alt}
                 fill
+                unoptimized
                 sizes="(max-width: 1023px) 25vw, 180px"
                 className="object-cover"
               />
