@@ -21,6 +21,7 @@ export interface LandingHeaderProps {
   readonly isMobileMenuOpen: boolean;
   readonly categories: readonly LandingNavCategory[];
   readonly activeCategorySlug: string | null;
+  readonly categoryLinks?: Readonly<Record<string, string>>;
   readonly onDraftQueryChange: (value: string) => void;
   readonly onSubmitSearch: () => void;
   readonly onToggleMobileMenu: () => void;
@@ -130,6 +131,7 @@ interface MobileNavDrawerProps {
   readonly isOpen: boolean;
   readonly categories: readonly LandingNavCategory[];
   readonly activeCategorySlug: string | null;
+  readonly categoryLinks?: Readonly<Record<string, string>>;
   readonly onClose: () => void;
   readonly onSelectCategory: (slug: string) => void;
 }
@@ -138,6 +140,7 @@ function MobileNavDrawer({
   isOpen,
   categories,
   activeCategorySlug,
+  categoryLinks,
   onClose,
   onSelectCategory,
 }: MobileNavDrawerProps) {
@@ -203,17 +206,34 @@ function MobileNavDrawer({
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => {
               const isSelected = activeCategorySlug === category.slug;
+              const linkHref = categoryLinks?.[category.slug];
+              const mobileClasses = `cursor-pointer rounded-[6px] px-3 py-1.5 font-[family-name:var(--font-manrope)] text-[14px] font-medium transition-colors ${
+                isSelected
+                  ? "bg-[#5e7563] text-white"
+                  : "bg-[#f7f4ed] text-[#1e2621] hover:bg-[#eff1ef]"
+              }`;
+
+              if (linkHref) {
+                return (
+                  <Link
+                    key={category.id}
+                    href={linkHref}
+                    onClick={onClose}
+                    aria-current={isSelected ? "page" : undefined}
+                    className={mobileClasses}
+                  >
+                    {category.label}
+                  </Link>
+                );
+              }
+
               return (
                 <button
                   key={category.id}
                   type="button"
                   onClick={() => handleCategoryClick(category.slug)}
                   aria-pressed={isSelected}
-                  className={`cursor-pointer rounded-[6px] px-3 py-1.5 font-[family-name:var(--font-manrope)] text-[14px] font-medium transition-colors ${
-                    isSelected
-                      ? "bg-[#5e7563] text-white"
-                      : "bg-[#f7f4ed] text-[#1e2621] hover:bg-[#eff1ef]"
-                  }`}
+                  className={mobileClasses}
                 >
                   {category.label}
                 </button>
@@ -233,6 +253,7 @@ export function LandingHeader({
   isMobileMenuOpen,
   categories,
   activeCategorySlug,
+  categoryLinks,
   onDraftQueryChange,
   onSubmitSearch,
   onToggleMobileMenu,
@@ -320,6 +341,7 @@ export function LandingHeader({
         isOpen={isMobileMenuOpen}
         categories={categories}
         activeCategorySlug={activeCategorySlug}
+        categoryLinks={categoryLinks}
         onClose={onCloseMobileMenu}
         onSelectCategory={onSelectCategory}
       />

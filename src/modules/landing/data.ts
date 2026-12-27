@@ -169,7 +169,7 @@ export const CATEGORY_CAROUSEL_ITEMS: readonly LandingCategoryTile[] = [
     slug: "abayas",
     pieceCount: 142,
     imageSrc: LANDING_ASSETS.CATEGORY_ABAYAS,
-    href: `${LANDING_ROUTES.CATEGORY_PREFIX}abayas`,
+    href: LANDING_ROUTES.ABAYAS,
   },
   {
     id: "tile-dresses",
@@ -269,7 +269,7 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
 ];
 
 export const FOOTER_SHOP_PRIMARY_LINKS: readonly LandingFooterLink[] = [
-  { label: "Abayas", href: `${LANDING_ROUTES.CATEGORY_PREFIX}abayas` },
+  { label: "Abayas", href: LANDING_ROUTES.ABAYAS },
   { label: "Hijabs", href: `${LANDING_ROUTES.CATEGORY_PREFIX}hijabs` },
   { label: "Skirts", href: `${LANDING_ROUTES.CATEGORY_PREFIX}skirts` },
   { label: "Workwear", href: `${LANDING_ROUTES.CATEGORY_PREFIX}workwear` },

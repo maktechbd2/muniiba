@@ -51,6 +51,12 @@ describe("LandingPage integration", () => {
       name: HEADER_COPY.CATEGORY_NAV_ARIA,
     });
     for (const category of NAV_CATEGORIES) {
+      if (category.slug === "abayas") {
+        expect(
+          within(categoryNav).getByRole("link", { name: category.label })
+        ).toHaveAttribute("href", "/abayas");
+        continue;
+      }
       expect(
         within(categoryNav).getByRole("button", { name: category.label })
       ).toBeInTheDocument();

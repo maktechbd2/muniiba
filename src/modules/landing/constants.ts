@@ -8,6 +8,7 @@ export const LANDING_ROUTES = {
   CART: "/cart",
   STORY: "/products?collection=story",
   SELLERS: "/sellers",
+  ABAYAS: "/abayas",
   CATEGORY_PREFIX: "/categories/",
   PRODUCT_PREFIX: "/products/",
 } as const;

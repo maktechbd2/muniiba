@@ -1,7 +1,11 @@
 "use client";
 
 import { X } from "lucide-react";
-import { A11Y_COPY, PRODUCT_SECTION_COPY } from "../constants";
+import {
+  A11Y_COPY,
+  LANDING_ROUTES,
+  PRODUCT_SECTION_COPY,
+} from "../constants";
 import {
   CATEGORY_CAROUSEL_ITEMS,
   DEFAULT_WISHLISTED_IDS,
@@ -105,6 +109,10 @@ function BagNotificationToast({
   );
 }
 
+const LANDING_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
+  abayas: LANDING_ROUTES.ABAYAS,
+};
+
 export function LandingPage() {
   const search = useLandingSearch();
   const catalog = useFilteredLandingCatalog(
@@ -139,6 +147,7 @@ export function LandingPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
+          categoryLinks={LANDING_NAV_CATEGORY_LINKS}
           onDraftQueryChange={search.setDraftQuery}
           onSubmitSearch={search.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
@@ -148,6 +157,7 @@ export function LandingPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
+          categoryLinks={LANDING_NAV_CATEGORY_LINKS}
           onSelectCategory={search.toggleCategory}
         />
       </header>
