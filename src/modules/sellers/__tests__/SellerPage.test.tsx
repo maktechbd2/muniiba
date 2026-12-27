@@ -17,6 +17,14 @@ describe("SellerPage integration", () => {
     ).toHaveAttribute("href", `#${SELLERS_PAGE_IDS.MAIN_CONTENT}`);
 
     expect(
+      screen.getByRole("navigation", { name: "Breadcrumb" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "href",
+      "/"
+    );
+
+    expect(
       screen.getByRole("heading", { level: 1, name: SELLERS_PAGE_COPY.HEADING })
     ).toBeInTheDocument();
     expect(screen.getByText(SELLERS_PAGE_COPY.SUBTITLE)).toBeInTheDocument();

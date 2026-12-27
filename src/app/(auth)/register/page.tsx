@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignUpScreen } from "@/modules/auth";
+import { Breadcrumb } from "@/shared/ui";
 
 export const metadata: Metadata = {
   title: "Sign Up",
@@ -7,6 +8,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const REGISTER_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Create Account" },
+] as const;
+
 export default function RegisterPage() {
-  return <SignUpScreen />;
+  return (
+    <div className="flex w-full max-w-[440px] flex-col gap-3">
+      <Breadcrumb items={REGISTER_BREADCRUMBS} />
+      <SignUpScreen />
+    </div>
+  );
 }

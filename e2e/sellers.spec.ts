@@ -32,6 +32,12 @@ test.describe("Seller Page E2E workflows", () => {
     await expect(
       page.locator("#discover-sellers-directory article")
     ).toHaveCount(12);
+
+    // Breadcrumb navigates cleanly back to Home
+    const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+    await expect(breadcrumb).toBeVisible();
+    await breadcrumb.getByRole("link", { name: "Home" }).click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test("renders Figma 81:6799 12-card grid, toggles follow state, and filters cleanly", async ({
@@ -55,8 +61,15 @@ test.describe("Seller Page E2E workflows", () => {
     const cards = page.locator("main article");
     await expect(cards).toHaveCount(12);
 
-    // Follow / Following toggle on first seller card
+    // Follow / Following toggle on first seller card + pointer cursor verification
     const firstFollowButton = cards.first().getByRole("button");
+    const firstSellerLink = cards.first().getByRole("link").first();
+    expect(
+      await firstFollowButton.evaluate((el) => getComputedStyle(el).cursor)
+    ).toBe("pointer");
+    expect(
+      await firstSellerLink.evaluate((el) => getComputedStyle(el).cursor)
+    ).toBe("pointer");
     await expect(firstFollowButton).toHaveAttribute("aria-pressed", "false");
     await expect(firstFollowButton).toContainText("Follow");
 

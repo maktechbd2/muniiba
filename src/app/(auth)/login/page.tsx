@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LoginScreen } from "@/modules/auth";
+import { Breadcrumb } from "@/shared/ui";
 
 export const metadata: Metadata = {
   title: "Log In",
@@ -7,6 +8,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const LOGIN_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Log In" },
+] as const;
+
 export default function LoginPage() {
-  return <LoginScreen />;
+  return (
+    <div className="flex w-full max-w-[440px] flex-col gap-3">
+      <Breadcrumb items={LOGIN_BREADCRUMBS} />
+      <LoginScreen />
+    </div>
+  );
 }

@@ -52,7 +52,7 @@ export function SellerCard({
       <div className="flex flex-col gap-[10px]">
         <Link
           href={seller.href}
-          className="relative block aspect-[345/207] w-full overflow-hidden rounded-t-[4px] bg-[#d9d9d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563] focus-visible:ring-offset-2"
+          className="relative block aspect-[345/207] w-full cursor-pointer overflow-hidden rounded-t-[4px] bg-[#d9d9d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563] focus-visible:ring-offset-2"
         >
           <Image
             src={seller.imageSrc}
@@ -66,7 +66,7 @@ export function SellerCard({
         <div className="flex flex-col gap-[6px]">
           <Link
             href={seller.href}
-            className="w-fit rounded-xs font-[family-name:var(--font-manrope)] text-[20px] font-medium leading-normal text-[#171717] transition-colors hover:text-[#5e7563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563] focus-visible:ring-offset-2 xl:text-[24px]"
+            className="w-fit cursor-pointer rounded-xs font-[family-name:var(--font-manrope)] text-[20px] font-medium leading-normal text-[#171717] transition-colors hover:text-[#5e7563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563] focus-visible:ring-offset-2 xl:text-[24px]"
           >
             {seller.name}
           </Link>

@@ -1,10 +1,12 @@
 "use client";
 
+import { Breadcrumb, type BreadcrumbItem } from "@/shared/ui";
 import {
   SELLERS_FRAUNCES_STYLE,
   SELLERS_PAGE_COPY,
   SELLERS_PAGE_COUNTS,
   SELLERS_PAGE_IDS,
+  SELLERS_PAGE_ROUTES,
 } from "../constants";
 import type { SellerDirectoryEntry } from "../types";
 import { buildActiveSellerFilterSummary } from "../utils";
@@ -67,9 +69,32 @@ function EmptySellersState({
   );
 }
 
-function SellerDirectoryHeader() {
+function buildSellerBreadcrumbs(
+  activeCategoryLabel: string | null,
+  onClearFilters: () => void
+): readonly BreadcrumbItem[] {
+  if (!activeCategoryLabel) {
+    return [
+      { label: SELLERS_PAGE_COPY.BREADCRUMB_HOME, href: SELLERS_PAGE_ROUTES.HOME },
+      { label: SELLERS_PAGE_COPY.HEADING },
+    ];
+  }
+
+  return [
+    { label: SELLERS_PAGE_COPY.BREADCRUMB_HOME, href: SELLERS_PAGE_ROUTES.HOME },
+    { label: SELLERS_PAGE_COPY.HEADING, onClick: onClearFilters },
+    { label: activeCategoryLabel },
+  ];
+}
+
+function SellerDirectoryHeader({
+  breadcrumbs,
+}: {
+  readonly breadcrumbs: readonly BreadcrumbItem[];
+}) {
   return (
     <div className="flex flex-col gap-[12px] sm:gap-[16px]">
+      <Breadcrumb items={breadcrumbs} />
       <h1
         id={SELLERS_PAGE_IDS.HEADING}
         className="font-[family-name:var(--font-fraunces)] text-[32px] font-semibold leading-tight text-[#1e2621] sm:text-[40px] xl:text-[48px] xl:leading-normal"
@@ -98,15 +123,19 @@ export function SellerDirectoryGrid({
     submittedQuery,
     activeCategoryLabel
   );
+  const breadcrumbs = buildSellerBreadcrumbs(
+    activeCategoryLabel,
+    onClearFilters
+  );
 
   return (
     <section
       id={SELLERS_PAGE_IDS.DIRECTORY_SECTION}
       aria-labelledby={SELLERS_PAGE_IDS.HEADING}
-      className="mx-auto flex w-full max-w-[1536px] flex-col gap-[28px] px-4 pt-[36px] pb-[64px] sm:px-6 sm:pt-[48px] md:pb-[88px] xl:gap-[40px] xl:px-10 xl:pt-[64px] xl:pb-[116px] 2xl:px-0"
+      className="mx-auto flex w-full max-w-[1536px] flex-col gap-[28px] px-4 pt-[28px] pb-[64px] sm:px-6 sm:pt-[36px] md:pb-[88px] xl:gap-[40px] xl:px-10 xl:pt-[48px] xl:pb-[116px] 2xl:px-0"
       data-node-id="81:6993"
     >
-      <SellerDirectoryHeader />
+      <SellerDirectoryHeader breadcrumbs={breadcrumbs} />
 
       {hasActiveFilter && (
         <ActiveSellerFilterBanner

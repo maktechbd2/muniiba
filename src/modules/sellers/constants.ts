@@ -11,6 +11,7 @@ export const SELLERS_PAGE_COUNTS = {
 } as const;
 
 export const SELLERS_PAGE_ROUTES = {
+  HOME: "/",
   SELLER_DETAIL_PREFIX: "/products?view=sellers&seller=",
 } as const;
 
@@ -48,6 +49,7 @@ export const SELLERS_PAGE_COPY = {
   PAGE_DESCRIPTION:
     "Meet the independent sellers bringing curated new and pre-loved modest fashion to Labiso.",
   SKIP_TO_CONTENT: "Skip to main content",
+  BREADCRUMB_HOME: "Home",
   HEADING: "Discover Sellers",
   SUBTITLE: "Meet the independent sellers bringing unique styles to Labiso.",
   DEFAULT_SELLER_NAME: "The Modern Closet",
