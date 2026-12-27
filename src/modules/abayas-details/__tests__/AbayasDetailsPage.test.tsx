@@ -44,7 +44,7 @@ describe("AbayasDetailsPage integration", () => {
 
     expect(
       screen.getByRole("link", { name: ABAYA_DETAILS_COPY.VIEW_SHOP_CTA })
-    ).toHaveAttribute("href", ABAYA_DETAILS_ROUTES.SELLERS);
+    ).toHaveAttribute("href", ABAYA_DETAILS_ROUTES.SHOP_PREVIEW);
 
     const moreSection = document.getElementById(
       ABAYA_DETAILS_IDS.MORE_FROM_SELLER

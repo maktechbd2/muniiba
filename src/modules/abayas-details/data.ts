@@ -97,7 +97,7 @@ export const ABAYA_SELLER_PROFILE: AbayaSellerProfile = {
   itemsSoldLabel: ABAYA_DETAILS_COPY.SELLER_SOLD,
   rating: ABAYA_DETAILS_COPY.SELLER_RATING,
   reviewsLabel: ABAYA_DETAILS_COPY.SELLER_REVIEWS,
-  shopHref: ABAYA_DETAILS_ROUTES.SELLERS,
+  shopHref: ABAYA_DETAILS_ROUTES.SHOP_PREVIEW,
 };
 
 export const ABAYA_DETAIL_COLORS: readonly AbayaColorOption[] = [

@@ -2,6 +2,7 @@ export const ABAYA_DETAILS_ROUTES = {
   HOME: "/",
   ABAYAS: "/abayas",
   SELLERS: "/sellers",
+  SHOP_PREVIEW: "/shop-preview",
   CHECKOUT: "/checkout",
 } as const;
 
