@@ -237,7 +237,7 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
     pieceCount: 38,
     city: "London",
     imageSrc: LANDING_ASSETS.SELLER_CLOSET,
-    href: `${LANDING_ROUTES.SELLERS}&seller=the-modern-closet-1`,
+    href: `${LANDING_ROUTES.SELLERS}?seller=the-modern-closet-1`,
   },
   {
     id: "seller-2",
@@ -246,7 +246,7 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
     pieceCount: 38,
     city: "London",
     imageSrc: LANDING_ASSETS.SELLER_CLOSET,
-    href: `${LANDING_ROUTES.SELLERS}&seller=the-modern-closet-2`,
+    href: `${LANDING_ROUTES.SELLERS}?seller=the-modern-closet-2`,
   },
   {
     id: "seller-3",
@@ -255,7 +255,7 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
     pieceCount: 38,
     city: "London",
     imageSrc: LANDING_ASSETS.SELLER_CLOSET,
-    href: `${LANDING_ROUTES.SELLERS}&seller=the-modern-closet-3`,
+    href: `${LANDING_ROUTES.SELLERS}?seller=the-modern-closet-3`,
   },
   {
     id: "seller-4",
@@ -264,7 +264,7 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
     pieceCount: 38,
     city: "London",
     imageSrc: LANDING_ASSETS.SELLER_CLOSET,
-    href: `${LANDING_ROUTES.SELLERS}&seller=the-modern-closet-4`,
+    href: `${LANDING_ROUTES.SELLERS}?seller=the-modern-closet-4`,
   },
 ];
 
