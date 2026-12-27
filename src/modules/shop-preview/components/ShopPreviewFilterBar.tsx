@@ -16,6 +16,8 @@ import type {
 } from "../types";
 
 export interface ShopPreviewFilterBarProps {
+  readonly toolbarId?: string;
+  readonly regionAriaLabel?: string;
   readonly definitions: readonly ShopPreviewFilterDefinition[];
   readonly selections: ShopPreviewFilterSelections;
   readonly activeChips: readonly ShopPreviewActiveChip[];
@@ -76,6 +78,7 @@ function ShopFilterOptionRow({
 }
 
 interface ShopFilterDropdownProps {
+  readonly toolbarId: string;
   readonly definition: ShopPreviewFilterDefinition;
   readonly selectedOptions: readonly string[];
   readonly isOpen: boolean;
@@ -84,6 +87,7 @@ interface ShopFilterDropdownProps {
 }
 
 function ShopFilterDropdown({
+  toolbarId,
   definition,
   selectedOptions,
   isOpen,
@@ -91,7 +95,7 @@ function ShopFilterDropdown({
   onToggleOption,
 }: ShopFilterDropdownProps) {
   const hasSelection = selectedOptions.length > SHOP_PREVIEW_COUNTS.EMPTY_COUNT;
-  const listboxId = `shop-filter-listbox-${definition.key}`;
+  const listboxId = `${toolbarId}-listbox-${definition.key}`;
 
   return (
     <div className="relative">
@@ -199,6 +203,8 @@ function ShopActiveChipsRow({
 }
 
 export function ShopPreviewFilterBar({
+  toolbarId = SHOP_PREVIEW_IDS.FILTER_TOOLBAR,
+  regionAriaLabel = SHOP_PREVIEW_COPY.FILTERS_REGION_ARIA,
   definitions,
   selections,
   activeChips,
@@ -213,16 +219,17 @@ export function ShopPreviewFilterBar({
 }: ShopPreviewFilterBarProps) {
   return (
     <div
-      id={SHOP_PREVIEW_IDS.FILTER_TOOLBAR}
+      id={toolbarId}
       ref={toolbarRef}
       role="region"
-      aria-label={SHOP_PREVIEW_COPY.FILTERS_REGION_ARIA}
+      aria-label={regionAriaLabel}
       className="flex flex-col gap-[20px] sm:gap-[24px]"
     >
       <div className="flex flex-wrap items-center gap-[10px]">
         {definitions.map((definition) => (
           <ShopFilterDropdown
             key={definition.key}
+            toolbarId={toolbarId}
             definition={definition}
             selectedOptions={selections[definition.key]}
             isOpen={openDropdownKey === definition.key}

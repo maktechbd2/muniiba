@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { X } from "lucide-react";
-import { AbayasProductCard } from "@/modules/abayas/components/AbayasProductCard";
 import { useAbayasMobileNav } from "@/modules/abayas/hooks/useAbayasMobileNav";
 import { useAbayasWishlist } from "@/modules/abayas/hooks/useAbayasWishlist";
 import { ABAYA_CUSTOMER_REVIEWS } from "@/modules/abayas-details/data";
@@ -17,24 +16,25 @@ import { NAV_CATEGORIES } from "@/modules/landing/data";
 import { Breadcrumb } from "@/shared/ui";
 import {
   SHOP_PREVIEW_COPY,
-  SHOP_PREVIEW_COUNTS,
   SHOP_PREVIEW_IDS,
   SHOP_PREVIEW_ROUTES,
   SHOP_PREVIEW_TABS,
 } from "../constants";
 import {
-  SHOP_PREVIEW_DEFAULT_LIKES,
-  SHOP_PREVIEW_FILTER_DEFINITIONS,
+  SHOP_PREVIEW_LIKED_PRODUCTS,
   SHOP_PREVIEW_PRODUCTS,
   SHOP_PREVIEW_PROFILE,
 } from "../data";
 import type { UseShopPreviewFiltersResult } from "../hooks/useShopPreviewFilters";
 import { useShopPreviewFilters } from "../hooks/useShopPreviewFilters";
 import { useShopPreviewFollow } from "../hooks/useShopPreviewFollow";
+import type { UseShopPreviewLikesResult } from "../hooks/useShopPreviewLikes";
+import { useShopPreviewLikes } from "../hooks/useShopPreviewLikes";
 import { useShopPreviewTabs } from "../hooks/useShopPreviewTabs";
-import type { ShopPreviewProduct, ShopPreviewTab } from "../types";
+import type { ShopPreviewTab } from "../types";
+import { ShopCatalogPanel } from "./ShopCatalogPanel";
 import { ShopMessageModal } from "./ShopMessageModal";
-import { ShopPreviewFilterBar } from "./ShopPreviewFilterBar";
+import { ShopPreviewLikesPanel } from "./ShopPreviewLikesPanel";
 import { ShopPreviewReviewsPanel } from "./ShopPreviewReviewsPanel";
 import { ShopPreviewTabs } from "./ShopPreviewTabs";
 import { ShopProfileHeader } from "./ShopProfileHeader";
@@ -54,61 +54,6 @@ const SHOP_BREADCRUMBS = [
   },
   { label: SHOP_PREVIEW_COPY.BREADCRUMB_SHOP_PREVIEW },
 ] as const;
-
-interface ShopProductGridProps {
-  readonly gridId: string;
-  readonly products: readonly ShopPreviewProduct[];
-  readonly isWishlisted: (productId: string) => boolean;
-  readonly onToggleWishlist: (productId: string) => void;
-  readonly onAddToBag: (productId: string, title: string) => void;
-  readonly onResetFilters?: () => void;
-}
-
-function ShopProductGrid({
-  gridId,
-  products,
-  isWishlisted,
-  onToggleWishlist,
-  onAddToBag,
-  onResetFilters,
-}: ShopProductGridProps) {
-  if (products.length === SHOP_PREVIEW_COUNTS.EMPTY_COUNT && onResetFilters) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-4 rounded-[8px] border border-[#e4e7e9] bg-[#fefdfc] px-6 py-16 text-center">
-        <p className="font-[family-name:var(--font-fraunces)] text-[22px] font-semibold text-[#1e2621]">
-          {SHOP_PREVIEW_COPY.EMPTY_STATE_TITLE}
-        </p>
-        <p className="max-w-[420px] font-[family-name:var(--font-manrope)] text-[15px] text-[#4c4d4a]">
-          {SHOP_PREVIEW_COPY.EMPTY_STATE_DESCRIPTION}
-        </p>
-        <button
-          type="button"
-          onClick={onResetFilters}
-          className="cursor-pointer rounded-[4px] bg-[#2f3d33] px-5 py-2.5 font-[family-name:var(--font-manrope)] text-[14px] font-medium text-white transition-colors hover:bg-[#1e2621]"
-        >
-          {SHOP_PREVIEW_COPY.EMPTY_STATE_RESET_CTA}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      id={gridId}
-      className="grid grid-cols-1 gap-x-[20px] gap-y-[36px] min-[425px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-y-[46px]"
-    >
-      {products.map((product) => (
-        <AbayasProductCard
-          key={product.id}
-          product={product}
-          isWishlisted={isWishlisted(product.id)}
-          onToggleWishlist={onToggleWishlist}
-          onAddToBag={onAddToBag}
-        />
-      ))}
-    </div>
-  );
-}
 
 interface ShopBagToastProps {
   readonly itemTitle: string | null;
@@ -144,8 +89,9 @@ function ShopBagToast({ itemTitle, onDismiss }: ShopBagToastProps) {
 
 interface ShopTabContentProps {
   readonly activeTab: ShopPreviewTab;
-  readonly filters: UseShopPreviewFiltersResult;
-  readonly likedProducts: readonly ShopPreviewProduct[];
+  readonly shopFilters: UseShopPreviewFiltersResult;
+  readonly likesFilters: UseShopPreviewFiltersResult;
+  readonly likes: UseShopPreviewLikesResult;
   readonly isWishlisted: (productId: string) => boolean;
   readonly onToggleWishlist: (productId: string) => void;
   readonly onAddToBag: (productId: string, title: string) => void;
@@ -153,30 +99,21 @@ interface ShopTabContentProps {
 
 function ShopTabContent({
   activeTab,
-  filters,
-  likedProducts,
+  shopFilters,
+  likesFilters,
+  likes,
   isWishlisted,
   onToggleWishlist,
   onAddToBag,
 }: ShopTabContentProps) {
   if (activeTab === SHOP_PREVIEW_TABS.LIKES) {
     return (
-      <div
-        id={SHOP_PREVIEW_IDS.LIKES_PANEL}
-        role="tabpanel"
-        className="flex flex-col gap-[24px]"
-      >
-        <h2 className="font-[family-name:var(--font-fraunces)] text-[20px] font-semibold text-[#1e2621] sm:text-[22px]">
-          {SHOP_PREVIEW_COPY.LIKES_HEADING}
-        </h2>
-        <ShopProductGrid
-          gridId={SHOP_PREVIEW_IDS.LIKES_GRID}
-          products={likedProducts}
-          isWishlisted={isWishlisted}
-          onToggleWishlist={onToggleWishlist}
-          onAddToBag={onAddToBag}
-        />
-      </div>
+      <ShopPreviewLikesPanel
+        filters={likesFilters}
+        isLiked={likes.isLiked}
+        onToggleLike={likes.toggleLike}
+        onAddToBag={onAddToBag}
+      />
     );
   }
 
@@ -185,35 +122,22 @@ function ShopTabContent({
   }
 
   return (
-    <div role="tabpanel" className="flex flex-col gap-[32px] sm:gap-[42px]">
-      <ShopPreviewFilterBar
-        definitions={SHOP_PREVIEW_FILTER_DEFINITIONS}
-        selections={filters.selections}
-        activeChips={filters.activeChips}
-        openDropdownKey={filters.openDropdownKey}
-        submittedQuery={filters.submittedQuery}
-        hasActiveFilters={filters.hasActiveFilters}
-        toolbarRef={filters.toolbarRef}
-        onToggleDropdown={filters.toggleDropdown}
-        onToggleOption={filters.toggleOption}
-        onRemoveChip={filters.removeChip}
-        onClearAll={filters.clearAllFilters}
-      />
-
-      <ShopProductGrid
-        gridId={SHOP_PREVIEW_IDS.PRODUCTS_GRID}
-        products={filters.filteredProducts}
-        isWishlisted={isWishlisted}
-        onToggleWishlist={onToggleWishlist}
-        onAddToBag={onAddToBag}
-        onResetFilters={filters.clearAllFilters}
-      />
-    </div>
+    <ShopCatalogPanel
+      toolbarId={SHOP_PREVIEW_IDS.FILTER_TOOLBAR}
+      regionAriaLabel={SHOP_PREVIEW_COPY.FILTERS_REGION_ARIA}
+      gridId={SHOP_PREVIEW_IDS.PRODUCTS_GRID}
+      filters={shopFilters}
+      isWishlisted={isWishlisted}
+      onToggleWishlist={onToggleWishlist}
+      onAddToBag={onAddToBag}
+    />
   );
 }
 
 export function ShopPreviewPage() {
-  const filters = useShopPreviewFilters();
+  const shopFilters = useShopPreviewFilters(SHOP_PREVIEW_PRODUCTS);
+  const likesFilters = useShopPreviewFilters(SHOP_PREVIEW_LIKED_PRODUCTS);
+  const likes = useShopPreviewLikes(SHOP_PREVIEW_LIKED_PRODUCTS);
   const follow = useShopPreviewFollow(SHOP_PREVIEW_PROFILE.initialFollowers);
   const tabs = useShopPreviewTabs();
   const wishlist = useAbayasWishlist();
@@ -221,14 +145,8 @@ export function ShopPreviewPage() {
   const mobileNav = useAbayasMobileNav();
   const messageModal = useSellerMessageModal();
 
-  const likedProducts = useMemo(() => {
-    const wishlistedItems = SHOP_PREVIEW_PRODUCTS.filter((item) =>
-      wishlist.isWishlisted(item.id)
-    );
-    return wishlistedItems.length > SHOP_PREVIEW_COUNTS.EMPTY_COUNT
-      ? wishlistedItems
-      : SHOP_PREVIEW_DEFAULT_LIKES;
-  }, [wishlist]);
+  const activeSearchFilters =
+    tabs.activeTab === SHOP_PREVIEW_TABS.LIKES ? likesFilters : shopFilters;
 
   const handleCardAddToBag = useCallback(
     (_productId: string, title: string) => {
@@ -257,15 +175,15 @@ export function ShopPreviewPage() {
       <header className="sticky top-0 z-40 w-full bg-white shadow-[0_1px_0_rgba(30,38,33,0.06)]">
         <AnnouncementBar />
         <LandingHeader
-          draftQuery={filters.draftQuery}
+          draftQuery={activeSearchFilters.draftQuery}
           wishlistCount={wishlist.wishlistCount}
           bagCount={bag.bagCount}
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={SHOP_PREVIEW_COPY.ACTIVE_NAV_SLUG}
           categoryLinks={SHOP_NAV_CATEGORY_LINKS}
-          onDraftQueryChange={filters.setDraftQuery}
-          onSubmitSearch={filters.submitSearch}
+          onDraftQueryChange={activeSearchFilters.setDraftQuery}
+          onSubmitSearch={activeSearchFilters.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
           onCloseMobileMenu={mobileNav.close}
           onSelectCategory={handleNoopCategory}
@@ -308,8 +226,9 @@ export function ShopPreviewPage() {
 
             <ShopTabContent
               activeTab={tabs.activeTab}
-              filters={filters}
-              likedProducts={likedProducts}
+              shopFilters={shopFilters}
+              likesFilters={likesFilters}
+              likes={likes}
               isWishlisted={wishlist.isWishlisted}
               onToggleWishlist={wishlist.toggleWishlist}
               onAddToBag={handleCardAddToBag}

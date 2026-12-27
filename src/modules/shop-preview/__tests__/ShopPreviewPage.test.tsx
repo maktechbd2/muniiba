@@ -131,4 +131,77 @@ describe("ShopPreviewPage integration", () => {
       );
     }
   });
+
+  it("renders Figma 150:27201 Likes tab with 6 filter dropdowns, Supreme chip, and 20 pre-liked cards", () => {
+    render(<ShopPreviewPage />);
+
+    fireEvent.click(
+      screen.getByRole("tab", { name: SHOP_PREVIEW_COPY.TAB_LIKES })
+    );
+
+    const likesPanel = document.getElementById(SHOP_PREVIEW_IDS.LIKES_PANEL);
+    expect(likesPanel).not.toBeNull();
+    if (!likesPanel) {
+      return;
+    }
+
+    // 6 filter dropdowns + default Supreme chip + Clear ALL inside Likes tab
+    expect(
+      within(likesPanel).getByRole("button", { name: "Category" })
+    ).toBeInTheDocument();
+    expect(
+      within(likesPanel).getByRole("button", { name: "Brand" })
+    ).toBeInTheDocument();
+    expect(
+      within(likesPanel).getByRole("button", { name: "Price" })
+    ).toBeInTheDocument();
+    expect(
+      within(likesPanel).getByRole("button", { name: "Size" })
+    ).toBeInTheDocument();
+    expect(
+      within(likesPanel).getByRole("button", { name: "Color" })
+    ).toBeInTheDocument();
+    expect(
+      within(likesPanel).getByRole("button", { name: "Condition" })
+    ).toBeInTheDocument();
+    expect(within(likesPanel).getByText("Supreme")).toBeInTheDocument();
+
+    // 20 pre-liked cards with filled heart state (aria-pressed="true")
+    const likesGrid = document.getElementById(SHOP_PREVIEW_IDS.LIKES_GRID);
+    expect(likesGrid).not.toBeNull();
+    if (!likesGrid) {
+      return;
+    }
+    const cards = within(likesGrid).getAllByRole("article");
+    expect(cards).toHaveLength(SHOP_PREVIEW_COUNTS.PRODUCTS_TOTAL);
+
+    const firstCard = cards[0];
+    expect(firstCard).toBeDefined();
+    if (firstCard) {
+      const heartButton = within(firstCard).getByRole("button", {
+        name: /wishlist/i,
+      });
+      expect(heartButton).toHaveAttribute("aria-pressed", "true");
+      fireEvent.click(heartButton);
+      expect(heartButton).toHaveAttribute("aria-pressed", "false");
+    }
+
+    // Filter inside Likes tab by Category -> Handbags (4 items), then Clear ALL -> 20 items
+    fireEvent.click(
+      within(likesPanel).getByRole("button", { name: "Category" })
+    );
+    fireEvent.click(within(likesPanel).getByRole("option", { name: "Handbags" }));
+    expect(within(likesGrid).getAllByRole("article")).toHaveLength(
+      SHOP_PREVIEW_COUNTS.PRODUCT_ROWS
+    );
+
+    fireEvent.click(
+      within(likesPanel).getByRole("button", {
+        name: SHOP_PREVIEW_COPY.CLEAR_ALL_CTA,
+      })
+    );
+    expect(within(likesGrid).getAllByRole("article")).toHaveLength(
+      SHOP_PREVIEW_COUNTS.PRODUCTS_TOTAL
+    );
+  });
 });

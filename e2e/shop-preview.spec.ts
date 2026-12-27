@@ -128,6 +128,67 @@ test.describe("Shop Preview Page E2E workflows", () => {
 
     expect(pageErrors).toEqual([]);
   });
+
+  test("renders Figma 150:27201 Likes tab with 6 filters, Supreme chip, 20 pre-liked cards, heart toggle, and responsive zero-overflow layout", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(SHOP_PREVIEW_PATH, { waitUntil: "networkidle" });
+
+    const likesTab = page.getByRole("tab", { name: "Likes" });
+    await likesTab.click();
+    await expect(likesTab).toHaveAttribute("aria-selected", "true");
+
+    const likesPanel = page.locator("#shop-preview-likes-panel");
+    await expect(likesPanel).toBeVisible();
+    await expect(likesPanel.locator("#shop-preview-likes-grid article")).toHaveCount(
+      20
+    );
+
+    // Pre-liked filled heart state on first card + interactive toggle with cursor: pointer
+    const firstHeartButton = likesPanel
+      .locator("#shop-preview-likes-grid article")
+      .first()
+      .getByRole("button", { name: /wishlist/i });
+    expect(
+      await firstHeartButton.evaluate((el) => getComputedStyle(el).cursor)
+    ).toBe("pointer");
+    await expect(firstHeartButton).toHaveAttribute("aria-pressed", "true");
+    await firstHeartButton.click();
+    await expect(firstHeartButton).toHaveAttribute("aria-pressed", "false");
+
+    // Filter inside Likes tab by Category -> Jewelry (4 cards), then Clear ALL -> 20 cards
+    await likesPanel.getByRole("button", { name: "Category" }).click();
+    await likesPanel.getByRole("option", { name: "Jewelry" }).click();
+    await expect(likesPanel.locator("#shop-preview-likes-grid article")).toHaveCount(
+      4
+    );
+    await likesPanel.getByRole("button", { name: "Clear ALL" }).click();
+    await expect(likesPanel.locator("#shop-preview-likes-grid article")).toHaveCount(
+      20
+    );
+
+    // Responsive check on Mobile S (320px) while Likes tab is active
+    await page.setViewportSize({ width: 320, height: 740 });
+    const hasMobileOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+    );
+    expect(hasMobileOverflow).toBe(false);
+
+    const brokenImages = await page.evaluate(() => {
+      const imgs = Array.from(document.querySelectorAll("img"));
+      return imgs
+        .filter((img) => img.complete && img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"));
+    });
+    expect(brokenImages).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
 });
 
 test.describe("Shop Preview Page responsive layout across all 7 breakpoints", () => {

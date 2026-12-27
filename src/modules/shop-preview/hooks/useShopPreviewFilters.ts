@@ -38,7 +38,9 @@ export interface UseShopPreviewFiltersResult {
   readonly clearAllFilters: () => void;
 }
 
-export function useShopPreviewFilters(): UseShopPreviewFiltersResult {
+export function useShopPreviewFilters(
+  sourceProducts: readonly ShopPreviewProduct[] = SHOP_PREVIEW_PRODUCTS
+): UseShopPreviewFiltersResult {
   const [draftQuery, setDraftQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [selections, setSelections] = useState<ShopPreviewFilterSelections>(
@@ -120,13 +122,8 @@ export function useShopPreviewFilters(): UseShopPreviewFiltersResult {
   );
 
   const filteredProducts = useMemo(
-    () =>
-      filterShopPreviewProducts(
-        SHOP_PREVIEW_PRODUCTS,
-        selections,
-        submittedQuery
-      ),
-    [selections, submittedQuery]
+    () => filterShopPreviewProducts(sourceProducts, selections, submittedQuery),
+    [sourceProducts, selections, submittedQuery]
   );
 
   return {

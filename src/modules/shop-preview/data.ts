@@ -180,8 +180,8 @@ function buildShopPreviewProducts(): readonly ShopPreviewProduct[] {
 export const SHOP_PREVIEW_PRODUCTS: readonly ShopPreviewProduct[] =
   buildShopPreviewProducts();
 
-export const SHOP_PREVIEW_DEFAULT_LIKES: readonly ShopPreviewProduct[] =
-  SHOP_PREVIEW_PRODUCTS.slice(
-    SHOP_PREVIEW_COUNTS.EMPTY_COUNT,
-    SHOP_PREVIEW_COUNTS.DEFAULT_LIKES_COUNT
-  );
+export const SHOP_PREVIEW_LIKED_PRODUCTS: readonly ShopPreviewProduct[] =
+  SHOP_PREVIEW_PRODUCTS.map((product) => ({
+    ...product,
+    id: `liked-${product.slug}`,
+  }));
