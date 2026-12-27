@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
+import { LoginScreen } from "@/modules/auth";
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: "Log In",
+  description: "Log in to discover and shop pre-loved modest fashion.",
   robots: { index: false, follow: false },
 };
 
 export default function LoginPage() {
-  return (
-    <div>
-      <h1 className="text-xl font-semibold">Sign in to Muniiba</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Login form mounts here.
-      </p>
-    </div>
-  );
+  return <LoginScreen />;
 }
