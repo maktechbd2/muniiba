@@ -7,7 +7,9 @@ import { AUTH_ASSETS } from "../constants";
 
 export interface SignUpPasswordInputProps {
   id: string;
+  errorId?: string;
   placeholder: string;
+  maxLength: number;
   showLabel: string;
   hideLabel: string;
   registration: UseFormRegisterReturn;
@@ -19,7 +21,9 @@ export interface SignUpPasswordInputProps {
 
 export function SignUpPasswordInput({
   id,
+  errorId,
   placeholder,
+  maxLength,
   showLabel,
   hideLabel,
   registration,
@@ -37,7 +41,9 @@ export function SignUpPasswordInput({
         type={isVisible ? "text" : "password"}
         autoComplete="new-password"
         placeholder={placeholder}
+        maxLength={maxLength}
         aria-invalid={hasError}
+        aria-describedby={hasError ? errorId : undefined}
         disabled={disabled}
         className={cn(
           "h-12 w-full rounded-[8px] bg-[#f7f3e8] pl-3 pr-11 text-[14px] font-normal leading-normal text-[#1c1c15] outline-none transition-shadow placeholder:text-[#737972] focus-visible:ring-2 focus-visible:ring-[#465c4b]/40 disabled:cursor-not-allowed disabled:opacity-60",

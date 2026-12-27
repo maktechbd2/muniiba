@@ -1,6 +1,7 @@
 import { requestWithSchema } from "@/core/http/client-http";
 import { API_PATHS } from "@/core/http/paths";
 import { loginApiResponseSchema } from "./dto";
+import { SIGN_UP_MESSAGES } from "./sign-up-constants";
 import type { RegisterCredentialsPayload } from "./sign-up-types";
 import type { AuthenticatedUserDto } from "./types";
 
@@ -15,7 +16,7 @@ async function establishBrowserSession(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to establish browser session.");
+    throw new Error(SIGN_UP_MESSAGES.SESSION_SYNC_FAILED);
   }
 }
 

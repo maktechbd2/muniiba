@@ -5,7 +5,16 @@ export const SIGN_UP_VALIDATION = {
   MIN_FULL_NAME_LENGTH: 2,
   MAX_FULL_NAME_LENGTH: 120,
   MIN_PASSWORD_LENGTH: AUTH_VALIDATION.MIN_PASSWORD_LENGTH,
+  MAX_PASSWORD_LENGTH: AUTH_VALIDATION.MAX_PASSWORD_LENGTH,
   MAX_EMAIL_LENGTH: AUTH_VALIDATION.MAX_EMAIL_LENGTH,
+} as const;
+
+export const SIGN_UP_PATTERNS = {
+  HTML_TAGS: /<[^>]*>/g,
+  CONTROL_CHARS: /[\u0000-\u001F\u007F]/g,
+  MULTIPLE_SPACES: /\s+/g,
+  SAFE_INTERNAL_PATH_PREFIX: "/",
+  PROTOCOL_RELATIVE_PREFIX: "//",
 } as const;
 
 export const SIGN_UP_ROUTES = {
@@ -18,10 +27,15 @@ export const SIGN_UP_ROUTES = {
 export const SIGN_UP_ELEMENT_IDS = {
   HEADING: "sign-up-heading",
   FULL_NAME_INPUT: "sign-up-full-name",
+  FULL_NAME_ERROR: "sign-up-full-name-error",
   EMAIL_INPUT: "sign-up-email",
+  EMAIL_ERROR: "sign-up-email-error",
   PASSWORD_INPUT: "sign-up-password",
+  PASSWORD_ERROR: "sign-up-password-error",
   CONFIRM_PASSWORD_INPUT: "sign-up-confirm-password",
+  CONFIRM_PASSWORD_ERROR: "sign-up-confirm-password-error",
   ACCEPT_TERMS_INPUT: "sign-up-accept-terms",
+  ACCEPT_TERMS_ERROR: "sign-up-accept-terms-error",
 } as const;
 
 export const SIGN_UP_COPY = {
@@ -53,12 +67,15 @@ export const SIGN_UP_COPY = {
 export const SIGN_UP_MESSAGES = {
   FULL_NAME_REQUIRED: "Full name is required.",
   FULL_NAME_TOO_SHORT: `Full name must be at least ${SIGN_UP_VALIDATION.MIN_FULL_NAME_LENGTH} characters.`,
+  FULL_NAME_TOO_LONG: `Full name must be at most ${SIGN_UP_VALIDATION.MAX_FULL_NAME_LENGTH} characters.`,
   EMAIL_REQUIRED: "Email address is required.",
   EMAIL_INVALID: "Please enter a valid email address.",
   PASSWORD_REQUIRED: "Password is required.",
   PASSWORD_TOO_SHORT: `Password must be at least ${SIGN_UP_VALIDATION.MIN_PASSWORD_LENGTH} characters.`,
+  PASSWORD_TOO_LONG: `Password must be at most ${SIGN_UP_VALIDATION.MAX_PASSWORD_LENGTH} characters.`,
   CONFIRM_PASSWORD_REQUIRED: "Please confirm your password.",
   PASSWORDS_DO_NOT_MATCH: "Passwords do not match.",
   TERMS_REQUIRED: "You must agree to the Terms & Conditions and Privacy Policy.",
+  SESSION_SYNC_FAILED: "Failed to establish browser session.",
   GENERIC_ERROR: "Unable to create your account right now. Please try again.",
 } as const;

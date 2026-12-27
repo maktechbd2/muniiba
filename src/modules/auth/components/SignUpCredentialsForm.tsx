@@ -7,17 +7,23 @@ import type {
   UseFormRegisterReturn,
 } from "react-hook-form";
 import { cn } from "@/shared/utils/cn";
-import { SIGN_UP_COPY, SIGN_UP_ELEMENT_IDS } from "../sign-up-constants";
+import {
+  SIGN_UP_COPY,
+  SIGN_UP_ELEMENT_IDS,
+  SIGN_UP_VALIDATION,
+} from "../sign-up-constants";
 import type { SignUpFormValues } from "../sign-up-types";
 import { SignUpPasswordInput } from "./SignUpPasswordInput";
 import { SignUpTermsCheckbox } from "./SignUpTermsCheckbox";
 
 interface SignUpTextFieldProps {
   id: string;
+  errorId: string;
   label: string;
   type: "text" | "email";
   autoComplete: string;
   placeholder: string;
+  maxLength: number;
   registration: UseFormRegisterReturn;
   error?: string;
   disabled: boolean;
@@ -25,10 +31,12 @@ interface SignUpTextFieldProps {
 
 function SignUpTextField({
   id,
+  errorId,
   label,
   type,
   autoComplete,
   placeholder,
+  maxLength,
   registration,
   error,
   disabled,
@@ -46,7 +54,9 @@ function SignUpTextField({
         type={type}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        maxLength={maxLength}
         aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
         disabled={disabled}
         className={cn(
           "h-12 w-full rounded-[8px] bg-[#f7f3e8] px-3 text-[14px] font-normal leading-normal text-[#1c1c15] outline-none transition-shadow placeholder:text-[#737972] focus-visible:ring-2 focus-visible:ring-[#465c4b]/40 disabled:cursor-not-allowed disabled:opacity-60",
@@ -55,7 +65,7 @@ function SignUpTextField({
         {...registration}
       />
       {error ? (
-        <p role="alert" className="text-[12px] text-destructive">
+        <p id={errorId} role="alert" className="text-[12px] text-destructive">
           {error}
         </p>
       ) : null}
@@ -65,8 +75,10 @@ function SignUpTextField({
 
 interface SignUpPasswordFieldProps {
   id: string;
+  errorId: string;
   label: string;
   placeholder: string;
+  maxLength: number;
   showLabel: string;
   hideLabel: string;
   registration: UseFormRegisterReturn;
@@ -78,8 +90,10 @@ interface SignUpPasswordFieldProps {
 
 function SignUpPasswordField({
   id,
+  errorId,
   label,
   placeholder,
+  maxLength,
   showLabel,
   hideLabel,
   registration,
@@ -98,7 +112,9 @@ function SignUpPasswordField({
       </label>
       <SignUpPasswordInput
         id={id}
+        errorId={errorId}
         placeholder={placeholder}
+        maxLength={maxLength}
         showLabel={showLabel}
         hideLabel={hideLabel}
         registration={registration}
@@ -108,7 +124,7 @@ function SignUpPasswordField({
         onToggleVisibility={onToggleVisibility}
       />
       {error ? (
-        <p role="alert" className="text-[12px] text-destructive">
+        <p id={errorId} role="alert" className="text-[12px] text-destructive">
           {error}
         </p>
       ) : null}
@@ -185,10 +201,12 @@ export function SignUpCredentialsForm({
 
       <SignUpTextField
         id={SIGN_UP_ELEMENT_IDS.FULL_NAME_INPUT}
+        errorId={SIGN_UP_ELEMENT_IDS.FULL_NAME_ERROR}
         label={SIGN_UP_COPY.FULL_NAME_LABEL}
         type="text"
         autoComplete="name"
         placeholder={SIGN_UP_COPY.FULL_NAME_PLACEHOLDER}
+        maxLength={SIGN_UP_VALIDATION.MAX_FULL_NAME_LENGTH}
         registration={register("fullName")}
         error={fieldErrors.fullName?.message}
         disabled={isBusy}
@@ -196,10 +214,12 @@ export function SignUpCredentialsForm({
 
       <SignUpTextField
         id={SIGN_UP_ELEMENT_IDS.EMAIL_INPUT}
+        errorId={SIGN_UP_ELEMENT_IDS.EMAIL_ERROR}
         label={SIGN_UP_COPY.EMAIL_LABEL}
         type="email"
         autoComplete="email"
         placeholder={SIGN_UP_COPY.EMAIL_PLACEHOLDER}
+        maxLength={SIGN_UP_VALIDATION.MAX_EMAIL_LENGTH}
         registration={register("email")}
         error={fieldErrors.email?.message}
         disabled={isBusy}
@@ -207,8 +227,10 @@ export function SignUpCredentialsForm({
 
       <SignUpPasswordField
         id={SIGN_UP_ELEMENT_IDS.PASSWORD_INPUT}
+        errorId={SIGN_UP_ELEMENT_IDS.PASSWORD_ERROR}
         label={SIGN_UP_COPY.PASSWORD_LABEL}
         placeholder={SIGN_UP_COPY.PASSWORD_PLACEHOLDER}
+        maxLength={SIGN_UP_VALIDATION.MAX_PASSWORD_LENGTH}
         showLabel={SIGN_UP_COPY.SHOW_PASSWORD_LABEL}
         hideLabel={SIGN_UP_COPY.HIDE_PASSWORD_LABEL}
         registration={register("password")}
@@ -220,8 +242,10 @@ export function SignUpCredentialsForm({
 
       <SignUpPasswordField
         id={SIGN_UP_ELEMENT_IDS.CONFIRM_PASSWORD_INPUT}
+        errorId={SIGN_UP_ELEMENT_IDS.CONFIRM_PASSWORD_ERROR}
         label={SIGN_UP_COPY.CONFIRM_PASSWORD_LABEL}
         placeholder={SIGN_UP_COPY.CONFIRM_PASSWORD_PLACEHOLDER}
+        maxLength={SIGN_UP_VALIDATION.MAX_PASSWORD_LENGTH}
         showLabel={SIGN_UP_COPY.SHOW_CONFIRM_PASSWORD_LABEL}
         hideLabel={SIGN_UP_COPY.HIDE_CONFIRM_PASSWORD_LABEL}
         registration={register("confirmPassword")}

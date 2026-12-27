@@ -4,7 +4,11 @@ import { useCallback, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { SIGN_UP_MESSAGES, SIGN_UP_ROUTES } from "../sign-up-constants";
-import { signUpFormSchema, toRegisterPayload } from "../sign-up-dto";
+import {
+  resolveSafeSignUpRedirect,
+  signUpFormSchema,
+  toRegisterPayload,
+} from "../sign-up-dto";
 import type {
   SignUpFormValues,
   SignUpScreenCallbacks,
@@ -61,7 +65,7 @@ export function useSignUpForm({
 
       try {
         await onSubmitSignUp(toRegisterPayload(values));
-        onSuccessRedirect?.(redirectAfterSignUp);
+        onSuccessRedirect?.(resolveSafeSignUpRedirect(redirectAfterSignUp));
       } catch (error) {
         setServerError(extractSignUpErrorMessage(error));
       } finally {

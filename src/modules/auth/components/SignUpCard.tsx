@@ -58,7 +58,7 @@ function SignUpCardFooter() {
       </span>
       <Link
         href={SIGN_UP_ROUTES.LOGIN}
-        className="font-medium text-[#465c4b] underline decoration-1 [text-decoration-skip-ink:none] [text-underline-position:from-font] transition-opacity hover:opacity-80"
+        className="rounded-sm font-medium text-[#465c4b] underline decoration-1 [text-decoration-skip-ink:none] [text-underline-position:from-font] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465c4b]/40"
       >
         {SIGN_UP_COPY.LOG_IN_LINK}
       </Link>
