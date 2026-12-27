@@ -33,19 +33,19 @@ export const HERO_HIGHLIGHTS: readonly LandingHeroHighlight[] = [
     id: "highlight-discover",
     title: "Discover Unique Finds",
     description: "Explore one-of-a-kind pre-loved modest fashion.",
-    iconSrc: LANDING_ASSETS.HERO_VALUE_DISCOVER,
+    iconKey: "discover",
   },
   {
     id: "highlight-sell",
     title: "Sell Your Pieces",
     description: "Give your wardrobe items a new home.",
-    iconSrc: LANDING_ASSETS.HERO_VALUE_SELL,
+    iconKey: "sell",
   },
   {
     id: "highlight-purpose",
     title: "Fashion With Purpose",
     description: "Make more thoughtful use of existing clothing.",
-    iconSrc: LANDING_ASSETS.HERO_VALUE_PURPOSE,
+    iconKey: "purpose",
   },
 ];
 

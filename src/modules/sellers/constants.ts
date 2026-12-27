@@ -17,11 +17,6 @@ export const SELLERS_PAGE_ROUTES = {
 
 export const SELLERS_PAGE_ASSETS = {
   CLOSET_IMAGE: "/assets/landing/seller-closet.png",
-  FOLLOW_PLUS_ICON: "/assets/landing/icon-follow-plus.svg",
-} as const;
-
-export const SELLERS_PAGE_ICON_SIZES = {
-  FOLLOW_PLUS: 20,
 } as const;
 
 export const SELLERS_PAGE_PATTERNS = {

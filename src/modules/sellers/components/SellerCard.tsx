@@ -2,12 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import {
-  SELLERS_PAGE_ASSETS,
-  SELLERS_PAGE_COPY,
-  SELLERS_PAGE_ICON_SIZES,
-} from "../constants";
+import { Check, Plus } from "lucide-react";
+import { SELLERS_PAGE_COPY } from "../constants";
 import type { SellerDirectoryEntry } from "../types";
 import { formatSellerPiecesMeta } from "../utils";
 
@@ -26,18 +22,20 @@ function buildFollowAriaLabel(sellerName: string, isFollowing: boolean): string 
 
 function SellerCardFollowIcon({ isFollowing }: { readonly isFollowing: boolean }) {
   if (isFollowing) {
-    return <Check className="size-[18px] shrink-0" aria-hidden="true" />;
+    return (
+      <Check
+        aria-hidden="true"
+        strokeWidth={2}
+        className="size-[16px] shrink-0 sm:size-[18px]"
+      />
+    );
   }
 
   return (
-    <Image
-      src={SELLERS_PAGE_ASSETS.FOLLOW_PLUS_ICON}
-      alt=""
+    <Plus
       aria-hidden="true"
-      width={SELLERS_PAGE_ICON_SIZES.FOLLOW_PLUS}
-      height={SELLERS_PAGE_ICON_SIZES.FOLLOW_PLUS}
-      unoptimized
-      className="size-[20px] shrink-0"
+      strokeWidth={2}
+      className="size-[18px] shrink-0 sm:size-[20px]"
     />
   );
 }

@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Heart, ShoppingBag } from "lucide-react";
 import {
   FRAUNCES_VARIATION_STYLE,
-  LANDING_ASSETS,
-  LANDING_ICON_SIZES,
   PRODUCT_SECTION_COPY,
 } from "../constants";
 import type { LandingProductCard } from "../types";
@@ -52,18 +51,14 @@ export function ProductCard({
           aria-label={wishlistAriaLabel}
           className="absolute right-[16px] top-[16px] flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-white/95 p-[6px] shadow-xs backdrop-blur-[2.25px] transition-transform duration-200 hover:scale-110 active:scale-90"
         >
-          <Image
-            src={
-              isWishlisted
-                ? LANDING_ASSETS.ICON_HEART_FILLED
-                : LANDING_ASSETS.ICON_HEART_OUTLINE
-            }
-            alt=""
+          <Heart
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.SM}
-            height={LANDING_ICON_SIZES.SM}
-            unoptimized
-            className="size-[18px]"
+            strokeWidth={1.75}
+            className={`size-[16px] shrink-0 transition-colors sm:size-[18px] ${
+              isWishlisted
+                ? "fill-[#5e7563] text-[#5e7563]"
+                : "text-[#1e2621]"
+            }`}
           />
         </button>
 
@@ -73,23 +68,10 @@ export function ProductCard({
             onClick={() => onAddToBag(product.id, product.title)}
             className="group/bag flex w-full cursor-pointer items-center justify-center gap-[10px] rounded-[4px] border border-transparent bg-[#fefdfc] px-[16px] py-[8px] font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#1e2621] shadow-md transition-colors duration-200 hover:border-[#fefdfc] hover:bg-[#5e7563] hover:text-white xl:text-[16px]"
           >
-            <Image
-              src={LANDING_ASSETS.ICON_BAG_DARK}
-              alt=""
+            <ShoppingBag
               aria-hidden="true"
-              width={LANDING_ICON_SIZES.MD}
-              height={LANDING_ICON_SIZES.MD}
-              unoptimized
-              className="size-[20px] group-hover/bag:hidden"
-            />
-            <Image
-              src={LANDING_ASSETS.ICON_BAG_WHITE}
-              alt=""
-              aria-hidden="true"
-              width={LANDING_ICON_SIZES.MD}
-              height={LANDING_ICON_SIZES.MD}
-              unoptimized
-              className="hidden size-[20px] group-hover/bag:block"
+              strokeWidth={1.75}
+              className="size-[18px] shrink-0 sm:size-[20px]"
             />
             <span>{PRODUCT_SECTION_COPY.ADD_TO_BAG_CTA}</span>
           </button>

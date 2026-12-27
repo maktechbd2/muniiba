@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { Eye, EyeOff } from "lucide-react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { cn } from "@/shared/utils/cn";
-import { AUTH_ASSETS, AUTH_VALIDATION, LOGIN_COPY } from "../constants";
+import { AUTH_VALIDATION, LOGIN_COPY } from "../constants";
 
 export interface PasswordInputProps {
   id: string;
@@ -51,20 +51,21 @@ export function PasswordInput({
         aria-pressed={isVisible}
         disabled={disabled}
         onClick={onToggleVisibility}
-        className="absolute right-2 top-1/2 flex h-[37px] w-[32px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-md transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563]/40 disabled:cursor-not-allowed disabled:opacity-50"
+        className="absolute right-2 top-1/2 flex h-[37px] w-[32px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-[#434843] transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563]/40 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <Image
-          src={AUTH_ASSETS.EYE_ICON.SRC}
-          alt=""
-          width={AUTH_ASSETS.EYE_ICON.WIDTH}
-          height={AUTH_ASSETS.EYE_ICON.HEIGHT}
-          unoptimized
-          aria-hidden="true"
-          className={cn(
-            "shrink-0 transition-opacity",
-            isVisible ? "opacity-100" : "opacity-80"
-          )}
-        />
+        {isVisible ? (
+          <EyeOff
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="size-[18px] shrink-0 sm:size-[20px]"
+          />
+        ) : (
+          <Eye
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="size-[18px] shrink-0 opacity-85 sm:size-[20px]"
+          />
+        )}
       </button>
     </div>
   );

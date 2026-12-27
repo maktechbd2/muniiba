@@ -1,17 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Leaf, Repeat, Search } from "lucide-react";
 import {
   A11Y_COPY,
   FRAUNCES_VARIATION_STYLE,
   HERO_COPY,
   LANDING_ASSETS,
-  LANDING_ICON_SIZES,
   LANDING_ROUTES,
 } from "../constants";
-import type { LandingHeroHighlight } from "../types";
+import type {
+  LandingHeroHighlight,
+  LandingHeroHighlightIconKey,
+} from "../types";
 
 export interface HeroSectionProps {
   readonly highlights: readonly LandingHeroHighlight[];
+}
+
+function HeroHighlightIcon({
+  iconKey,
+}: {
+  readonly iconKey: LandingHeroHighlightIconKey;
+}) {
+  const iconClassName =
+    "size-[20px] shrink-0 text-[#5c6756] sm:size-[22px] xl:size-[24px]";
+
+  if (iconKey === "discover") {
+    return (
+      <Search
+        aria-hidden="true"
+        strokeWidth={1.6}
+        className={iconClassName}
+      />
+    );
+  }
+  if (iconKey === "sell") {
+    return (
+      <Repeat
+        aria-hidden="true"
+        strokeWidth={1.6}
+        className={iconClassName}
+      />
+    );
+  }
+  return (
+    <Leaf
+      aria-hidden="true"
+      strokeWidth={1.6}
+      className={iconClassName}
+    />
+  );
 }
 
 function HeroHighlightItem({
@@ -21,15 +59,7 @@ function HeroHighlightItem({
 }) {
   return (
     <div className="flex flex-col items-start gap-[10px]">
-      <Image
-        src={highlight.iconSrc}
-        alt=""
-        aria-hidden="true"
-        width={LANDING_ICON_SIZES.LG}
-        height={LANDING_ICON_SIZES.LG}
-        unoptimized
-        className="size-[24px] shrink-0"
-      />
+      <HeroHighlightIcon iconKey={highlight.iconKey} />
       <div className="flex flex-col gap-[4px]">
         <h3 className="font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#1a1a18] sm:text-[16px]">
           {highlight.title}

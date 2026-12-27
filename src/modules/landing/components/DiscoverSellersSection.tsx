@@ -2,11 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import {
   FRAUNCES_VARIATION_STYLE,
-  LANDING_ASSETS,
-  LANDING_ICON_SIZES,
   LANDING_ROUTES,
   SELLERS_SECTION_COPY,
 } from "../constants";
@@ -73,16 +71,16 @@ function SellerCardItem({
         }`}
       >
         {following ? (
-          <Check className="size-[18px] shrink-0" aria-hidden="true" />
-        ) : (
-          <Image
-            src={LANDING_ASSETS.ICON_FOLLOW_PLUS}
-            alt=""
+          <Check
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.MD}
-            height={LANDING_ICON_SIZES.MD}
-            unoptimized
-            className="size-[20px] shrink-0"
+            strokeWidth={2}
+            className="size-[16px] shrink-0 sm:size-[18px]"
+          />
+        ) : (
+          <Plus
+            aria-hidden="true"
+            strokeWidth={2}
+            className="size-[18px] shrink-0 sm:size-[20px]"
           />
         )}
         <span>

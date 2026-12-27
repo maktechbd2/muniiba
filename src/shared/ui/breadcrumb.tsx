@@ -90,7 +90,8 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               {!isFirst && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="size-3.5 shrink-0 text-[#86837d]"
+                  strokeWidth={1.75}
+                  className="size-3.5 shrink-0 text-[#86837d] sm:size-4"
                 />
               )}
               <BreadcrumbEntry item={item} isCurrent={isCurrent} />

@@ -8,11 +8,13 @@ export interface LandingNavCategory {
   readonly slug: string;
 }
 
+export type LandingHeroHighlightIconKey = "discover" | "sell" | "purpose";
+
 export interface LandingHeroHighlight {
   readonly id: string;
   readonly title: string;
   readonly description: string;
-  readonly iconSrc: string;
+  readonly iconKey: LandingHeroHighlightIconKey;
 }
 
 export interface LandingProductCard {

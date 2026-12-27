@@ -3,12 +3,11 @@
 import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
 import {
   HEADER_COPY,
   LANDING_ASSETS,
   LANDING_COUNTS,
-  LANDING_ICON_SIZES,
   LANDING_ROUTES,
   LANDING_SEARCH,
 } from "../constants";
@@ -89,15 +88,11 @@ function HeaderSearchBar({ value, onChange, onSubmit }: HeaderSearchBarProps) {
       <label htmlFor="landing-search-input" className="sr-only">
         {HEADER_COPY.SEARCH_LABEL}
       </label>
-      <span className="flex shrink-0 items-center pl-[13px]">
-        <Image
-          src={LANDING_ASSETS.ICON_SEARCH}
-          alt=""
+      <span className="flex shrink-0 items-center pl-[13px] text-[#202124]/60">
+        <Search
           aria-hidden="true"
-          width={LANDING_ICON_SIZES.MD}
-          height={LANDING_ICON_SIZES.MD}
-          unoptimized
-          className="size-[20px]"
+          strokeWidth={1.75}
+          className="size-[16px] shrink-0 sm:size-[18px] xl:size-[20px]"
         />
       </span>
       <input
@@ -262,16 +257,12 @@ export function LandingHeader({
             <Link
               href={LANDING_ROUTES.WISHLIST}
               aria-label={HEADER_COPY.WISHLIST_ARIA}
-              className="relative flex size-[30px] items-center justify-center transition-transform duration-200 hover:scale-110"
+              className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
             >
-              <Image
-                src={LANDING_ASSETS.ICON_HEADER_HEART}
-                alt=""
+              <Heart
                 aria-hidden="true"
-                width={LANDING_ICON_SIZES.HEADER_ACTION}
-                height={LANDING_ICON_SIZES.HEADER_ACTION}
-                unoptimized
-                className="size-[26px] sm:size-[30px]"
+                strokeWidth={1.75}
+                className="size-[22px] shrink-0 sm:size-[25px] xl:size-[27px]"
               />
               <CounterBadge count={wishlistCount} />
             </Link>
@@ -279,16 +270,12 @@ export function LandingHeader({
             <Link
               href={LANDING_ROUTES.CART}
               aria-label={HEADER_COPY.BAG_ARIA}
-              className="relative flex size-[30px] items-center justify-center transition-transform duration-200 hover:scale-110"
+              className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
             >
-              <Image
-                src={LANDING_ASSETS.ICON_HEADER_CART}
-                alt=""
+              <ShoppingCart
                 aria-hidden="true"
-                width={LANDING_ICON_SIZES.HEADER_ACTION}
-                height={LANDING_ICON_SIZES.HEADER_ACTION}
-                unoptimized
-                className="size-[26px] sm:size-[30px]"
+                strokeWidth={1.75}
+                className="size-[22px] shrink-0 sm:size-[25px] xl:size-[27px]"
               />
               <CounterBadge count={bagCount} />
             </Link>

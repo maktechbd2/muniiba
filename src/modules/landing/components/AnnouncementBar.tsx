@@ -1,11 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ANNOUNCEMENT_COPY,
-  LANDING_ASSETS,
-  LANDING_ICON_SIZES,
-  LANDING_ROUTES,
-} from "../constants";
+import { ArrowRight, Tag } from "lucide-react";
+import { ANNOUNCEMENT_COPY, LANDING_ROUTES } from "../constants";
 
 export function AnnouncementBar() {
   return (
@@ -15,14 +10,10 @@ export function AnnouncementBar() {
     >
       <div className="mx-auto flex max-w-[1536px] flex-wrap items-center justify-center gap-x-[8px] gap-y-1 text-center">
         <div className="flex items-center gap-[8px]">
-          <Image
-            src={LANDING_ASSETS.ANNOUNCEMENT_SPARKLES}
-            alt=""
+          <Tag
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.SM}
-            height={LANDING_ICON_SIZES.SM}
-            unoptimized
-            className="size-[18px] shrink-0"
+            strokeWidth={1.75}
+            className="size-[15px] shrink-0 text-[#eff1ef] sm:size-[18px]"
           />
           <p className="font-[family-name:var(--font-inter)] text-[13px] font-normal leading-normal text-[#eff1ef] sm:text-[14px]">
             {ANNOUNCEMENT_COPY.MESSAGE}
@@ -36,17 +27,13 @@ export function AnnouncementBar() {
 
         <Link
           href={LANDING_ROUTES.SELL}
-          className="group inline-flex items-center gap-[4px] font-[family-name:var(--font-manrope)] text-[13px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-90 sm:text-[14px]"
+          className="group inline-flex cursor-pointer items-center gap-[4px] font-[family-name:var(--font-manrope)] text-[13px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-90 sm:text-[14px]"
         >
           <span>{ANNOUNCEMENT_COPY.CTA}</span>
-          <Image
-            src={LANDING_ASSETS.ANNOUNCEMENT_ARROW}
-            alt=""
+          <ArrowRight
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.MD}
-            height={LANDING_ICON_SIZES.MD}
-            unoptimized
-            className="size-[20px] shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+            strokeWidth={1.75}
+            className="size-[16px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-[18px] md:size-[20px]"
           />
         </Link>
       </div>

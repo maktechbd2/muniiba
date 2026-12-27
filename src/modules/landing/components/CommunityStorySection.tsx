@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   FRAUNCES_VARIATION_STYLE,
   LANDING_ASSETS,
-  LANDING_ICON_SIZES,
   LANDING_ROUTES,
   STORY_COPY,
 } from "../constants";
@@ -33,17 +33,13 @@ export function CommunityStorySection() {
 
           <Link
             href={LANDING_ROUTES.STORY}
-            className="group inline-flex h-[46px] items-center justify-center gap-[10px] rounded-[8px] bg-[#5e7563] px-[20px] py-[10px] font-[family-name:var(--font-manrope)] text-[16px] font-medium leading-[1.5] text-white shadow-[9px_8px_20px_rgba(94,117,99,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4e6353]"
+            className="group inline-flex h-[46px] cursor-pointer items-center justify-center gap-[10px] rounded-[8px] bg-[#5e7563] px-[20px] py-[10px] font-[family-name:var(--font-manrope)] text-[16px] font-medium leading-[1.5] text-white shadow-[9px_8px_20px_rgba(94,117,99,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4e6353]"
           >
             <span>{STORY_COPY.CTA}</span>
-            <Image
-              src={LANDING_ASSETS.ICON_STORY_ARROW}
-              alt=""
+            <ArrowRight
               aria-hidden="true"
-              width={LANDING_ICON_SIZES.MD}
-              height={LANDING_ICON_SIZES.MD}
-              unoptimized
-              className="size-[20px] shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.75}
+              className="size-[18px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-[20px]"
             />
           </Link>
         </div>

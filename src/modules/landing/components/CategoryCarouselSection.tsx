@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   CATEGORY_SECTION_COPY,
   FRAUNCES_VARIATION_STYLE,
-  LANDING_ASSETS,
   LANDING_CAROUSEL,
-  LANDING_ICON_SIZES,
 } from "../constants";
 import type { LandingCategoryTile } from "../types";
 import { formatCategoryPieceCount } from "../utils";
@@ -68,15 +67,11 @@ function CategoryTileCard({
             </p>
           </div>
 
-          <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-white/10 p-[6px] backdrop-blur-[2.25px] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#5e7563]">
-            <Image
-              src={LANDING_ASSETS.ICON_CATEGORY_ARROW}
-              alt=""
+          <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-white/10 p-[6px] text-white backdrop-blur-[2.25px] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#5e7563]">
+            <ArrowUpRight
               aria-hidden="true"
-              width={LANDING_ICON_SIZES.SM}
-              height={LANDING_ICON_SIZES.SM}
-              unoptimized
-              className="size-[18px]"
+              strokeWidth={1.75}
+              className="size-[16px] shrink-0 sm:size-[18px]"
             />
           </span>
         </div>
@@ -134,16 +129,12 @@ export function CategoryCarouselSection({
           onClick={onPrev}
           disabled={!canGoPrev}
           aria-label={CATEGORY_SECTION_COPY.PREV_ARIA}
-          className="absolute -left-2 top-1/2 z-10 flex size-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#eff1ef] shadow-md transition-all duration-200 hover:bg-[#dfe5e0] disabled:cursor-not-allowed disabled:opacity-45 sm:-left-4 xl:-left-6 xl:size-[48px]"
+          className="absolute -left-2 top-1/2 z-10 flex size-[40px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#eff1ef] text-[#1e2621] shadow-md transition-all duration-200 hover:bg-[#dfe5e0] disabled:cursor-not-allowed disabled:opacity-45 sm:-left-4 sm:size-[44px] xl:-left-6 xl:size-[48px]"
         >
-          <Image
-            src={LANDING_ASSETS.ICON_CAROUSEL_PREV}
-            alt=""
+          <ArrowLeft
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.CAROUSEL_ARROW}
-            height={LANDING_ICON_SIZES.CAROUSEL_ARROW}
-            unoptimized
-            className="size-[36px] rotate-180 xl:size-[42px]"
+            strokeWidth={2}
+            className="size-[20px] shrink-0 sm:size-[22px] xl:size-[24px]"
           />
         </button>
 
@@ -152,16 +143,12 @@ export function CategoryCarouselSection({
           onClick={onNext}
           disabled={!canGoNext}
           aria-label={CATEGORY_SECTION_COPY.NEXT_ARIA}
-          className="absolute -right-2 top-1/2 z-10 flex size-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#5e7563] shadow-[0px_3px_4px_0px_rgba(0,0,0,0.25),inset_0px_4px_4px_0px_rgba(0,0,0,0.25)] transition-all duration-200 hover:bg-[#4e6353] disabled:cursor-not-allowed disabled:opacity-45 sm:-right-4 xl:-right-6 xl:size-[48px]"
+          className="absolute -right-2 top-1/2 z-10 flex size-[40px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#5e7563] text-white shadow-[0px_3px_4px_0px_rgba(0,0,0,0.25),inset_0px_4px_4px_0px_rgba(0,0,0,0.25)] transition-all duration-200 hover:bg-[#4e6353] disabled:cursor-not-allowed disabled:opacity-45 sm:-right-4 sm:size-[44px] xl:-right-6 xl:size-[48px]"
         >
-          <Image
-            src={LANDING_ASSETS.ICON_CAROUSEL_NEXT}
-            alt=""
+          <ArrowRight
             aria-hidden="true"
-            width={LANDING_ICON_SIZES.CAROUSEL_ARROW}
-            height={LANDING_ICON_SIZES.CAROUSEL_ARROW}
-            unoptimized
-            className="size-[36px] rotate-180 xl:size-[42px]"
+            strokeWidth={2}
+            className="size-[20px] shrink-0 sm:size-[22px] xl:size-[24px]"
           />
         </button>
       </div>
