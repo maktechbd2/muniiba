@@ -3,8 +3,8 @@
 import { useCallback, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { AUTH_ROUTES, LOGIN_MESSAGES } from "../constants";
-import { loginFormSchema } from "../dto";
+import { AUTH_ROUTES, AUTH_VALIDATION, LOGIN_MESSAGES } from "../constants";
+import { loginFormSchema, resolveSafeRedirectPath } from "../dto";
 import type {
   LoginFormValues,
   LoginScreenCallbacks,
@@ -12,7 +12,10 @@ import type {
 } from "../types";
 
 function extractErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message.trim().length > 0) {
+  if (
+    error instanceof Error &&
+    error.message.trim().length > AUTH_VALIDATION.EMPTY_LENGTH
+  ) {
     return error.message;
   }
   return LOGIN_MESSAGES.GENERIC_ERROR;
@@ -52,7 +55,7 @@ export function useLoginForm({
 
       try {
         await onSubmitCredentials(values);
-        onSuccessRedirect?.(redirectAfterLogin);
+        onSuccessRedirect?.(resolveSafeRedirectPath(redirectAfterLogin));
       } catch (error) {
         setServerError(extractErrorMessage(error));
       } finally {

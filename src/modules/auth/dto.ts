@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { ROLES } from "@/core/auth/rbac";
-import { AUTH_VALIDATION, LOGIN_MESSAGES } from "./constants";
+import { AUTH_ROUTES, AUTH_VALIDATION, LOGIN_MESSAGES } from "./constants";
+
+const SAFE_INTERNAL_PATH_PATTERN = /^\/(?!\/|\\)/;
 
 export const loginFormSchema = z.object({
   email: z
@@ -16,6 +18,10 @@ export const loginFormSchema = z.object({
     .min(
       AUTH_VALIDATION.MIN_PASSWORD_LENGTH,
       LOGIN_MESSAGES.PASSWORD_TOO_SHORT
+    )
+    .max(
+      AUTH_VALIDATION.MAX_PASSWORD_LENGTH,
+      LOGIN_MESSAGES.PASSWORD_TOO_LONG
     ),
 });
 
@@ -27,6 +33,19 @@ export const loginApiResponseSchema = z.object({
     role: z.enum(ROLES),
   }),
 });
+
+export function resolveSafeRedirectPath(
+  candidate: string | undefined
+): string {
+  if (!candidate) {
+    return AUTH_ROUTES.AFTER_LOGIN;
+  }
+  const trimmed = candidate.trim();
+  if (!SAFE_INTERNAL_PATH_PATTERN.test(trimmed)) {
+    return AUTH_ROUTES.AFTER_LOGIN;
+  }
+  return trimmed;
+}
 
 export type LoginFormDto = z.infer<typeof loginFormSchema>;
 export type LoginApiResponseDto = z.infer<typeof loginApiResponseSchema>;

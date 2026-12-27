@@ -55,7 +55,7 @@ function LoginCardFooter() {
       </span>
       <Link
         href={AUTH_ROUTES.REGISTER}
-        className="text-[13px] font-medium leading-[18px] text-[#465c4b] transition-colors hover:underline"
+        className="rounded-sm text-[13px] font-medium leading-[18px] text-[#465c4b] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563]/40"
       >
         {LOGIN_COPY.SIGN_UP}
       </Link>

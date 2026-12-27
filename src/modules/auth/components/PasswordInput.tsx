@@ -3,10 +3,11 @@
 import Image from "next/image";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { cn } from "@/shared/utils/cn";
-import { AUTH_ASSETS, LOGIN_COPY } from "../constants";
+import { AUTH_ASSETS, AUTH_VALIDATION, LOGIN_COPY } from "../constants";
 
 export interface PasswordInputProps {
   id: string;
+  errorId?: string;
   registration: UseFormRegisterReturn;
   isVisible: boolean;
   hasError: boolean;
@@ -16,6 +17,7 @@ export interface PasswordInputProps {
 
 export function PasswordInput({
   id,
+  errorId,
   registration,
   isVisible,
   hasError,
@@ -32,8 +34,10 @@ export function PasswordInput({
         id={id}
         type={isVisible ? "text" : "password"}
         autoComplete="current-password"
+        maxLength={AUTH_VALIDATION.MAX_PASSWORD_LENGTH}
         placeholder={LOGIN_COPY.PASSWORD_PLACEHOLDER}
         aria-invalid={hasError}
+        aria-describedby={hasError && errorId ? errorId : undefined}
         disabled={disabled}
         className={cn(
           "h-12 w-full rounded-[8px] bg-[#f7f3e8] pl-3 pr-11 text-[14px] font-normal leading-normal text-[#1c1c15] outline-none transition-shadow placeholder:text-[#737972] focus-visible:ring-2 focus-visible:ring-[#5e7563]/40 disabled:cursor-not-allowed disabled:opacity-60",

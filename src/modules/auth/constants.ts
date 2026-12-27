@@ -1,6 +1,8 @@
 export const AUTH_VALIDATION = {
+  EMPTY_LENGTH: 0,
   MIN_REQUIRED_LENGTH: 1,
   MIN_PASSWORD_LENGTH: 8,
+  MAX_PASSWORD_LENGTH: 128,
   MAX_EMAIL_LENGTH: 254,
 } as const;
 
@@ -13,7 +15,9 @@ export const AUTH_ROUTES = {
 export const LOGIN_ELEMENT_IDS = {
   HEADING: "login-heading",
   EMAIL_INPUT: "login-email",
+  EMAIL_ERROR: "login-email-error",
   PASSWORD_INPUT: "login-password",
+  PASSWORD_ERROR: "login-password-error",
 } as const;
 
 export const AUTH_ASSETS = {
@@ -74,6 +78,8 @@ export const LOGIN_MESSAGES = {
   EMAIL_INVALID: "Please enter a valid email address.",
   PASSWORD_REQUIRED: "Password is required.",
   PASSWORD_TOO_SHORT: `Password must be at least ${AUTH_VALIDATION.MIN_PASSWORD_LENGTH} characters.`,
+  PASSWORD_TOO_LONG: `Password must be at most ${AUTH_VALIDATION.MAX_PASSWORD_LENGTH} characters.`,
+  SESSION_SYNC_FAILED: "Failed to establish browser session.",
   GENERIC_ERROR: "Unable to log in right now. Please try again.",
 } as const;
 

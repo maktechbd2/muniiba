@@ -1,6 +1,7 @@
 import { publicEnv } from "@/core/config/env";
 import { requestWithSchema } from "@/core/http/client-http";
 import { API_PATHS } from "@/core/http/paths";
+import { LOGIN_MESSAGES } from "./constants";
 import { loginApiResponseSchema } from "./dto";
 import type {
   AuthenticatedUserDto,
@@ -17,7 +18,7 @@ async function syncBffSession(user: AuthenticatedUserDto): Promise<void> {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to establish browser session.");
+    throw new Error(LOGIN_MESSAGES.SESSION_SYNC_FAILED);
   }
 }
 
