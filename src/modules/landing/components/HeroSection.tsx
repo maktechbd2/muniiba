@@ -134,6 +134,7 @@ export function HeroSection({ highlights }: HeroSectionProps) {
               alt={HERO_COPY.IMAGE_ALT}
               fill
               priority
+              unoptimized
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-contain object-bottom"
             />

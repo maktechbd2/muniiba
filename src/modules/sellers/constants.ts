@@ -16,7 +16,7 @@ export const SELLERS_PAGE_ROUTES = {
 } as const;
 
 export const SELLERS_PAGE_ASSETS = {
-  CLOSET_IMAGE: "/assets/landing/seller-closet.png",
+  CLOSET_IMAGE: "/assets/landing/seller-closet.webp",
 } as const;
 
 export const SELLERS_PAGE_PATTERNS = {

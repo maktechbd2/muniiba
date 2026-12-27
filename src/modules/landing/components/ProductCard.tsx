@@ -35,6 +35,7 @@ export function ProductCard({
             src={product.imageSrc}
             alt={product.title}
             fill
+            unoptimized
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1280px) 33vw, 20vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />

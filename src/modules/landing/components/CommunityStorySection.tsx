@@ -49,6 +49,7 @@ export function CommunityStorySection() {
             src={LANDING_ASSETS.STORY_COMMUNITY}
             alt={STORY_COPY.IMAGE_ALT}
             fill
+            unoptimized
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
           />

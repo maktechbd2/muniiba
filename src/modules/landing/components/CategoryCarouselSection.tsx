@@ -41,6 +41,7 @@ function CategoryTileCard({
           src={item.imageSrc}
           alt={item.title}
           fill
+          unoptimized
           sizes="(max-width: 425px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
         />
