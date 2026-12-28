@@ -148,13 +148,6 @@ export function ShopPreviewPage() {
   const activeSearchFilters =
     tabs.activeTab === SHOP_PREVIEW_TABS.LIKES ? likesFilters : shopFilters;
 
-  const handleCardAddToBag = useCallback(
-    (_productId: string, title: string) => {
-      bag.addItemToBag(title);
-    },
-    [bag]
-  );
-
   const handleOpenReviewsTab = useCallback(() => {
     tabs.selectTab(SHOP_PREVIEW_TABS.REVIEWS);
   }, [tabs]);
@@ -231,7 +224,7 @@ export function ShopPreviewPage() {
               likes={likes}
               isWishlisted={wishlist.isWishlisted}
               onToggleWishlist={wishlist.toggleWishlist}
-              onAddToBag={handleCardAddToBag}
+              onAddToBag={bag.addToBag}
             />
           </div>
         </section>

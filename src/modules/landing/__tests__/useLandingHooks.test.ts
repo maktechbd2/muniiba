@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { useCartStore } from "@/modules/cart/cart-store";
 import { useWishlistStore } from "@/modules/customers/wishlist-store";
 import { LANDING_CAROUSEL } from "../constants";
 import { useCategoryCarousel } from "../hooks/useCategoryCarousel";
@@ -73,19 +74,20 @@ describe("useLandingWishlist", () => {
 
 describe("useLandingBag", () => {
   it("increments bag count, tracks quantities, and records the latest added item", () => {
+    useCartStore.setState({ items: [] });
     const { result } = renderHook(() => useLandingBag());
 
     expect(result.current.bagCount).toBe(0);
     expect(result.current.lastAddedItemTitle).toBeNull();
 
     act(() => {
-      result.current.addToBag("item-1", "Elegant Women's Dress");
+      result.current.addToBag("suggested-1", "Elegant Women's Dress");
     });
     expect(result.current.bagCount).toBe(1);
     expect(result.current.lastAddedItemTitle).toBe("Elegant Women's Dress");
 
     act(() => {
-      result.current.addToBag("item-1", "Elegant Women's Dress");
+      result.current.addToBag("suggested-1", "Elegant Women's Dress");
     });
     expect(result.current.bagCount).toBe(2);
 

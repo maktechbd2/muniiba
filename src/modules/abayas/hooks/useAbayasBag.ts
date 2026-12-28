@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ABAYAS_COUNTS, ABAYAS_TIMING } from "../constants";
+import { useCartBag } from "@/modules/cart/hooks/useCartBag";
+import { ABAYAS_TIMING } from "../constants";
 
 export interface AbayasBagState {
   readonly bagCount: number;
@@ -11,7 +12,7 @@ export interface AbayasBagState {
 }
 
 export function useAbayasBag(): AbayasBagState {
-  const [bagCount, setBagCount] = useState<number>(ABAYAS_COUNTS.EMPTY_COUNT);
+  const { bagCount, addProduct } = useCartBag();
   const [lastAddedItemTitle, setLastAddedItemTitle] = useState<string | null>(
     null
   );
@@ -30,8 +31,8 @@ export function useAbayasBag(): AbayasBagState {
   }, [clearPendingTimer]);
 
   const addToBag = useCallback(
-    (_productId: string, title: string) => {
-      setBagCount((current) => current + ABAYAS_COUNTS.INCREMENT_STEP);
+    (productId: string, title: string) => {
+      addProduct(productId);
       setLastAddedItemTitle(title);
       clearPendingTimer();
       dismissTimerRef.current = setTimeout(() => {
@@ -39,7 +40,7 @@ export function useAbayasBag(): AbayasBagState {
         dismissTimerRef.current = null;
       }, ABAYAS_TIMING.BAG_TOAST_DURATION_MS);
     },
-    [clearPendingTimer]
+    [addProduct, clearPendingTimer]
   );
 
   useEffect(() => clearPendingTimer, [clearPendingTimer]);

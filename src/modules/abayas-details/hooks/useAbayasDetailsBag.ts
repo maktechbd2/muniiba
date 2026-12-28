@@ -1,19 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ABAYA_DETAILS_COUNTS, ABAYA_DETAILS_TIMING } from "../constants";
+import { useCartBag } from "@/modules/cart/hooks/useCartBag";
+import type { CartItem } from "@/modules/cart/schemas";
+import { ABAYA_DETAILS_TIMING } from "../constants";
 
 export interface AbayasDetailsBagState {
   readonly bagCount: number;
   readonly lastAddedMessage: string | null;
-  readonly addItemToBag: (title: string, quantity?: number) => void;
+  readonly addToBag: (productId: string, title: string) => void;
+  readonly addItemToBag: (item: CartItem) => void;
   readonly dismissNotification: () => void;
 }
 
 export function useAbayasDetailsBag(): AbayasDetailsBagState {
-  const [bagCount, setBagCount] = useState<number>(
-    ABAYA_DETAILS_COUNTS.EMPTY_COUNT
-  );
+  const { bagCount, addItem, addProduct } = useCartBag();
   const [lastAddedMessage, setLastAddedMessage] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,9 +30,8 @@ export function useAbayasDetailsBag(): AbayasDetailsBagState {
     setLastAddedMessage(null);
   }, [clearTimer]);
 
-  const addItemToBag = useCallback(
-    (title: string, quantity: number = ABAYA_DETAILS_COUNTS.QUANTITY_STEP) => {
-      setBagCount((current) => current + quantity);
+  const showNotification = useCallback(
+    (title: string) => {
       setLastAddedMessage(title);
       clearTimer();
       timerRef.current = setTimeout(() => {
@@ -42,11 +42,28 @@ export function useAbayasDetailsBag(): AbayasDetailsBagState {
     [clearTimer]
   );
 
+  const addToBag = useCallback(
+    (productId: string, title: string) => {
+      addProduct(productId);
+      showNotification(title);
+    },
+    [addProduct, showNotification]
+  );
+
+  const addItemToBag = useCallback(
+    (item: CartItem) => {
+      addItem(item);
+      showNotification(item.name);
+    },
+    [addItem, showNotification]
+  );
+
   useEffect(() => clearTimer, [clearTimer]);
 
   return {
     bagCount,
     lastAddedMessage,
+    addToBag,
     addItemToBag,
     dismissNotification,
   };

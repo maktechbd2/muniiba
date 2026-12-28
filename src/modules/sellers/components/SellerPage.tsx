@@ -1,15 +1,13 @@
 "use client";
 
+import { useCartBag } from "@/modules/cart/hooks/useCartBag";
+import { useWishlist } from "@/modules/customers/use-wishlist";
 import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
 import { NAV_CATEGORIES } from "@/modules/landing/data";
-import {
-  SELLERS_PAGE_COPY,
-  SELLERS_PAGE_COUNTS,
-  SELLERS_PAGE_IDS,
-} from "../constants";
+import { SELLERS_PAGE_COPY, SELLERS_PAGE_IDS } from "../constants";
 import { useFilteredSellers } from "../hooks/useFilteredSellers";
 import { useSellerDirectoryFollow } from "../hooks/useSellerDirectoryFollow";
 import { useSellerDirectorySearch } from "../hooks/useSellerDirectorySearch";
@@ -25,6 +23,8 @@ export function SellerPage() {
   );
   const follow = useSellerDirectoryFollow();
   const mobileNav = useSellerMobileNav();
+  const { wishlistCount } = useWishlist();
+  const { bagCount } = useCartBag();
 
   const statusAnnouncement = formatFollowAnnouncement(follow.lastAnnouncement);
 
@@ -44,8 +44,8 @@ export function SellerPage() {
         <AnnouncementBar />
         <LandingHeader
           draftQuery={search.draftQuery}
-          wishlistCount={SELLERS_PAGE_COUNTS.INITIAL_COUNTER}
-          bagCount={SELLERS_PAGE_COUNTS.INITIAL_COUNTER}
+          wishlistCount={wishlistCount}
+          bagCount={bagCount}
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}

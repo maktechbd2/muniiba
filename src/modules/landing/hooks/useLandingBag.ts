@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { LANDING_COUNTS, LANDING_TIMING } from "../constants";
+import { useCartBag } from "@/modules/cart/hooks/useCartBag";
+import { LANDING_TIMING } from "../constants";
 
 export interface UseLandingBagResult {
   readonly bagCount: number;
@@ -10,31 +11,19 @@ export interface UseLandingBagResult {
   readonly dismissNotification: () => void;
 }
 
-function sumQuantities(items: ReadonlyMap<string, number>): number {
-  let total = LANDING_COUNTS.EMPTY_COUNT;
-  for (const quantity of items.values()) {
-    total += quantity;
-  }
-  return total;
-}
-
 export function useLandingBag(): UseLandingBagResult {
-  const [quantities, setQuantities] = useState<ReadonlyMap<string, number>>(
-    () => new Map()
-  );
+  const { bagCount, addProduct } = useCartBag();
   const [lastAddedItemTitle, setLastAddedItemTitle] = useState<string | null>(
     null
   );
 
-  const addToBag = useCallback((productId: string, productTitle: string) => {
-    setQuantities((current) => {
-      const next = new Map(current);
-      const previous = next.get(productId) ?? LANDING_COUNTS.EMPTY_COUNT;
-      next.set(productId, previous + LANDING_COUNTS.INCREMENT_STEP);
-      return next;
-    });
-    setLastAddedItemTitle(productTitle);
-  }, []);
+  const addToBag = useCallback(
+    (productId: string, productTitle: string) => {
+      addProduct(productId);
+      setLastAddedItemTitle(productTitle);
+    },
+    [addProduct]
+  );
 
   const dismissNotification = useCallback(() => {
     setLastAddedItemTitle(null);
@@ -51,7 +40,7 @@ export function useLandingBag(): UseLandingBagResult {
   }, [lastAddedItemTitle]);
 
   return {
-    bagCount: sumQuantities(quantities),
+    bagCount,
     lastAddedItemTitle,
     addToBag,
     dismissNotification,

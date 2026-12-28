@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { useCartStore } from "@/modules/cart/cart-store";
 import {
   ANNOUNCEMENT_COPY,
   CATEGORY_SECTION_COPY,
@@ -187,6 +188,7 @@ describe("LandingPage integration", () => {
   });
 
   it("adds items to the bag and displays accessible confirmation feedback", () => {
+    useCartStore.setState({ items: [] });
     render(<LandingPage />);
 
     const addToBagButtons = screen.getAllByRole("button", {

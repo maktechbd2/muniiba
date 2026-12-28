@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useCartStore } from "@/modules/cart/cart-store";
 import { useWishlistStore } from "@/modules/customers/wishlist-store";
 import { ABAYAS_COPY, ABAYAS_TIMING } from "../constants";
 import { useAbayasBag } from "../hooks/useAbayasBag";
@@ -82,10 +83,11 @@ describe("useAbayasWishlist, useAbayasBag & useAbayasMobileNav", () => {
 
   it("increments bag count and auto-dismisses the toast notification", () => {
     vi.useFakeTimers();
+    useCartStore.setState({ items: [] });
     const { result } = renderHook(() => useAbayasBag());
 
     act(() => {
-      result.current.addToBag("abaya-1", "Elegant Women's Dress");
+      result.current.addToBag("abaya-elegant-womens-dress-1", "Elegant Women's Dress");
     });
     expect(result.current.bagCount).toBe(1);
     expect(result.current.lastAddedItemTitle).toBe("Elegant Women's Dress");

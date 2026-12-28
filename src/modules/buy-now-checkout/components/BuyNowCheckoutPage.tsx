@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useAbayasMobileNav } from "@/modules/abayas/hooks/useAbayasMobileNav";
 import { useAbayasWishlist } from "@/modules/abayas/hooks/useAbayasWishlist";
+import { useCartBag } from "@/modules/cart/hooks/useCartBag";
 import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
@@ -12,7 +13,6 @@ import { NAV_CATEGORIES } from "@/modules/landing/data";
 import { Breadcrumb } from "@/shared/ui";
 import {
   CHECKOUT_COPY,
-  CHECKOUT_COUNTS,
   CHECKOUT_IDS,
   CHECKOUT_PRICING,
   CHECKOUT_ROUTES,
@@ -47,6 +47,7 @@ export function BuyNowCheckoutPage() {
   const [headerQuery, setHeaderQuery] = useState("");
   const mobileNav = useAbayasMobileNav();
   const wishlist = useAbayasWishlist();
+  const { bagCount } = useCartBag();
   const promo = useCheckoutPromo();
   const order = useCheckoutOrder();
 
@@ -88,7 +89,7 @@ export function BuyNowCheckoutPage() {
         <LandingHeader
           draftQuery={headerQuery}
           wishlistCount={wishlist.wishlistCount}
-          bagCount={CHECKOUT_COUNTS.INITIAL_BAG_COUNT}
+          bagCount={bagCount}
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={CHECKOUT_COPY.ACTIVE_NAV_SLUG}

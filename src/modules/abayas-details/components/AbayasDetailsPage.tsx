@@ -15,6 +15,7 @@ import {
 } from "@/modules/landing/constants";
 import { NAV_CATEGORIES } from "@/modules/landing/data";
 import { Breadcrumb } from "@/shared/ui";
+import { createDetailCartItem } from "../cart-item";
 import {
   ABAYA_DETAILS_COPY,
   ABAYA_DETAILS_IDS,
@@ -175,15 +176,20 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
   const breadcrumbItems = buildAbayaDetailBreadcrumbs(product.title);
 
   const handlePrimaryAddToBag = useCallback(() => {
-    bag.addItemToBag(product.title, purchase.quantity);
-  }, [bag, product.title, purchase.quantity]);
-
-  const handleCardAddToBag = useCallback(
-    (_productId: string, title: string) => {
-      bag.addItemToBag(title);
-    },
-    [bag]
-  );
+    bag.addItemToBag(
+      createDetailCartItem(product, {
+        color: purchase.selectedColor,
+        size: purchase.selectedSize,
+        quantity: purchase.quantity,
+      })
+    );
+  }, [
+    bag,
+    product,
+    purchase.selectedColor,
+    purchase.selectedSize,
+    purchase.quantity,
+  ]);
 
   const handlePrimaryLikeToggle = useCallback(() => {
     wishlist.toggleWishlist(product.id);
@@ -290,7 +296,7 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
           products={product.moreFromSeller}
           isWishlisted={wishlist.isWishlisted}
           onToggleWishlist={wishlist.toggleWishlist}
-          onAddToBag={handleCardAddToBag}
+          onAddToBag={bag.addToBag}
         />
 
         <AbayaRecommendationShelf
@@ -300,7 +306,7 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
           products={product.youMightAlsoLike}
           isWishlisted={wishlist.isWishlisted}
           onToggleWishlist={wishlist.toggleWishlist}
-          onAddToBag={handleCardAddToBag}
+          onAddToBag={bag.addToBag}
         />
       </main>
 

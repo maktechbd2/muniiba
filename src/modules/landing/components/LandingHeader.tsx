@@ -3,7 +3,14 @@
 import type { FormEvent } from "react";
 import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
-import { Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
+import {
+  Heart,
+  Menu,
+  Search,
+  ShoppingCart,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import {
   HEADER_COPY,
   LANDING_ASSETS,
@@ -20,6 +27,7 @@ export interface LandingHeaderProps {
   readonly bagCount: number;
   readonly isMobileMenuOpen: boolean;
   readonly isWishlistActive?: boolean;
+  readonly isCartActive?: boolean;
   readonly categories: readonly LandingNavCategory[];
   readonly activeCategorySlug: string | null;
   readonly categoryLinks?: Readonly<Record<string, string>>;
@@ -128,14 +136,21 @@ function CounterBadge({ count }: { readonly count: number }) {
   );
 }
 
-/** Must render inside the wishlist `Link`: fills on click while navigating. */
-function WishlistHeartIcon({ isActive }: { readonly isActive: boolean }) {
+interface HeaderActionIconProps {
+  readonly icon: LucideIcon;
+  readonly isActive: boolean;
+}
+
+/** Must render inside a `Link`: fills on click while navigating. */
+function HeaderActionIcon({ icon: Icon, isActive }: HeaderActionIconProps) {
   const { pending } = useLinkStatus();
   const fillClasses =
-    isActive || pending ? "fill-[#5e7563] text-[#5e7563]" : "";
+    isActive || pending
+      ? "fill-[#5e7563] text-[#5e7563] [&_circle]:fill-none"
+      : "";
 
   return (
-    <Heart
+    <Icon
       aria-hidden="true"
       strokeWidth={1.75}
       className={`size-[22px] shrink-0 transition-colors duration-200 sm:size-[25px] xl:size-[27px] ${fillClasses}`}
@@ -143,20 +158,27 @@ function WishlistHeartIcon({ isActive }: { readonly isActive: boolean }) {
   );
 }
 
-interface WishlistLinkProps {
+interface HeaderActionLinkProps extends HeaderActionIconProps {
+  readonly href: string;
+  readonly label: string;
   readonly count: number;
-  readonly isActive: boolean;
 }
 
-function WishlistLink({ count, isActive }: WishlistLinkProps) {
+function HeaderActionLink({
+  href,
+  label,
+  count,
+  icon,
+  isActive,
+}: HeaderActionLinkProps) {
   return (
     <Link
-      href={LANDING_ROUTES.WISHLIST}
-      aria-label={HEADER_COPY.WISHLIST_ARIA}
+      href={href}
+      aria-label={label}
       aria-current={isActive ? "page" : undefined}
       className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
     >
-      <WishlistHeartIcon isActive={isActive} />
+      <HeaderActionIcon icon={icon} isActive={isActive} />
       {!isActive && <CounterBadge count={count} />}
     </Link>
   );
@@ -287,6 +309,7 @@ export function LandingHeader({
   bagCount,
   isMobileMenuOpen,
   isWishlistActive = false,
+  isCartActive = false,
   categories,
   activeCategorySlug,
   categoryLinks,
@@ -311,20 +334,20 @@ export function LandingHeader({
 
         <div className="order-2 flex shrink-0 items-center gap-3 lg:order-3 lg:gap-[20px] xl:gap-[28px]">
           <div className="flex items-center gap-3 sm:gap-5 xl:gap-[30px]">
-            <WishlistLink count={wishlistCount} isActive={isWishlistActive} />
-
-            <Link
+            <HeaderActionLink
+              href={LANDING_ROUTES.WISHLIST}
+              label={HEADER_COPY.WISHLIST_ARIA}
+              icon={Heart}
+              count={wishlistCount}
+              isActive={isWishlistActive}
+            />
+            <HeaderActionLink
               href={LANDING_ROUTES.CART}
-              aria-label={HEADER_COPY.BAG_ARIA}
-              className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
-            >
-              <ShoppingCart
-                aria-hidden="true"
-                strokeWidth={1.75}
-                className="size-[22px] shrink-0 sm:size-[25px] xl:size-[27px]"
-              />
-              <CounterBadge count={bagCount} />
-            </Link>
+              label={HEADER_COPY.BAG_ARIA}
+              icon={ShoppingCart}
+              count={bagCount}
+              isActive={isCartActive}
+            />
           </div>
 
           <div className="hidden items-center gap-[12px] lg:flex xl:gap-[20px]">
