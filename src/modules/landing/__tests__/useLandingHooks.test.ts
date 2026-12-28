@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { useWishlistStore } from "@/modules/customers/wishlist-store";
 import { LANDING_CAROUSEL } from "../constants";
 import { useCategoryCarousel } from "../hooks/useCategoryCarousel";
 import { useFilteredLandingCatalog } from "../hooks/useFilteredLandingCatalog";
@@ -49,9 +50,8 @@ describe("useLandingSearch", () => {
 
 describe("useLandingWishlist", () => {
   it("initializes with pre-liked product ids and toggles wishlist membership", () => {
-    const { result } = renderHook(() =>
-      useLandingWishlist(["prod-1", "prod-2"])
-    );
+    useWishlistStore.setState({ productIds: ["prod-1", "prod-2"] });
+    const { result } = renderHook(() => useLandingWishlist());
 
     expect(result.current.wishlistCount).toBe(2);
     expect(result.current.isWishlisted("prod-1")).toBe(true);

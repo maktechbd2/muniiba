@@ -2,6 +2,8 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { persistedWishlistSchema } from "./wishlist-schema";
+import { DEFAULT_WISHLIST_IDS } from "./wishlist-seed";
 
 interface WishlistStoreState {
   productIds: string[];
@@ -10,15 +12,27 @@ interface WishlistStoreState {
   clear: () => void;
 }
 
+function toggleNewestFirst(productIds: string[], productId: string): string[] {
+  return productIds.includes(productId)
+    ? productIds.filter((id) => id !== productId)
+    : [productId, ...productIds];
+}
+
+function mergePersistedWishlist(
+  persisted: unknown,
+  current: WishlistStoreState
+): WishlistStoreState {
+  const parsed = persistedWishlistSchema.safeParse(persisted);
+  return parsed.success ? { ...current, ...parsed.data } : current;
+}
+
 export const useWishlistStore = create<WishlistStoreState>()(
   persist(
     (set, get) => ({
-      productIds: [],
+      productIds: [...DEFAULT_WISHLIST_IDS],
       toggle: (productId) =>
         set((state) => ({
-          productIds: state.productIds.includes(productId)
-            ? state.productIds.filter((id) => id !== productId)
-            : [...state.productIds, productId],
+          productIds: toggleNewestFirst(state.productIds, productId),
         })),
       has: (productId) => get().productIds.includes(productId),
       clear: () => set({ productIds: [] }),
@@ -26,6 +40,7 @@ export const useWishlistStore = create<WishlistStoreState>()(
     {
       name: "muniiba-wishlist-v1",
       storage: createJSONStorage(() => localStorage),
+      merge: mergePersistedWishlist,
     }
   )
 );

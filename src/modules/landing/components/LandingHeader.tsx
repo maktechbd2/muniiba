@@ -2,7 +2,7 @@
 
 import type { FormEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
 import {
   HEADER_COPY,
@@ -19,6 +19,7 @@ export interface LandingHeaderProps {
   readonly wishlistCount: number;
   readonly bagCount: number;
   readonly isMobileMenuOpen: boolean;
+  readonly isWishlistActive?: boolean;
   readonly categories: readonly LandingNavCategory[];
   readonly activeCategorySlug: string | null;
   readonly categoryLinks?: Readonly<Record<string, string>>;
@@ -124,6 +125,40 @@ function CounterBadge({ count }: { readonly count: number }) {
     <span className="absolute -right-1.5 -top-1.5 flex min-w-[18px] items-center justify-center rounded-full bg-[#5e7563] px-1 text-[10px] font-semibold leading-[18px] text-white shadow-xs">
       {formatBadgeCounter(count)}
     </span>
+  );
+}
+
+/** Must render inside the wishlist `Link`: fills on click while navigating. */
+function WishlistHeartIcon({ isActive }: { readonly isActive: boolean }) {
+  const { pending } = useLinkStatus();
+  const fillClasses =
+    isActive || pending ? "fill-[#5e7563] text-[#5e7563]" : "";
+
+  return (
+    <Heart
+      aria-hidden="true"
+      strokeWidth={1.75}
+      className={`size-[22px] shrink-0 transition-colors duration-200 sm:size-[25px] xl:size-[27px] ${fillClasses}`}
+    />
+  );
+}
+
+interface WishlistLinkProps {
+  readonly count: number;
+  readonly isActive: boolean;
+}
+
+function WishlistLink({ count, isActive }: WishlistLinkProps) {
+  return (
+    <Link
+      href={LANDING_ROUTES.WISHLIST}
+      aria-label={HEADER_COPY.WISHLIST_ARIA}
+      aria-current={isActive ? "page" : undefined}
+      className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
+    >
+      <WishlistHeartIcon isActive={isActive} />
+      {!isActive && <CounterBadge count={count} />}
+    </Link>
   );
 }
 
@@ -251,6 +286,7 @@ export function LandingHeader({
   wishlistCount,
   bagCount,
   isMobileMenuOpen,
+  isWishlistActive = false,
   categories,
   activeCategorySlug,
   categoryLinks,
@@ -275,18 +311,7 @@ export function LandingHeader({
 
         <div className="order-2 flex shrink-0 items-center gap-3 lg:order-3 lg:gap-[20px] xl:gap-[28px]">
           <div className="flex items-center gap-3 sm:gap-5 xl:gap-[30px]">
-            <Link
-              href={LANDING_ROUTES.WISHLIST}
-              aria-label={HEADER_COPY.WISHLIST_ARIA}
-              className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
-            >
-              <Heart
-                aria-hidden="true"
-                strokeWidth={1.75}
-                className="size-[22px] shrink-0 sm:size-[25px] xl:size-[27px]"
-              />
-              <CounterBadge count={wishlistCount} />
-            </Link>
+            <WishlistLink count={wishlistCount} isActive={isWishlistActive} />
 
             <Link
               href={LANDING_ROUTES.CART}

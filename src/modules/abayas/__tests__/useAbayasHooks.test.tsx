@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useWishlistStore } from "@/modules/customers/wishlist-store";
 import { ABAYAS_COPY, ABAYAS_TIMING } from "../constants";
 import { useAbayasBag } from "../hooks/useAbayasBag";
 import { useAbayasFilters } from "../hooks/useAbayasFilters";
@@ -63,6 +64,7 @@ describe("useAbayasWishlist, useAbayasBag & useAbayasMobileNav", () => {
   });
 
   it("toggles wishlist IDs and updates wishlistCount", () => {
+    useWishlistStore.setState({ productIds: [] });
     const { result } = renderHook(() => useAbayasWishlist());
 
     expect(result.current.wishlistCount).toBe(0);

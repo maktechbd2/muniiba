@@ -4,7 +4,7 @@ export const LANDING_ROUTES = {
   SELL: "/register?intent=sell",
   REGISTER: "/register",
   LOGIN: "/login",
-  WISHLIST: "/account/wishlist",
+  WISHLIST: "/favourites",
   CART: "/cart",
   STORY: "/products?collection=story",
   SELLERS: "/sellers",

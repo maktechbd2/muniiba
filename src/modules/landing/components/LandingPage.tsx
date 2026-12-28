@@ -8,7 +8,6 @@ import {
 } from "../constants";
 import {
   CATEGORY_CAROUSEL_ITEMS,
-  DEFAULT_WISHLISTED_IDS,
   DISCOVER_SELLERS,
   HERO_HIGHLIGHTS,
   NAV_CATEGORIES,
@@ -119,7 +118,7 @@ export function LandingPage() {
     search.submittedQuery,
     search.activeCategorySlug
   );
-  const wishlist = useLandingWishlist(DEFAULT_WISHLISTED_IDS);
+  const wishlist = useLandingWishlist();
   const bag = useLandingBag();
   const carousel = useCategoryCarousel(CATEGORY_CAROUSEL_ITEMS.length);
   const sellers = useSellerFollow();
