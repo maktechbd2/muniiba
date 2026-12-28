@@ -56,6 +56,7 @@ export const AUTH_ASSETS = {
 
 export const LOGIN_COPY = {
   HOME_ARIA: "Labiso home",
+  BACK_TO_HOME: "Back to home",
   HEADING: "Welcome Back",
   SUBTITLE: "Log in to discover and shop pre-loved modest fashion.",
   GOOGLE_CTA: "Continue with Google",

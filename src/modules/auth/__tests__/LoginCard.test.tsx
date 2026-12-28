@@ -50,6 +50,10 @@ describe("LoginScreen & LoginCard integration", () => {
 
     const signUpLink = screen.getByRole("link", { name: LOGIN_COPY.SIGN_UP });
     expect(signUpLink).toHaveAttribute("href", AUTH_ROUTES.REGISTER);
+
+    expect(
+      screen.getByRole("link", { name: LOGIN_COPY.BACK_TO_HOME })
+    ).toHaveAttribute("href", AUTH_ROUTES.HOME);
   });
 
   it("toggles password visibility with accessible button state", () => {

@@ -11,6 +11,7 @@ import {
 } from "../constants";
 import type { LoginFormValues, SocialAuthProvider } from "../types";
 import { AuthDivider } from "./AuthDivider";
+import { BackToHomeLink } from "./BackToHomeLink";
 import { BrandLogo } from "./BrandLogo";
 import { LoginCredentialsForm } from "./LoginCredentialsForm";
 import { SocialAuthButtons } from "./SocialAuthButtons";
@@ -99,6 +100,7 @@ export function LoginCard({
         onFormSubmit={onFormSubmit}
       />
       <LoginCardFooter />
+      <BackToHomeLink />
     </section>
   );
 }

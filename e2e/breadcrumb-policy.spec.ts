@@ -53,5 +53,13 @@ test.describe("Breadcrumb policy", () => {
       await logo.click();
       await expect(page).toHaveURL(/\/$/);
     });
+
+    test(`${path} has a working "Back to home" link`, async ({ page }) => {
+      await page.goto(path);
+      const backLink = page.getByRole("link", { name: "Back to home" });
+      await expect(backLink).toHaveCSS("cursor", "pointer");
+      await backLink.click();
+      await expect(page).toHaveURL(/\/$/);
+    });
   }
 });

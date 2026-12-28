@@ -12,6 +12,7 @@ import {
 import type { SignUpFormValues } from "../sign-up-types";
 import type { SocialAuthProvider } from "../types";
 import { AuthDivider } from "./AuthDivider";
+import { BackToHomeLink } from "./BackToHomeLink";
 import { BrandLogo } from "./BrandLogo";
 import { SignUpCredentialsForm } from "./SignUpCredentialsForm";
 import { SocialAuthButtons } from "./SocialAuthButtons";
@@ -106,6 +107,7 @@ export function SignUpCard({
         onFormSubmit={onFormSubmit}
       />
       <SignUpCardFooter />
+      <BackToHomeLink />
     </section>
   );
 }
