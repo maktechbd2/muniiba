@@ -11,6 +11,7 @@ const PAGES_WITHOUT_BREADCRUMB = [
   "/checkout",
   "/login",
   "/register",
+  "/about",
 ] as const;
 
 /** Category or list pages, and the pages nested inside them. */

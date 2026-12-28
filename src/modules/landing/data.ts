@@ -293,7 +293,7 @@ export const FOOTER_SHOP_SECONDARY_LINKS: readonly LandingFooterLink[] = [
 ];
 
 export const FOOTER_COMPANY_LINKS: readonly LandingFooterLink[] = [
-  { label: "About Us", href: LANDING_ROUTES.STORY },
+  { label: "About Us", href: LANDING_ROUTES.ABOUT },
   { label: "How It Works", href: `${LANDING_ROUTES.STORY}&section=how-it-works` },
   { label: "Fees", href: `${LANDING_ROUTES.STORY}&section=fees` },
   {
