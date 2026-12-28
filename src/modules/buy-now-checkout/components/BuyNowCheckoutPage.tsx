@@ -10,13 +10,7 @@ import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
 import { LANDING_ROUTES } from "@/modules/landing/constants";
 import { NAV_CATEGORIES } from "@/modules/landing/data";
-import { Breadcrumb } from "@/shared/ui";
-import {
-  CHECKOUT_COPY,
-  CHECKOUT_IDS,
-  CHECKOUT_PRICING,
-  CHECKOUT_ROUTES,
-} from "../constants";
+import { CHECKOUT_COPY, CHECKOUT_IDS, CHECKOUT_PRICING } from "../constants";
 import { DEFAULT_CHECKOUT_ITEMS } from "../data";
 import { useBillingForm } from "../hooks/useBillingForm";
 import { useCheckoutOrder } from "../hooks/useCheckoutOrder";
@@ -30,18 +24,6 @@ import { OrderSummaryCard } from "./OrderSummaryCard";
 const CHECKOUT_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
   abayas: LANDING_ROUTES.ABAYAS,
 };
-
-const CHECKOUT_BREADCRUMBS = [
-  {
-    label: CHECKOUT_COPY.BREADCRUMB_HOME,
-    href: CHECKOUT_ROUTES.HOME,
-  },
-  {
-    label: CHECKOUT_COPY.BREADCRUMB_ABAYAS,
-    href: CHECKOUT_ROUTES.ABAYAS,
-  },
-  { label: CHECKOUT_COPY.BREADCRUMB_CHECKOUT },
-] as const;
 
 export function BuyNowCheckoutPage() {
   const [headerQuery, setHeaderQuery] = useState("");
@@ -113,9 +95,7 @@ export function BuyNowCheckoutPage() {
         id={CHECKOUT_IDS.MAIN_CONTENT}
         className="flex-1 pb-[72px] sm:pb-[96px] xl:pb-[120px]"
       >
-        <section className="mx-auto flex w-full max-w-[1536px] flex-col gap-[24px] px-4 pt-[20px] sm:gap-[32px] sm:px-6 sm:pt-[28px] xl:px-10 xl:pt-[40px] 2xl:px-0">
-          <Breadcrumb items={CHECKOUT_BREADCRUMBS} />
-
+        <section className="mx-auto w-full max-w-[1536px] px-4 pt-[24px] sm:px-6 sm:pt-[32px] xl:px-10 xl:pt-[46px] 2xl:px-0">
           <div className="grid grid-cols-1 items-start gap-[32px] lg:grid-cols-[minmax(0,1012fr)_minmax(0,484fr)] xl:gap-[40px]">
             <BillingInformationForm
               values={billingForm.values}

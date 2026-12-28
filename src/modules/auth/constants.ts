@@ -7,6 +7,7 @@ export const AUTH_VALIDATION = {
 } as const;
 
 export const AUTH_ROUTES = {
+  HOME: "/",
   AFTER_LOGIN: "/account",
   FORGOT_PASSWORD: "/forgot-password",
   REGISTER: "/register",
@@ -54,7 +55,7 @@ export const AUTH_ASSETS = {
 } as const;
 
 export const LOGIN_COPY = {
-  BRAND_ALT: "Labiso — The marketplace for pre-loved modest wear",
+  HOME_ARIA: "Labiso home",
   HEADING: "Welcome Back",
   SUBTITLE: "Log in to discover and shop pre-loved modest fashion.",
   GOOGLE_CTA: "Continue with Google",

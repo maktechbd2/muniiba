@@ -50,9 +50,9 @@ test.describe("Navbar cart icon -> Cart", () => {
     await expect(cartCards(page)).toHaveCount(DEMO_ITEM_COUNT);
 
     await page
-      .getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("banner")
+      .getByRole("link", { name: "Labiso home" })
       .filter({ visible: true })
-      .getByRole("link", { name: "Home" })
       .click();
     await expect(page).toHaveURL(/\/$/);
     expect(errors).toEqual([]);

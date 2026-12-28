@@ -3,21 +3,12 @@ import { describe, expect, it } from "vitest";
 import { BuyNowCheckoutPage } from "../components/BuyNowCheckoutPage";
 
 describe("BuyNowCheckoutPage integration", () => {
-  it("renders breadcrumb, billing form fields, and Figma Order Summary values", () => {
+  it("renders billing form fields and Figma Order Summary values without a breadcrumb", () => {
     render(<BuyNowCheckoutPage />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
-    expect(within(breadcrumb).getByRole("link", { name: "Home" })).toHaveAttribute(
-      "href",
-      "/"
-    );
     expect(
-      within(breadcrumb).getByRole("link", { name: "Abayas" })
-    ).toHaveAttribute("href", "/abayas");
-    expect(within(breadcrumb).getByText("Checkout")).toHaveAttribute(
-      "aria-current",
-      "page"
-    );
+      screen.queryByRole("navigation", { name: "Breadcrumb" })
+    ).not.toBeInTheDocument();
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Billing Information" })

@@ -57,11 +57,6 @@ test.describe("Navbar -> Abayas -> Abayas Details -> Buy Now Checkout Flow", () 
       page.getByRole("heading", { level: 2, name: "Order Summary" })
     ).toBeVisible();
 
-    const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
-    await expect(breadcrumb).toContainText("Home");
-    await expect(breadcrumb).toContainText("Abayas");
-    await expect(breadcrumb).toContainText("Checkout");
-
     const summary = page.getByRole("complementary", {
       name: "Order Summary",
     });

@@ -40,17 +40,12 @@ describe("CartPage integration", () => {
     );
   });
 
-  it("shows the breadcrumb and a filled, current cart icon without a badge", () => {
+  it("shows a filled, current cart icon without a badge, and no breadcrumb", () => {
     render(<CartPage />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(
-      within(breadcrumb).getByRole("link", { name: "Home" })
-    ).toHaveAttribute("href", "/");
-    expect(within(breadcrumb).getByText("Cart")).toHaveAttribute(
-      "aria-current",
-      "page"
-    );
+      screen.queryByRole("navigation", { name: "Breadcrumb" })
+    ).not.toBeInTheDocument();
 
     const cartLink = screen.getByRole("link", { name: HEADER_COPY.BAG_ARIA });
     expect(cartLink).toHaveAttribute("aria-current", "page");

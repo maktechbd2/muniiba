@@ -25,7 +25,7 @@ describe("FavouritesPage integration", () => {
     useWishlistStore.setState(useWishlistStore.getInitialState(), true);
   });
 
-  it("renders Figma 99:18478 heading, breadcrumb, and 20 pre-liked cards", () => {
+  it("renders Figma 99:18478 heading and 20 pre-liked cards without a breadcrumb", () => {
     render(<FavouritesPage />);
 
     expect(
@@ -36,14 +36,9 @@ describe("FavouritesPage integration", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(FAVOURITES_COPY.SUBTITLE)).toBeInTheDocument();
 
-    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(
-      within(breadcrumb).getByRole("link", { name: "Home" })
-    ).toHaveAttribute("href", "/");
-    expect(within(breadcrumb).getByText("Favourites")).toHaveAttribute(
-      "aria-current",
-      "page"
-    );
+      screen.queryByRole("navigation", { name: "Breadcrumb" })
+    ).not.toBeInTheDocument();
 
     expect(screen.getAllByRole("article")).toHaveLength(FIGMA_FAVOURITE_COUNT);
     for (const heart of getHeartButtons()) {

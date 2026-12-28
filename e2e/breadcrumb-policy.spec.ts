@@ -1,0 +1,57 @@
+import { expect, test, type Page } from "@playwright/test";
+
+if (process.env.E2E_BASE_URL) {
+  test.use({ baseURL: process.env.E2E_BASE_URL });
+}
+
+/** Utility pages: reached directly, with no pages underneath them. */
+const PAGES_WITHOUT_BREADCRUMB = [
+  "/cart",
+  "/favourites",
+  "/checkout",
+  "/login",
+  "/register",
+] as const;
+
+/** Category or list pages, and the pages nested inside them. */
+const PAGES_WITH_BREADCRUMB = [
+  "/abayas",
+  "/abayas/traditional-fashion-outfit",
+  "/shop-preview",
+  "/sellers",
+] as const;
+
+const AUTH_PAGES = ["/login", "/register"] as const;
+
+function visibleBreadcrumb(page: Page) {
+  return page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .filter({ visible: true });
+}
+
+test.describe("Breadcrumb policy", () => {
+  for (const path of PAGES_WITHOUT_BREADCRUMB) {
+    test(`${path} has no breadcrumb`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeAttached();
+      await expect(visibleBreadcrumb(page)).toHaveCount(0);
+    });
+  }
+
+  for (const path of PAGES_WITH_BREADCRUMB) {
+    test(`${path} keeps its breadcrumb`, async ({ page }) => {
+      await page.goto(path);
+      await expect(visibleBreadcrumb(page)).toHaveCount(1);
+    });
+  }
+
+  for (const path of AUTH_PAGES) {
+    test(`${path} logo leads back to the home page`, async ({ page }) => {
+      await page.goto(path);
+      const logo = page.getByRole("link", { name: "Labiso home" });
+      await expect(logo).toHaveCSS("cursor", "pointer");
+      await logo.click();
+      await expect(page).toHaveURL(/\/$/);
+    });
+  }
+});

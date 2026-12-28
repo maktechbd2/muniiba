@@ -1,12 +1,8 @@
 "use client";
 
 import { ProductCard } from "@/modules/landing/components/ProductCard";
-import {
-  FRAUNCES_VARIATION_STYLE,
-  LANDING_ROUTES,
-} from "@/modules/landing/constants";
+import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
 import type { LandingProductCard } from "@/modules/landing/types";
-import { Breadcrumb } from "@/shared/ui";
 import {
   FAVOURITES_COPY,
   FAVOURITES_COUNTS,
@@ -17,11 +13,6 @@ import {
   NoFavouritesState,
   NoMatchingFavouritesState,
 } from "./FavouritesEmptyState";
-
-const FAVOURITES_BREADCRUMB_ITEMS = [
-  { label: FAVOURITES_COPY.BREADCRUMB_HOME, href: LANDING_ROUTES.HOME },
-  { label: FAVOURITES_COPY.BREADCRUMB_CURRENT },
-] as const;
 
 interface FavouritesGridProps {
   readonly products: readonly LandingProductCard[];
@@ -95,7 +86,6 @@ export function FavouritesSection(props: FavouritesSectionProps) {
       className="mx-auto w-full max-w-[1536px] px-4 pt-[24px] pb-[48px] sm:px-6 sm:pt-[32px] sm:pb-[56px] xl:px-10 xl:pt-[40px] xl:pb-[67px] 2xl:px-0"
       data-node-id="99:18478"
     >
-      <Breadcrumb items={FAVOURITES_BREADCRUMB_ITEMS} className="mb-4 sm:mb-5" />
       <FavouritesIntro />
       <p role="status" className="sr-only">
         {formatFavouritesCount(props.products.length)}

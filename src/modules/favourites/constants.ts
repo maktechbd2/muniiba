@@ -11,8 +11,6 @@ export const FAVOURITES_COUNTS = {
 
 export const FAVOURITES_COPY = {
   SKIP_TO_CONTENT: "Skip to favourites",
-  BREADCRUMB_HOME: "Home",
-  BREADCRUMB_CURRENT: "Favourites",
   HEADING: "Your Favourite Finds, All in One Place",
   SUBTITLE:
     "Keep track of the modest fashion pieces you love and revisit them whenever you're ready to make them yours.",

@@ -1,0 +1,24 @@
+---
+description: Which pages show a breadcrumb and which must not
+alwaysApply: true
+---
+
+# Breadcrumb Policy
+
+A breadcrumb shows where a page sits in the site hierarchy. Before adding one, ask: "Is this a category/list page with pages under it, or a page nested inside one?" If not, leave it out.
+
+**Show it** on category/list pages and the pages nested inside them:
+- `/abayas` (and future categories): `Home > Abayas`
+- `/abayas/[slug]`: `Home > Abayas > Product`
+- `/sellers`, `/shop-preview`
+
+**Do not show it** on utility pages reached directly:
+- Cart, Favourites, Checkout, Login, Register
+- Any future page of this kind (forgot password, OTP, account, search, order confirmation)
+
+## When building a page
+
+- This policy decides, even if a general task prompt says "add breadcrumbs inside pages". If the user asks for a breadcrumb on a specific utility page, point out this policy and confirm first.
+- Use the shared `Breadcrumb` from `@/shared/ui`; never build a new one.
+- A page without a breadcrumb or site header still needs a way home, such as a logo linked to `/`.
+- Add every new page to the matching list in `e2e/breadcrumb-policy.spec.ts`.

@@ -3,16 +3,10 @@
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { Breadcrumb } from "@/shared/ui";
 import { CART_COPY, CART_IDS, CART_LIMITS } from "../constants";
 import type { CartItem } from "../schemas";
 import { formatCartCount, getCartLineKey } from "../utils";
 import { CartItemCard } from "./CartItemCard";
-
-const CART_BREADCRUMB_ITEMS = [
-  { label: CART_COPY.BREADCRUMB_HOME, href: LANDING_ROUTES.HOME },
-  { label: CART_COPY.BREADCRUMB_CURRENT },
-] as const;
 
 function EmptyCart() {
   return (
@@ -52,10 +46,9 @@ export function CartSection({ items, itemCount }: CartSectionProps) {
   return (
     <section
       id={CART_IDS.SECTION}
-      className="mx-auto w-full max-w-[1536px] px-4 pt-[24px] pb-[48px] sm:px-6 sm:pt-[32px] sm:pb-[56px] xl:px-10 xl:pt-[40px] xl:pb-[67px] 2xl:px-0"
+      className="mx-auto w-full max-w-[1536px] px-4 pt-[24px] pb-[48px] sm:px-6 sm:pt-[32px] sm:pb-[56px] xl:px-10 xl:pt-[51px] xl:pb-[67px] 2xl:px-0"
       data-node-id="101:19258"
     >
-      <Breadcrumb items={CART_BREADCRUMB_ITEMS} className="mb-4 sm:mb-5" />
       <h1 className="sr-only">{CART_COPY.HEADING}</h1>
       <p role="status" className="sr-only">
         {formatCartCount(itemCount)}

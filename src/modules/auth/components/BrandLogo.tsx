@@ -1,12 +1,13 @@
 import Image from "next/image";
-import { AUTH_ASSETS, LOGIN_COPY } from "../constants";
+import Link from "next/link";
+import { AUTH_ASSETS, AUTH_ROUTES, LOGIN_COPY } from "../constants";
 
 export function BrandLogo() {
   return (
-    <div
-      role="img"
-      aria-label={LOGIN_COPY.BRAND_ALT}
-      className="relative h-[56.42px] w-[200px] shrink-0 overflow-clip"
+    <Link
+      href={AUTH_ROUTES.HOME}
+      aria-label={LOGIN_COPY.HOME_ARIA}
+      className="relative block h-[56.42px] w-[200px] shrink-0 cursor-pointer overflow-clip rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e7563]/40"
     >
       <div className="absolute inset-[9.5%_5.95%_32.48%_5.31%]">
         <Image
@@ -41,6 +42,6 @@ export function BrandLogo() {
           className="block h-full w-full max-w-none"
         />
       </div>
-    </div>
+    </Link>
   );
 }

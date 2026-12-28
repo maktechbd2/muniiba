@@ -1,5 +1,4 @@
 export const CHECKOUT_ROUTES = {
-  HOME: "/",
   ABAYAS: "/abayas",
   ABAYA_DETAIL_BACK: "/abayas/traditional-fashion-outfit",
 } as const;
@@ -68,9 +67,6 @@ export const CHECKOUT_KEYS = {
 export const CHECKOUT_COPY = {
   SKIP_TO_CONTENT: "Skip to main content",
   ACTIVE_NAV_SLUG: "abayas",
-  BREADCRUMB_HOME: "Home",
-  BREADCRUMB_ABAYAS: "Abayas",
-  BREADCRUMB_CHECKOUT: "Checkout",
   BILLING_HEADING: "Billing Information",
   FIRST_NAME_LABEL: "First name",
   FIRST_NAME_PLACEHOLDER: "First name",

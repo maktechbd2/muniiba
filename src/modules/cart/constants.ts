@@ -27,8 +27,6 @@ export const CART_QUANTITY_PAD_CHAR = "0";
 
 export const CART_COPY = {
   SKIP_TO_CONTENT: "Skip to cart",
-  BREADCRUMB_HOME: "Home",
-  BREADCRUMB_CURRENT: "Cart",
   HEADING: "Your cart",
   ITEMS_LABEL: "Item(s)",
   TOTAL_LABEL: "Total",

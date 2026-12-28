@@ -58,9 +58,9 @@ test.describe("Navbar heart -> Favourites", () => {
     await expect(favouriteCards(page)).toHaveCount(FIGMA_FAVOURITE_COUNT);
 
     await page
-      .getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("banner")
+      .getByRole("link", { name: "Labiso home" })
       .filter({ visible: true })
-      .getByRole("link", { name: "Home" })
       .click();
     await expect(page).toHaveURL(/\/$/);
 
