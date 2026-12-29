@@ -47,12 +47,18 @@ function HeroCopy() {
           <ArrowRight aria-hidden="true" className="size-[12px]" />
         </FeesLink>
       </div>
-      <ul className="mt-[56px] grid w-full grid-cols-1 gap-[16px] sm:grid-cols-3">
+      <ul className="mt-[56px] grid w-full grid-cols-1 gap-[16px] sm:grid-cols-3 sm:gap-y-[4px]">
         {HERO_TRUST_BADGES.map(({ value, label, icon: Icon }) => (
-          <li key={label} className="flex flex-col gap-[4px]">
-            <p className="flex items-center gap-[4px] text-[#0a1b13]">
+          <li
+            key={label}
+            className="flex flex-col gap-[4px] sm:row-span-2 sm:grid sm:grid-rows-subgrid"
+          >
+            <p className="flex items-baseline gap-[4px] self-baseline text-[#0a1b13]">
               {Icon ? (
-                <Icon aria-hidden="true" className="size-[15px] text-[#7d5637]" />
+                <Icon
+                  aria-hidden="true"
+                  className="size-[15px] shrink-0 self-center text-[#7d5637]"
+                />
               ) : null}
               <span
                 className={
