@@ -1,5 +1,4 @@
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { ABOUT_ASSETS } from "./constants";
 import type { AboutCollagePhoto, AboutStat } from "./types";
 
@@ -36,13 +35,5 @@ export const ABOUT_COLLAGE_PHOTOS: readonly AboutCollagePhoto[] = [
   },
 ];
 
-/** Same destinations as the footer: Abayas has its own page. */
-export const ABOUT_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(
-    NAV_CATEGORIES.map(({ slug }) => [
-      slug,
-      `${LANDING_ROUTES.CATEGORY_PREFIX}${slug}`,
-    ])
-  ),
-  abayas: LANDING_ROUTES.ABAYAS,
-};
+/** Same destinations as the header category bar on every page. */
+export const ABOUT_NAV_CATEGORY_LINKS = NAV_CATEGORY_LINKS;

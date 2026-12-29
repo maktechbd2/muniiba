@@ -1,4 +1,5 @@
 export { LandingPage } from "./components/LandingPage";
+export { CategoryCatalogPage } from "./components/CategoryCatalogPage";
 export { AnnouncementBar } from "./components/AnnouncementBar";
 export { LandingHeader } from "./components/LandingHeader";
 export { CategoryNavBar } from "./components/CategoryNavBar";

@@ -8,8 +8,7 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { CHECKOUT_COPY, CHECKOUT_IDS, CHECKOUT_PRICING } from "../constants";
 import { DEFAULT_CHECKOUT_ITEMS } from "../data";
 import { useBillingForm } from "../hooks/useBillingForm";
@@ -20,10 +19,6 @@ import { calculateOrderTotals } from "../utils";
 import { BillingInformationForm } from "./BillingInformationForm";
 import { OrderConfirmationDialog } from "./OrderConfirmationDialog";
 import { OrderSummaryCard } from "./OrderSummaryCard";
-
-const CHECKOUT_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 export function BuyNowCheckoutPage() {
   const [headerQuery, setHeaderQuery] = useState("");
@@ -75,7 +70,7 @@ export function BuyNowCheckoutPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={CHECKOUT_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={CHECKOUT_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={setHeaderQuery}
           onSubmitSearch={handleNoopNavAction}
           onToggleMobileMenu={mobileNav.toggle}
@@ -85,7 +80,7 @@ export function BuyNowCheckoutPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={CHECKOUT_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={CHECKOUT_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={handleNoopNavAction}
         />

@@ -1,16 +1,14 @@
 "use client";
 
+import { useCallback } from "react";
 import { X } from "lucide-react";
-import {
-  A11Y_COPY,
-  LANDING_ROUTES,
-  PRODUCT_SECTION_COPY,
-} from "../constants";
+import { A11Y_COPY, PRODUCT_SECTION_COPY } from "../constants";
 import {
   CATEGORY_CAROUSEL_ITEMS,
   DISCOVER_SELLERS,
   HERO_HIGHLIGHTS,
   NAV_CATEGORIES,
+  NAV_CATEGORY_LINKS,
 } from "../data";
 import { useCategoryCarousel } from "../hooks/useCategoryCarousel";
 import { useFilteredLandingCatalog } from "../hooks/useFilteredLandingCatalog";
@@ -108,10 +106,6 @@ function BagNotificationToast({
   );
 }
 
-const LANDING_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
-
 export function LandingPage() {
   const search = useLandingSearch();
   const catalog = useFilteredLandingCatalog(
@@ -127,6 +121,12 @@ export function LandingPage() {
   const clearFiltersHandler = search.hasActiveFilter
     ? search.clearFilters
     : undefined;
+
+  const returnHome = useCallback(() => {
+    search.clearFilters();
+    mobileNav.close();
+    window.scrollTo(0, 0);
+  }, [mobileNav.close, search.clearFilters]);
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-white text-[#1e2621]">
@@ -146,17 +146,18 @@ export function LandingPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
-          categoryLinks={LANDING_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={search.setDraftQuery}
           onSubmitSearch={search.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
           onCloseMobileMenu={mobileNav.close}
           onSelectCategory={search.toggleCategory}
+          onHomeClick={returnHome}
         />
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
-          categoryLinks={LANDING_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onSelectCategory={search.toggleCategory}
         />
       </header>
@@ -222,7 +223,7 @@ export function LandingPage() {
         />
       </main>
 
-      <LandingFooter />
+      <LandingFooter onHomeClick={returnHome} />
 
       <BagNotificationToast
         itemTitle={bag.lastAddedItemTitle}

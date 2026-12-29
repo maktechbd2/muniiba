@@ -11,8 +11,7 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { Breadcrumb } from "@/shared/ui";
 import {
   SHOP_PREVIEW_COPY,
@@ -38,10 +37,6 @@ import { ShopPreviewLikesPanel } from "./ShopPreviewLikesPanel";
 import { ShopPreviewReviewsPanel } from "./ShopPreviewReviewsPanel";
 import { ShopPreviewTabs } from "./ShopPreviewTabs";
 import { ShopProfileHeader } from "./ShopProfileHeader";
-
-const SHOP_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 const SHOP_BREADCRUMBS = [
   {
@@ -174,7 +169,7 @@ export function ShopPreviewPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={SHOP_PREVIEW_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={SHOP_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={activeSearchFilters.setDraftQuery}
           onSubmitSearch={activeSearchFilters.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
@@ -184,7 +179,7 @@ export function ShopPreviewPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={SHOP_PREVIEW_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={SHOP_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={handleNoopCategory}
         />

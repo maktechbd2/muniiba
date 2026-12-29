@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useCartStore } from "@/modules/cart/cart-store";
 import {
   ANNOUNCEMENT_COPY,
@@ -16,6 +16,10 @@ import { NAV_CATEGORIES } from "../data";
 import { LandingPage } from "../components/LandingPage";
 
 describe("LandingPage integration", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("renders all 10 Figma sections with pixel-accurate copy and links", () => {
     render(<LandingPage />);
 
@@ -52,15 +56,12 @@ describe("LandingPage integration", () => {
       name: HEADER_COPY.CATEGORY_NAV_ARIA,
     });
     for (const category of NAV_CATEGORIES) {
-      if (category.slug === "abayas") {
-        expect(
-          within(categoryNav).getByRole("link", { name: category.label })
-        ).toHaveAttribute("href", "/abayas");
-        continue;
-      }
       expect(
-        within(categoryNav).getByRole("button", { name: category.label })
-      ).toBeInTheDocument();
+        within(categoryNav).getByRole("link", { name: category.label })
+      ).toHaveAttribute(
+        "href",
+        category.slug === "abayas" ? "/abayas" : `/categories/${category.slug}`
+      );
     }
 
     // 4. Hero Section
@@ -141,27 +142,41 @@ describe("LandingPage integration", () => {
     );
   });
 
-  it("filters products when clicking a category navigation item", () => {
+  it("links every category navigation item to its category page", () => {
     render(<LandingPage />);
 
     const categoryNav = screen.getByRole("navigation", {
       name: HEADER_COPY.CATEGORY_NAV_ARIA,
     });
-    const dressesButton = within(categoryNav).getByRole("button", {
-      name: "Dresses",
-    });
 
-    fireEvent.click(dressesButton);
-    expect(dressesButton).toHaveAttribute("aria-pressed", "true");
     expect(
-      screen.getAllByText("Elegant Women's Dress").length
-    ).toBeGreaterThan(0);
-    expect(screen.queryByText("Premium Handbag")).not.toBeInTheDocument();
+      within(categoryNav).getByRole("link", { name: "Dresses" })
+    ).toHaveAttribute("href", "/categories/dresses");
+    expect(
+      within(categoryNav).getByRole("link", { name: "Workwear" })
+    ).toHaveAttribute("href", "/categories/workwear");
+  });
 
-    // Clicking active category again clears it
-    fireEvent.click(dressesButton);
-    expect(dressesButton).toHaveAttribute("aria-pressed", "false");
+  it("returns to the unfiltered home view when the logo is clicked after a search", () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    render(<LandingPage />);
+
+    fireEvent.change(screen.getByPlaceholderText(HEADER_COPY.SEARCH_PLACEHOLDER), {
+      target: { value: "Handbag" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: HEADER_COPY.SEARCH_CTA })
+    );
+    expect(screen.getByText(/Showing results for/i)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getAllByRole("link", { name: HEADER_COPY.HOME_ARIA })[0]!
+    );
+
+    expect(screen.queryByText(/Showing results for/i)).not.toBeInTheDocument();
     expect(screen.getAllByText("Premium Handbag").length).toBeGreaterThan(0);
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
   it("toggles wishlist heart buttons and updates the header wishlist count", () => {

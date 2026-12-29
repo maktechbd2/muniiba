@@ -33,9 +33,9 @@ describe("LandingHeader logo", () => {
     const homeLink = screen.getByRole("link", { name: HEADER_COPY.HOME_ARIA });
     const logo = homeLink.querySelector("img");
 
-    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo.webp");
+    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo2.webp");
     expect(logo).not.toBeNull();
-    expect(logo).toHaveAttribute("src", "/assets/logo.webp");
+    expect(logo).toHaveAttribute("src", "/assets/logo2.webp");
     expect(logo).toHaveAttribute("alt", HEADER_COPY.BRAND_NAME);
   });
 

@@ -23,6 +23,7 @@ export interface AbayasFilterBarProps {
   readonly submittedQuery: string;
   readonly hasActiveFilters: boolean;
   readonly toolbarRef: RefObject<HTMLDivElement | null>;
+  readonly regionLabel?: string;
   readonly onToggleDropdown: (key: AbayaFilterKey) => void;
   readonly onToggleOption: (key: AbayaFilterKey, option: string) => void;
   readonly onRemoveChip: (key: AbayaFilterKey, value: string) => void;
@@ -203,6 +204,7 @@ export function AbayasFilterBar({
   submittedQuery,
   hasActiveFilters,
   toolbarRef,
+  regionLabel = ABAYAS_COPY.FILTERS_REGION_ARIA,
   onToggleDropdown,
   onToggleOption,
   onRemoveChip,
@@ -213,7 +215,7 @@ export function AbayasFilterBar({
       id={ABAYAS_IDS.FILTER_TOOLBAR}
       ref={toolbarRef}
       role="region"
-      aria-label={ABAYAS_COPY.FILTERS_REGION_ARIA}
+      aria-label={regionLabel}
       className="flex flex-col gap-[20px] sm:gap-[24px]"
     >
       <div className="flex flex-wrap items-center gap-[10px]">

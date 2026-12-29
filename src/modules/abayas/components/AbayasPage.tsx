@@ -6,8 +6,7 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { ABAYAS_COPY, ABAYAS_IDS } from "../constants";
 import { ABAYAS_CATALOG_PRODUCTS, ABAYAS_FILTER_DEFINITIONS } from "../data";
 import { useAbayasBag } from "../hooks/useAbayasBag";
@@ -16,10 +15,6 @@ import { useAbayasMobileNav } from "../hooks/useAbayasMobileNav";
 import { useAbayasWishlist } from "../hooks/useAbayasWishlist";
 import { useFilteredAbayas } from "../hooks/useFilteredAbayas";
 import { AbayasCatalogGrid } from "./AbayasCatalogGrid";
-
-const ABAYAS_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 interface AbayasBagToastProps {
   readonly itemTitle: string | null;
@@ -90,7 +85,7 @@ export function AbayasPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={ABAYAS_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={ABAYAS_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={filters.setDraftQuery}
           onSubmitSearch={filters.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
@@ -100,7 +95,7 @@ export function AbayasPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={ABAYAS_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={ABAYAS_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={handleSelectNavCategory}
         />

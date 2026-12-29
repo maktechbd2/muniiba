@@ -9,11 +9,8 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import {
-  FRAUNCES_VARIATION_STYLE,
-  LANDING_ROUTES,
-} from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { Breadcrumb } from "@/shared/ui";
 import { createDetailCartItem } from "../cart-item";
 import {
@@ -40,10 +37,6 @@ import { SellerMessageModal } from "./SellerMessageModal";
 export interface AbayasDetailsPageProps {
   readonly product: AbayaDetailProduct;
 }
-
-const DETAILS_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 function buildAbayaDetailBreadcrumbs(title: string) {
   return [
@@ -217,7 +210,7 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={ABAYA_DETAILS_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={DETAILS_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={setHeaderQuery}
           onSubmitSearch={handleNoopAction}
           onToggleMobileMenu={mobileNav.toggle}
@@ -227,7 +220,7 @@ export function AbayasDetailsPage({ product }: AbayasDetailsPageProps) {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={ABAYA_DETAILS_COPY.ACTIVE_NAV_SLUG}
-          categoryLinks={DETAILS_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={handleNoopAction}
         />

@@ -6,7 +6,7 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { SELLERS_PAGE_COPY, SELLERS_PAGE_IDS } from "../constants";
 import { useFilteredSellers } from "../hooks/useFilteredSellers";
 import { useSellerDirectoryFollow } from "../hooks/useSellerDirectoryFollow";
@@ -49,6 +49,7 @@ export function SellerPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={search.setDraftQuery}
           onSubmitSearch={search.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
@@ -58,6 +59,7 @@ export function SellerPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onSelectCategory={search.toggleCategory}
         />
       </header>

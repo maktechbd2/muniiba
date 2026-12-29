@@ -4,8 +4,7 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { useLandingBag } from "@/modules/landing/hooks/useLandingBag";
 import { useLandingSearch } from "@/modules/landing/hooks/useLandingSearch";
 import { useMobileNav } from "@/modules/landing/hooks/useMobileNav";
@@ -13,10 +12,6 @@ import { FAVOURITES_COPY, FAVOURITES_IDS } from "../constants";
 import { useFavourites } from "../hooks/useFavourites";
 import { FavouritesBagToast } from "./FavouritesBagToast";
 import { FavouritesSection } from "./FavouritesSection";
-
-const FAVOURITES_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 function SkipToFavouritesLink() {
   return (
@@ -52,7 +47,7 @@ export function FavouritesPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
-          categoryLinks={FAVOURITES_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={search.setDraftQuery}
           onSubmitSearch={search.submitSearch}
           onToggleMobileMenu={mobileNav.toggle}
@@ -62,7 +57,7 @@ export function FavouritesPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={search.activeCategorySlug}
-          categoryLinks={FAVOURITES_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={search.toggleCategory}
         />

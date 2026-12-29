@@ -36,13 +36,19 @@ export interface LandingHeaderProps {
   readonly onToggleMobileMenu: () => void;
   readonly onCloseMobileMenu: () => void;
   readonly onSelectCategory: (slug: string) => void;
+  readonly onHomeClick?: () => void;
 }
 
-function LabisoHeaderLogo() {
+function LabisoHeaderLogo({
+  onHomeClick,
+}: {
+  readonly onHomeClick?: () => void;
+}) {
   return (
     <Link
       href={LANDING_ROUTES.HOME}
       aria-label={HEADER_COPY.HOME_ARIA}
+      onClick={onHomeClick}
       className="relative block h-[42px] w-[148px] shrink-0 cursor-pointer overflow-clip sm:h-[50px] sm:w-[178px] xl:h-[56.42px] xl:w-[200px]"
     >
       <Image
@@ -298,12 +304,13 @@ export function LandingHeader({
   onToggleMobileMenu,
   onCloseMobileMenu,
   onSelectCategory,
+  onHomeClick,
 }: LandingHeaderProps) {
   return (
     <div className="w-full border-b border-[#eff1ef] bg-white">
       <div className="mx-auto flex max-w-[1536px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-[14px] sm:px-6 lg:flex-nowrap lg:gap-5 xl:px-10 2xl:px-0">
         <div className="order-1">
-          <LabisoHeaderLogo />
+          <LabisoHeaderLogo onHomeClick={onHomeClick} />
         </div>
 
         <HeaderSearchBar

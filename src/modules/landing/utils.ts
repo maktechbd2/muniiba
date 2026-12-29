@@ -1,12 +1,64 @@
+import { getAbayaFilterAttributes } from "@/modules/abayas/data";
+import type {
+  AbayaCatalogProduct,
+  AbayaProductAttributes,
+} from "@/modules/abayas/types";
 import {
   CATEGORY_SECTION_COPY,
   LANDING_BREAKPOINTS,
   LANDING_CAROUSEL,
   LANDING_COUNTS,
   LANDING_CURRENCY,
+  LANDING_ROUTES,
   SELLERS_SECTION_COPY,
 } from "./constants";
 import type { CarouselDirection, LandingProductCard } from "./types";
+
+const DEFAULT_CATEGORY_SELLER = "Noor Collection";
+const DEFAULT_CATEGORY_SIZE = "M";
+
+const DEFAULT_CATEGORY_ATTRIBUTES: AbayaProductAttributes = {
+  size: DEFAULT_CATEGORY_SIZE,
+  condition: "New with tags",
+  priceRange: "$100 - $200",
+  sleeveLength: "Full sleeve",
+  sheerness: "Opaque",
+  length: 'Regular (56")',
+  fit: "Relaxed",
+  occasion: "Everyday",
+  color: "Black",
+  brands: ["Supreme", DEFAULT_CATEGORY_SELLER],
+  fabric: "Nida",
+};
+
+function getProductSlug(href: string): string {
+  if (href.startsWith(LANDING_ROUTES.PRODUCT_PREFIX)) {
+    return href.slice(LANDING_ROUTES.PRODUCT_PREFIX.length);
+  }
+  return href;
+}
+
+export function toCategoryFilterProduct(
+  product: LandingProductCard
+): AbayaCatalogProduct {
+  const slug = getProductSlug(product.href);
+  const attributes =
+    getAbayaFilterAttributes(slug) ?? DEFAULT_CATEGORY_ATTRIBUTES;
+
+  return {
+    id: product.id,
+    slug,
+    title: product.title,
+    size: attributes.size,
+    seller: DEFAULT_CATEGORY_SELLER,
+    price: product.priceDollars,
+    compareAtPrice: product.compareAtDollars,
+    badge: product.badge,
+    imageSrc: product.imageSrc,
+    imageAlt: product.title,
+    attributes,
+  };
+}
 
 export function formatLandingPrice(amountDollars: number): string {
   return `${LANDING_CURRENCY.SYMBOL}${amountDollars}`;
@@ -61,6 +113,30 @@ export function filterLandingProducts(
       matchesCategorySlug(product, categorySlug) &&
       matchesSearchQuery(product, normalizedQuery)
   );
+}
+
+export function getUniqueCategoryProducts(
+  products: readonly LandingProductCard[],
+  categorySlug: string
+): readonly LandingProductCard[] {
+  const seen = new Set<string>();
+  const uniqueProducts: LandingProductCard[] = [];
+
+  for (const product of products) {
+    if (product.categorySlug !== categorySlug) {
+      continue;
+    }
+
+    const key = `${product.title}|${product.imageSrc}|${product.categorySlug}`;
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+    uniqueProducts.push(product);
+  }
+
+  return uniqueProducts;
 }
 
 export function computeMaxCarouselIndex(

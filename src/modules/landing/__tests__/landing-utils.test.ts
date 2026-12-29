@@ -17,6 +17,8 @@ import {
 import {
   computeNextCarouselIndex,
   filterLandingProducts,
+  getUniqueCategoryProducts,
+  toCategoryFilterProduct,
   formatCategoryPieceCount,
   formatLandingPrice,
   formatSellerMeta,
@@ -122,6 +124,30 @@ describe("landing data & asset integrity", () => {
     expect(DISCOVER_SELLERS).toHaveLength(LANDING_COUNTS.DISCOVER_SELLERS);
   });
 
+  it("keeps one product card per unique piece inside a category page", () => {
+    const dresses = getUniqueCategoryProducts(SUGGESTED_PRODUCTS, "dresses");
+    expect(dresses.length).toBeGreaterThan(0);
+    expect(dresses.every((product) => product.categorySlug === "dresses")).toBe(
+      true
+    );
+    expect(new Set(dresses.map((product) => product.title)).size).toBe(
+      dresses.length
+    );
+  });
+
+  it("maps a category product onto the shared catalog filter attributes", () => {
+    const dress = getUniqueCategoryProducts(SUGGESTED_PRODUCTS, "dresses")[0];
+    expect(dress).toBeDefined();
+    if (!dress) {
+      throw new Error("Expected a dresses product.");
+    }
+
+    const filterProduct = toCategoryFilterProduct(dress);
+    expect(filterProduct.attributes.size).toBe("M");
+    expect(filterProduct.attributes.brands).toContain("Supreme");
+    expect(filterProduct.attributes.color).toBe("Terracotta");
+  });
+
   it("stores every asset as a local /assets/ path with zero temporary Figma URLs", () => {
     const assetValues = Object.values(LANDING_ASSETS);
     expect(assetValues.length).toBeGreaterThan(0);
@@ -129,6 +155,6 @@ describe("landing data & asset integrity", () => {
       expect(assetPath.startsWith("/assets/")).toBe(true);
       expect(assetPath.includes("figma.com")).toBe(false);
     }
-    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo.webp");
+    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo2.webp");
   });
 });

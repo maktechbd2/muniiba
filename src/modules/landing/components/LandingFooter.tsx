@@ -16,11 +16,16 @@ import {
 } from "../data";
 import type { LandingFooterLink } from "../types";
 
-function FooterLogo() {
+function FooterLogo({
+  onHomeClick,
+}: {
+  readonly onHomeClick?: () => void;
+}) {
   return (
     <Link
       href={LANDING_ROUTES.HOME}
       aria-label={HEADER_COPY.HOME_ARIA}
+      onClick={onHomeClick}
       className="relative block h-[46px] w-[182px] overflow-clip sm:h-[50.5px] sm:w-[200px]"
     >
       <span className="absolute inset-[6.6%_76.73%_6.59%_1.19%] block">
@@ -67,7 +72,11 @@ function FooterLinkList({
   );
 }
 
-export function LandingFooter() {
+export interface LandingFooterProps {
+  readonly onHomeClick?: () => void;
+}
+
+export function LandingFooter({ onHomeClick }: LandingFooterProps) {
   return (
     <footer
       className="w-full bg-[#2f3d33] pt-[48px] pb-[40px] text-[#f3efe4] xl:pt-[60px] xl:pb-[52px]"
@@ -77,7 +86,7 @@ export function LandingFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col items-start gap-[18px] md:col-span-2 lg:col-span-5">
             <div className="flex flex-col items-start gap-[14px]">
-              <FooterLogo />
+              <FooterLogo onHomeClick={onHomeClick} />
               <p className="font-[family-name:var(--font-story-script)] text-[22px] leading-[1.4] text-[#f3efe4] xl:text-[24px] xl:leading-[36px]">
                 {FOOTER_COPY.TAGLINE}
               </p>

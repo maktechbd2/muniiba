@@ -80,11 +80,13 @@ test.describe("Seller Page E2E workflows", () => {
     await firstFollowButton.click();
     await expect(firstFollowButton).toHaveAttribute("aria-pressed", "false");
 
-    // Category filter + Clear filters reset
-    await page.getByRole("button", { name: "Abayas" }).click();
-    await expect(page.getByText("Showing sellers for")).toBeVisible();
-    await page.getByRole("button", { name: "Clear filters" }).first().click();
-    await expect(cards).toHaveCount(12);
+    // Category links leave the seller directory for the matching catalog
+    const categoryNav = page.getByRole("navigation", {
+      name: "Product categories",
+    });
+    await expect(
+      categoryNav.getByRole("link", { name: "Dresses" })
+    ).toHaveAttribute("href", "/categories/dresses");
 
     // Search empty state + reset
     await page

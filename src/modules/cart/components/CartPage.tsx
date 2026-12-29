@@ -6,24 +6,12 @@ import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
 import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
-import { NAV_CATEGORIES } from "@/modules/landing/data";
+import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { useMobileNav } from "@/modules/landing/hooks/useMobileNav";
 import { useCartStore } from "../cart-store";
 import { CART_COPY, CART_IDS } from "../constants";
 import { countCartItems } from "../utils";
 import { CartSection } from "./CartSection";
-
-/** Same destinations as the footer: Abayas has its own page. */
-const CART_NAV_CATEGORY_LINKS: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(
-    NAV_CATEGORIES.map(({ slug }) => [
-      slug,
-      `${LANDING_ROUTES.CATEGORY_PREFIX}${slug}`,
-    ])
-  ),
-  abayas: LANDING_ROUTES.ABAYAS,
-};
 
 function handleNoopNavAction() {
   // Categories are links here, and there is no product search page to open yet.
@@ -61,7 +49,7 @@ export function CartPage() {
           isMobileMenuOpen={mobileNav.isOpen}
           categories={NAV_CATEGORIES}
           activeCategorySlug={null}
-          categoryLinks={CART_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           onDraftQueryChange={setHeaderQuery}
           onSubmitSearch={handleNoopNavAction}
           onToggleMobileMenu={mobileNav.toggle}
@@ -71,7 +59,7 @@ export function CartPage() {
         <CategoryNavBar
           categories={NAV_CATEGORIES}
           activeCategorySlug={null}
-          categoryLinks={CART_NAV_CATEGORY_LINKS}
+          categoryLinks={NAV_CATEGORY_LINKS}
           activeVariant="text"
           onSelectCategory={handleNoopNavAction}
         />

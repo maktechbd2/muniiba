@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ABAYAS_COUNTS } from "../constants";
-import { ABAYAS_CATALOG_PRODUCTS, ABAYAS_FILTER_DEFINITIONS } from "../data";
+import {
+  ABAYAS_CATALOG_PRODUCTS,
+  ABAYAS_FILTER_DEFINITIONS,
+  getAbayaFilterAttributes,
+} from "../data";
 import { abayasSearchSchema, sanitizeAbayasSearchQuery } from "../schema";
 import {
   filterAbayasCatalog,
@@ -45,6 +49,13 @@ describe("abayas catalog data integrity & filter utilities", () => {
       "Brand",
       "Fabric",
     ]);
+  });
+
+  it("returns filter attributes for a catalog product slug", () => {
+    const attributes = getAbayaFilterAttributes("elegant-womens-dress");
+    expect(attributes?.size).toBe("M");
+    expect(attributes?.brands).toContain("Supreme");
+    expect(getAbayaFilterAttributes("missing-slug")).toBeNull();
   });
 
   it("contains exactly 55 products matching the 11x5 Figma 81:7539 grid", () => {

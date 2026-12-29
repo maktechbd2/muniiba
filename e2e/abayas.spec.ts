@@ -32,6 +32,17 @@ test.describe("Abayas Page E2E workflows", () => {
 
     await abayasLink.click();
     await expect(page).toHaveURL(/\/abayas$/);
+    await expect(page).toHaveTitle(
+      "Abayas - Timeless Modesty, Effortless Elegance | Labiso | Muniiba"
+    );
+    const dressesLink = categoryNav.getByRole("link", { name: "Dresses" });
+    await expect(dressesLink).toHaveAttribute("href", "/categories/dresses");
+    await dressesLink.click();
+    await expect(page).toHaveURL(/\/categories\/dresses$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Dresses" })
+    ).toBeVisible();
+    await page.goto("/abayas", { waitUntil: "networkidle" });
     await expect(
       page.getByRole("heading", { level: 1, name: "Abayas" })
     ).toBeVisible();

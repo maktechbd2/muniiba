@@ -70,7 +70,7 @@ export const ABAYAS_COPY = {
 } as const;
 
 export const ABAYAS_SEO = {
-  TITLE: "Abayas — Timeless Modesty, Effortless Elegance | Labiso",
+  TITLE: "Abayas - Timeless Modesty, Effortless Elegance | Labiso",
   DESCRIPTION:
     "Explore curated new and pre-loved abayas on Labiso. Filter by size, condition, price, sleeve length, fabric, and more.",
 } as const;

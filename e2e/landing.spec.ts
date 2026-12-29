@@ -63,15 +63,23 @@ test.describe("Landing Page E2E workflows", () => {
     );
     await page.getByRole("button", { name: "Clear filters" }).first().click();
 
-    // Category filter toggle
+    // Category links open the matching category page
     const categoryNav = page.getByRole("navigation", {
       name: "Product categories",
     });
-    const dressesBtn = categoryNav.getByRole("button", { name: "Dresses" });
-    await dressesBtn.click();
-    await expect(dressesBtn).toHaveAttribute("aria-pressed", "true");
-    await dressesBtn.click();
-    await expect(dressesBtn).toHaveAttribute("aria-pressed", "false");
+    const dressesLink = categoryNav.getByRole("link", { name: "Dresses" });
+    await expect(dressesLink).toHaveAttribute("href", "/categories/dresses");
+    await dressesLink.click();
+    await expect(page).toHaveURL(/\/categories\/dresses$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Dresses" })
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Size" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Fabric" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Remove Supreme/i })
+    ).toBeVisible();
+    await page.goto("/", { waitUntil: "networkidle" });
 
     // Carousel navigation
     const nextBtn = page.getByRole("button", { name: "Next categories" });

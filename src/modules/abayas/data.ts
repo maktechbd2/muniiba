@@ -221,3 +221,28 @@ function buildAbayaCatalog(): readonly AbayaCatalogProduct[] {
 
 export const ABAYAS_CATALOG_PRODUCTS: readonly AbayaCatalogProduct[] =
   buildAbayaCatalog();
+
+export function getAbayaFilterAttributes(
+  slugPrefix: string
+): AbayaCatalogProduct["attributes"] | null {
+  const template = ABAYA_ROW_TEMPLATES.find(
+    (row) => row.slugPrefix === slugPrefix
+  );
+  if (!template) {
+    return null;
+  }
+
+  return {
+    size: DEFAULT_ABAYA_SIZE,
+    condition: template.condition,
+    priceRange: ABAYAS_PRICE_TIERS.BETWEEN_100_200,
+    sleeveLength: template.sleeveLength,
+    sheerness: template.sheerness,
+    length: template.length,
+    fit: template.fit,
+    occasion: template.occasion,
+    color: template.color,
+    brands: [ABAYAS_COPY.DEFAULT_ACTIVE_BRAND, template.secondaryBrand],
+    fabric: template.fabric,
+  };
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HEADER_COPY } from "@/modules/landing/constants";
 import { SellerPage } from "../components/SellerPage";
@@ -68,16 +68,20 @@ describe("SellerPage integration", () => {
     );
   });
 
-  it("filters sellers via header search and category navigation and resets via Clear filters", () => {
+  it("filters sellers via header search and resets via Clear filters", () => {
     render(<SellerPage />);
 
-    const abayasButton = screen.getByRole("button", { name: "Abayas" });
-    fireEvent.click(abayasButton);
-
-    expect(abayasButton).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByText(new RegExp(SELLERS_PAGE_COPY.FILTER_RESULTS_PREFIX))
-    ).toBeInTheDocument();
+    const categoryNav = within(
+      screen.getByRole("navigation", { name: HEADER_COPY.CATEGORY_NAV_ARIA })
+    );
+    expect(categoryNav.getByRole("link", { name: "Abayas" })).toHaveAttribute(
+      "href",
+      "/abayas"
+    );
+    expect(categoryNav.getByRole("link", { name: "Dresses" })).toHaveAttribute(
+      "href",
+      "/categories/dresses"
+    );
 
     const searchInput = screen.getByPlaceholderText(
       HEADER_COPY.SEARCH_PLACEHOLDER

@@ -28,6 +28,34 @@ export const NAV_CATEGORIES: readonly LandingNavCategory[] = [
   { id: "cat-accessories", label: "Accessories", slug: "accessories" },
 ];
 
+export const EXTRA_CATEGORY_PAGES: readonly LandingNavCategory[] = [
+  { id: "cat-swimwear", label: "Swimwear", slug: "swimwear" },
+];
+
+export function getNavCategoryHref(slug: string): string {
+  if (slug === "abayas") {
+    return LANDING_ROUTES.ABAYAS;
+  }
+
+  return `${LANDING_ROUTES.CATEGORY_PREFIX}${slug}`;
+}
+
+export const NAV_CATEGORY_LINKS: Readonly<Record<string, string>> =
+  Object.fromEntries(
+    NAV_CATEGORIES.map(({ slug }) => [slug, getNavCategoryHref(slug)])
+  );
+
+export const CATEGORY_PAGES: readonly LandingNavCategory[] = [
+  ...NAV_CATEGORIES,
+  ...EXTRA_CATEGORY_PAGES,
+];
+
+export function resolveCategoryPage(
+  slug: string
+): LandingNavCategory | null {
+  return CATEGORY_PAGES.find((category) => category.slug === slug) ?? null;
+}
+
 export const HERO_HIGHLIGHTS: readonly LandingHeroHighlight[] = [
   {
     id: "highlight-discover",

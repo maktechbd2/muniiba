@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HEADER_COPY } from "@/modules/landing/constants";
+import { NAV_CATEGORIES } from "@/modules/landing/data";
 import { AbayasPage } from "../components/AbayasPage";
 import { ABAYAS_COPY, ABAYAS_COUNTS, ABAYAS_IDS } from "../constants";
 import { ABAYAS_FILTER_DEFINITIONS } from "../data";
@@ -43,6 +44,23 @@ describe("AbayasPage integration", () => {
     expect(screen.getAllByRole("article")).toHaveLength(
       ABAYAS_COUNTS.TOTAL_PRODUCTS
     );
+  });
+
+  it("links every header category so shoppers can leave Abayas for another category", () => {
+    render(<AbayasPage />);
+
+    const categoryNav = within(
+      screen.getByRole("navigation", { name: HEADER_COPY.CATEGORY_NAV_ARIA })
+    );
+
+    for (const category of NAV_CATEGORIES) {
+      expect(
+        categoryNav.getByRole("link", { name: category.label })
+      ).toHaveAttribute(
+        "href",
+        category.slug === "abayas" ? "/abayas" : `/categories/${category.slug}`
+      );
+    }
   });
 
   it("opens filter dropdowns, selects options, removes chips, and clears all filters", () => {
