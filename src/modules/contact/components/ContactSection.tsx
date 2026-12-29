@@ -40,14 +40,15 @@ function FormCardEyebrow() {
       <p
         className={cn(
           JAKARTA_CLASSES,
-          "flex items-center gap-[2px] text-[12px] leading-[16px] font-semibold text-[#444748]"
+          "flex items-center gap-[4px] text-[12px] leading-[16px] font-semibold text-[#444748]"
         )}
       >
+        {/* The lock is bottom-heavy, so it sits 1px higher to look centred. */}
         <LockKeyhole
           aria-hidden="true"
-          className="size-[16px] shrink-0 text-[#059669]"
+          className="block size-[15px] shrink-0 -translate-y-px text-[#059669]"
         />
-        {CONTACT_COPY.FORM_BADGE}
+        <span className="block">{CONTACT_COPY.FORM_BADGE}</span>
       </p>
     </div>
   );
