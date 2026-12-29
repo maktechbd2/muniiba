@@ -12,6 +12,7 @@ export const LANDING_ROUTES = {
   FEES: "/fees",
   BUYER_PROTECTION: "/buyer-protection",
   SELLER_GUIDELINES: "/seller-guidelines",
+  FAQ: "/faq",
   SELLERS: "/sellers",
   ABAYAS: "/abayas",
   CATEGORY_PREFIX: "/categories/",
