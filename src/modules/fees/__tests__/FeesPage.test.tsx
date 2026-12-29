@@ -154,10 +154,10 @@ describe("Footer Fees link", () => {
       LANDING_ROUTES.HOW_IT_WORKS
     );
     expect(
-      screen.getByRole("link", { name: "Buyer Protection" })
+      screen.getByRole("link", { name: "About Us" })
     ).toHaveAttribute(
       "href",
-      `${LANDING_ROUTES.STORY}&section=buyer-protection`
+      LANDING_ROUTES.ABOUT
     );
   });
 });
