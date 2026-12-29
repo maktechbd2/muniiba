@@ -28,6 +28,9 @@ test.describe("Login Page E2E workflows", () => {
       page.getByRole("heading", { level: 1, name: "Welcome Back" })
     ).toBeVisible();
     await expect(
+      page.getByRole("link", { name: "Labiso home" }).locator("img")
+    ).toHaveAttribute("src", "/assets/logo2.webp");
+    await expect(
       page.getByText("Log in to discover and shop pre-loved modest fashion.")
     ).toBeVisible();
     await expect(

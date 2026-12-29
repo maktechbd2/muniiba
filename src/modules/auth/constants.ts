@@ -22,20 +22,8 @@ export const LOGIN_ELEMENT_IDS = {
 } as const;
 
 export const AUTH_ASSETS = {
-  BRAND_WORDMARK: {
-    SRC: "/assets/auth/brand-logo-wordmark.svg",
-    WIDTH: 177,
-    HEIGHT: 33,
-  },
-  BRAND_RULES: {
-    SRC: "/assets/auth/brand-logo-rules.svg",
-    WIDTH: 190,
-    HEIGHT: 1,
-  },
-  BRAND_TAGLINE: {
-    SRC: "/assets/auth/brand-logo-tagline.svg",
-    WIDTH: 159,
-    HEIGHT: 8,
+  BRAND_LOGO: {
+    SRC: "/assets/logo2.webp",
   },
   GOOGLE_ICON: {
     SRC: "/assets/auth/icon-google.svg",

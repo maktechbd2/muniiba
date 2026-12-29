@@ -54,6 +54,11 @@ describe("LoginScreen & LoginCard integration", () => {
     expect(
       screen.getByRole("link", { name: LOGIN_COPY.BACK_TO_HOME })
     ).toHaveAttribute("href", AUTH_ROUTES.HOME);
+
+    const logo = screen
+      .getByRole("link", { name: LOGIN_COPY.HOME_ARIA })
+      .querySelector("img");
+    expect(logo).toHaveAttribute("src", "/assets/logo2.webp");
   });
 
   it("toggles password visibility with accessible button state", () => {
