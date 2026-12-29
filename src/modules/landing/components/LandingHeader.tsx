@@ -43,36 +43,16 @@ function LabisoHeaderLogo() {
     <Link
       href={LANDING_ROUTES.HOME}
       aria-label={HEADER_COPY.HOME_ARIA}
-      className="relative block h-[42px] w-[148px] shrink-0 overflow-clip sm:h-[50px] sm:w-[178px] xl:h-[56.42px] xl:w-[200px]"
+      className="relative block h-[42px] w-[148px] shrink-0 cursor-pointer overflow-clip sm:h-[50px] sm:w-[178px] xl:h-[56.42px] xl:w-[200px]"
     >
-      <span className="absolute inset-[9.5%_5.95%_32.48%_5.31%] block">
-        <Image
-          src={LANDING_ASSETS.LOGO_WORDMARK}
-          alt={HEADER_COPY.BRAND_NAME}
-          fill
-          unoptimized
-          className="object-contain"
-        />
-      </span>
-      <span className="absolute inset-[89.2%_2.87%_9.62%_2.24%] block">
-        <Image
-          src={LANDING_ASSETS.LOGO_RULES}
-          alt=""
-          aria-hidden="true"
-          fill
-          unoptimized
-        />
-      </span>
-      <span className="absolute inset-[82.92%_10.6%_2.99%_10.14%] block">
-        <Image
-          src={LANDING_ASSETS.LOGO_TAGLINE}
-          alt=""
-          aria-hidden="true"
-          fill
-          unoptimized
-          className="object-contain"
-        />
-      </span>
+      <Image
+        src={LANDING_ASSETS.LOGO}
+        alt={HEADER_COPY.BRAND_NAME}
+        fill
+        unoptimized
+        priority
+        className="object-contain object-left"
+      />
     </Link>
   );
 }

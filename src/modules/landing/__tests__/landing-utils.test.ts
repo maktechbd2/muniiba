@@ -122,12 +122,13 @@ describe("landing data & asset integrity", () => {
     expect(DISCOVER_SELLERS).toHaveLength(LANDING_COUNTS.DISCOVER_SELLERS);
   });
 
-  it("stores every asset as a local /assets/landing/ path with zero temporary Figma URLs", () => {
+  it("stores every asset as a local /assets/ path with zero temporary Figma URLs", () => {
     const assetValues = Object.values(LANDING_ASSETS);
     expect(assetValues.length).toBeGreaterThan(0);
     for (const assetPath of assetValues) {
-      expect(assetPath.startsWith("/assets/landing/")).toBe(true);
+      expect(assetPath.startsWith("/assets/")).toBe(true);
       expect(assetPath.includes("figma.com")).toBe(false);
     }
+    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo.png");
   });
 });
