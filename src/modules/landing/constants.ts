@@ -26,7 +26,7 @@ export const LANDING_ASSETS = {
   ANNOUNCEMENT_SPARKLES: "/assets/landing/announcement-sparkles.svg",
   ANNOUNCEMENT_DIVIDER: "/assets/landing/announcement-divider.svg",
   ANNOUNCEMENT_ARROW: "/assets/landing/announcement-arrow-right.svg",
-  LOGO: "/assets/logo.png",
+  LOGO: "/assets/logo.webp",
   ICON_SEARCH: "/assets/landing/icon-search.svg",
   ICON_HEADER_HEART: "/assets/landing/icon-header-heart.svg",
   ICON_HEADER_CART: "/assets/landing/icon-header-cart.svg",

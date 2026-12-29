@@ -129,6 +129,6 @@ describe("landing data & asset integrity", () => {
       expect(assetPath.startsWith("/assets/")).toBe(true);
       expect(assetPath.includes("figma.com")).toBe(false);
     }
-    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo.png");
+    expect(LANDING_ASSETS.LOGO).toBe("/assets/logo.webp");
   });
 });
