@@ -302,7 +302,7 @@ export const FOOTER_COMPANY_LINKS: readonly LandingFooterLink[] = [
     href: LANDING_ROUTES.SELLER_GUIDELINES,
   },
   { label: "FAQ", href: LANDING_ROUTES.FAQ },
-  { label: "Contact", href: `${LANDING_ROUTES.STORY}&section=contact` },
+  { label: "Contact", href: LANDING_ROUTES.CONTACT },
 ];
 
 export const FOOTER_LEGAL_LINKS: readonly LandingFooterLink[] = [

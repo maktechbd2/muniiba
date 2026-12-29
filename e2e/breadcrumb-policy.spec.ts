@@ -17,6 +17,7 @@ const PAGES_WITHOUT_BREADCRUMB = [
   "/buyer-protection",
   "/seller-guidelines",
   "/faq",
+  "/contact",
 ] as const;
 
 /** Category or list pages, and the pages nested inside them. */
