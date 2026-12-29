@@ -72,19 +72,37 @@ test.describe("Footer -> How It Works", () => {
     await expect(page).toHaveURL(PAGE_URL);
   });
 
-  test("the seller photo stays in view on tall screens while the steps scroll", async ({
+  test("the left photo stays put while the seller steps scroll, then the section moves on", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto(PAGE_PATH, { waitUntil: "networkidle" });
 
+    const photo = page.getByRole("img", { name: /^Two women/ });
     await page
       .getByRole("heading", { level: 3, name: "Reach Your Audience" })
       .evaluate((node) => node.scrollIntoView({ block: "center" }));
+    const pinnedY = (await photo.boundingBox())!.y;
 
-    await expect(
-      page.getByRole("img", { name: /^Two women/ })
-    ).toBeInViewport({ ratio: 0.95 });
+    await page.evaluate(() => window.scrollBy(0, 160));
+    const heldY = (await photo.boundingBox())!.y;
+    expect(Math.abs(heldY - pinnedY)).toBeLessThan(12);
+    await expect(photo).toBeInViewport({ ratio: 0.9 });
+
+    const startShopping = page
+      .getByRole("main")
+      .getByRole("link", { name: "Start Shopping" })
+      .filter({ visible: true })
+      .last();
+    await startShopping.evaluate((node) =>
+      node.scrollIntoView({ block: "nearest" })
+    );
+    await expect(startShopping).toBeInViewport();
+
+    await page
+      .getByRole("heading", { level: 2, name: /More Than a Marketplace/ })
+      .evaluate((node) => node.scrollIntoView({ block: "start" }));
+    await expect(photo).not.toBeInViewport();
   });
 });
 

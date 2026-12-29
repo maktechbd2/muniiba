@@ -163,9 +163,11 @@ describe("Footer How It Works link", () => {
       "href",
       LANDING_ROUTES.ABOUT
     );
-    expect(screen.getByRole("link", { name: "Fees" })).toHaveAttribute(
+    expect(
+      screen.getByRole("link", { name: "Buyer Protection" })
+    ).toHaveAttribute(
       "href",
-      `${LANDING_ROUTES.STORY}&section=fees`
+      `${LANDING_ROUTES.STORY}&section=buyer-protection`
     );
   });
 });

@@ -57,7 +57,7 @@ function FooterLinkList({
         <li key={link.label}>
           <Link
             href={link.href}
-            className="inline-flex items-center rounded-[4px] py-[8px] pr-[20px] font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-75 xl:py-[10px] xl:text-[16px]"
+            className="inline-flex cursor-pointer items-center rounded-[4px] py-[8px] pr-[20px] font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-75 xl:py-[10px] xl:text-[16px]"
           >
             {link.label}
           </Link>

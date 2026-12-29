@@ -20,7 +20,7 @@ function SkipToContentLink() {
 export function HowItWorksPage() {
   return (
     <div
-      className="flex min-h-screen w-full flex-col overflow-x-clip bg-white text-[#1e2621]"
+      className="flex min-h-screen w-full flex-col bg-white text-[#1e2621]"
       data-node-id="45:2329"
     >
       <SkipToContentLink />

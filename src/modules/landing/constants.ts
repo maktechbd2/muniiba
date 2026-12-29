@@ -9,6 +9,7 @@ export const LANDING_ROUTES = {
   STORY: "/products?collection=story",
   ABOUT: "/about",
   HOW_IT_WORKS: "/how-it-works",
+  FEES: "/fees",
   SELLERS: "/sellers",
   ABAYAS: "/abayas",
   CATEGORY_PREFIX: "/categories/",

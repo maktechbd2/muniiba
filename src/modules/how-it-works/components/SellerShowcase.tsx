@@ -12,7 +12,7 @@ import {
 /** The gradient is darker than Figma so the caption passes AA over the pale robe. */
 function MerchantSpotlight() {
   return (
-    <figure className="relative aspect-[4/5] w-full sm:aspect-[602/570] lg:max-xl:aspect-[4/5] overflow-hidden rounded-[16px] bg-[#f0eded] shadow-[0_20px_25px_-5px_#0000001a,0_8px_10px_-6px_#0000001a]">
+    <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#f0eded] shadow-[0_20px_25px_-5px_#0000001a,0_8px_10px_-6px_#0000001a] sm:aspect-[602/570] lg:aspect-auto lg:h-[min(570px,calc(100dvh-460px))] lg:min-h-[240px]">
       <Image
         src={HOW_IT_WORKS_ASSETS.MERCHANT_SPOTLIGHT}
         alt={HOW_IT_WORKS_COPY.SPOTLIGHT_IMAGE_ALT}
@@ -64,10 +64,13 @@ function FoundingSellersCard() {
   );
 }
 
-/** Sticky only on screens tall enough to show it whole below the header. */
+/**
+ * The left column sticks below the header while the steps scroll.
+ * It releases when the split row ends, so Start Shopping can leave with the section.
+ */
 export function SellerShowcase() {
   return (
-    <div className="flex flex-col gap-[24px] self-start lg:[@media(min-height:64rem)]:sticky lg:[@media(min-height:64rem)]:top-[217px] xl:gap-[32px]">
+    <div className="flex flex-col gap-[16px] self-start lg:sticky lg:top-[209px] lg:max-h-[calc(100dvh-225px)] xl:gap-[24px]">
       <MerchantSpotlight />
       <FoundingSellersCard />
     </div>
