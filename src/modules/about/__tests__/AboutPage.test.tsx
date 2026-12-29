@@ -126,9 +126,9 @@ describe("Footer About Us link", () => {
       "href",
       "/about"
     );
-    expect(screen.getByRole("link", { name: "Seller Guidelines" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Fees" })).toHaveAttribute(
       "href",
-      `${LANDING_ROUTES.STORY}&section=seller-guidelines`
+      LANDING_ROUTES.FEES
     );
   });
 });

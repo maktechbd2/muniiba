@@ -299,7 +299,7 @@ export const FOOTER_COMPANY_LINKS: readonly LandingFooterLink[] = [
   { label: "Buyer Protection", href: LANDING_ROUTES.BUYER_PROTECTION },
   {
     label: "Seller Guidelines",
-    href: `${LANDING_ROUTES.STORY}&section=seller-guidelines`,
+    href: LANDING_ROUTES.SELLER_GUIDELINES,
   },
   { label: "FAQ", href: `${LANDING_ROUTES.STORY}&section=faq` },
   { label: "Contact", href: `${LANDING_ROUTES.STORY}&section=contact` },
