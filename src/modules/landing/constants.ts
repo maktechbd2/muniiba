@@ -15,6 +15,7 @@ export const LANDING_ROUTES = {
   FAQ: "/faq",
   CONTACT: "/contact",
   TERMS: "/terms",
+  PRIVACY: "/privacy",
   SELLERS: "/sellers",
   ABAYAS: "/abayas",
   CATEGORY_PREFIX: "/categories/",

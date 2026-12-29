@@ -307,7 +307,7 @@ export const FOOTER_COMPANY_LINKS: readonly LandingFooterLink[] = [
 
 export const FOOTER_LEGAL_LINKS: readonly LandingFooterLink[] = [
   { label: "Terms Of Service", href: LANDING_ROUTES.TERMS },
-  { label: "Privacy Policy", href: `${LANDING_ROUTES.STORY}&legal=privacy` },
+  { label: "Privacy Policy", href: LANDING_ROUTES.PRIVACY },
 ];
 
 export const FOOTER_SOCIAL_LINKS: readonly LandingSocialLink[] = [
