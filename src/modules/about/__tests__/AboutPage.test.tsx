@@ -94,12 +94,16 @@ describe("AboutPage integration", () => {
       LANDING_ROUTES.ABAYAS
     );
 
-    const bagLink = screen.getByRole("link", { name: HEADER_COPY.BAG_ARIA });
+    const bagLink = screen.getByRole("link", {
+      name: new RegExp(`^${HEADER_COPY.BAG_ARIA}`),
+    });
     expect(bagLink).toHaveTextContent(
       String(useCartStore.getState().items.length)
     );
     expect(
-      screen.getByRole("link", { name: HEADER_COPY.WISHLIST_ARIA })
+      screen.getByRole("link", {
+        name: new RegExp(`^${HEADER_COPY.WISHLIST_ARIA}`),
+      })
     ).toHaveTextContent(String(useWishlistStore.getState().productIds.length));
   });
 

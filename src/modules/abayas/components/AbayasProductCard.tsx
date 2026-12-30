@@ -108,7 +108,7 @@ export function AbayasProductCard({
           </span>
           {product.compareAtPrice !== undefined && (
             <span
-              className="font-[family-name:var(--font-fraunces)] text-[15px] font-medium leading-[1.3] text-[#b5b5b5] line-through sm:text-[16px]"
+              className="font-[family-name:var(--font-fraunces)] text-[15px] font-medium leading-[1.3] text-[#767676] line-through sm:text-[16px]"
               style={FRAUNCES_VARIATION_STYLE}
             >
               {formatAbayaPrice(product.compareAtPrice)}

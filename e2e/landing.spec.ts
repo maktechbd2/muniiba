@@ -134,7 +134,7 @@ test.describe("Landing Page E2E workflows", () => {
     const categoryNav = page.getByRole("navigation", {
       name: "Product categories",
     });
-    const scroller = categoryNav.locator("div").first();
+    const scroller = categoryNav.locator(".category-nav-scroller");
     const accessoriesLink = categoryNav.getByRole("link", {
       name: "Accessories",
     });

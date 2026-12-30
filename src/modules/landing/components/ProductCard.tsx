@@ -100,7 +100,7 @@ export function ProductCard({
             {formatLandingPrice(product.priceDollars)}
           </span>
           {product.compareAtDollars !== undefined && (
-            <span className="font-[family-name:var(--font-manrope)] text-[20px] font-bold leading-normal text-[#b5b5b5] line-through xl:text-[24px]">
+            <span className="font-[family-name:var(--font-manrope)] text-[20px] font-bold leading-normal text-[#767676] line-through xl:text-[24px]">
               {formatLandingPrice(product.compareAtDollars)}
             </span>
           )}

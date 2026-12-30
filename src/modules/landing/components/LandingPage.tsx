@@ -126,7 +126,7 @@ export function LandingPage() {
     search.clearFilters();
     mobileNav.close();
     window.scrollTo(0, 0);
-  }, [mobileNav.close, search.clearFilters]);
+  }, [mobileNav, search]);
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-white text-[#1e2621]">

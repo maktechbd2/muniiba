@@ -150,6 +150,18 @@ interface HeaderActionLinkProps extends HeaderActionIconProps {
   readonly count: number;
 }
 
+function getHeaderActionAriaLabel(
+  label: string,
+  count: number,
+  isActive: boolean
+): string {
+  if (isActive || count <= LANDING_COUNTS.EMPTY_COUNT) {
+    return label;
+  }
+
+  return `${label}, ${formatBadgeCounter(count)}`;
+}
+
 function HeaderActionLink({
   href,
   label,
@@ -160,7 +172,7 @@ function HeaderActionLink({
   return (
     <Link
       href={href}
-      aria-label={label}
+      aria-label={getHeaderActionAriaLabel(label, count, Boolean(isActive))}
       aria-current={isActive ? "page" : undefined}
       className="relative flex size-[30px] cursor-pointer items-center justify-center text-[#1e2621] transition-transform duration-200 hover:scale-110 hover:text-[#5e7563]"
     >

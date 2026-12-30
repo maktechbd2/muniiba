@@ -72,7 +72,7 @@ export function SellerCard({
           <p className="font-[family-name:var(--font-manrope)] text-[15px] font-normal leading-normal text-[#6b6b6b] xl:text-[16px]">
             {seller.specialty}
           </p>
-          <p className="font-[family-name:var(--font-manrope)] text-[14px] font-normal leading-normal text-[#86837d]">
+          <p className="font-[family-name:var(--font-manrope)] text-[14px] font-normal leading-normal text-[#6b6b6b]">
             {formatSellerPiecesMeta(seller.pieceCount, seller.city)}
           </p>
         </div>

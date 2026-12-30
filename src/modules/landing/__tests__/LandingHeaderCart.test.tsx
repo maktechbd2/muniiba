@@ -30,7 +30,9 @@ function renderCartLink(isCartActive?: boolean) {
       onSelectCategory={vi.fn()}
     />
   );
-  return screen.getByRole("link", { name: HEADER_COPY.BAG_ARIA });
+  return screen.getByRole("link", {
+    name: new RegExp(`^${HEADER_COPY.BAG_ARIA}`),
+  });
 }
 
 describe("LandingHeader cart icon", () => {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HEADER_COPY, LANDING_BREAKPOINTS } from "../constants";
 import type { LandingNavCategory } from "../types";
+import "./category-nav.css";
 
 export interface CategoryNavBarProps {
   readonly categories: readonly LandingNavCategory[];
@@ -33,7 +34,15 @@ function getCategoryItemClasses(
   return `${base} bg-[#5e7563] font-medium text-white shadow-xs`;
 }
 
+function getCompactCategoryNavQuery(): string {
+  return `(max-width: ${LANDING_BREAKPOINTS.COMPACT_CATEGORY_NAV_MAX_PX}px)`;
+}
+
 function isCompactCategoryNav(): boolean {
+  if (typeof window.matchMedia === "function") {
+    return window.matchMedia(getCompactCategoryNavQuery()).matches;
+  }
+
   return window.innerWidth <= LANDING_BREAKPOINTS.COMPACT_CATEGORY_NAV_MAX_PX;
 }
 
@@ -70,13 +79,35 @@ export function CategoryNavBar({
       return;
     }
 
+    const compactQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia(getCompactCategoryNavQuery())
+        : null;
+
+    const resizeObserver =
+      typeof ResizeObserver === "function"
+        ? new ResizeObserver(() => {
+            updateScrollFades();
+          })
+        : null;
+
     updateScrollFades();
     scroller.addEventListener("scroll", updateScrollFades, { passive: true });
-    window.addEventListener("resize", updateScrollFades);
+    resizeObserver?.observe(scroller);
+    if (compactQuery) {
+      compactQuery.addEventListener("change", updateScrollFades);
+    } else {
+      window.addEventListener("resize", updateScrollFades);
+    }
 
     return () => {
       scroller.removeEventListener("scroll", updateScrollFades);
-      window.removeEventListener("resize", updateScrollFades);
+      resizeObserver?.disconnect();
+      if (compactQuery) {
+        compactQuery.removeEventListener("change", updateScrollFades);
+      } else {
+        window.removeEventListener("resize", updateScrollFades);
+      }
     };
   }, [categories.length]);
 
