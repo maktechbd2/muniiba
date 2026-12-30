@@ -31,6 +31,12 @@ const PAGES_WITH_BREADCRUMB = [
   "/sellers",
 ] as const;
 
+/** Account pages: guarded, so they need a session before the check. */
+const ACCOUNT_PAGES_WITHOUT_BREADCRUMB = [
+  "/account",
+  "/account/orders",
+] as const;
+
 const AUTH_PAGES = ["/login", "/register"] as const;
 
 function visibleBreadcrumb(page: Page) {
@@ -43,6 +49,23 @@ test.describe("Breadcrumb policy", () => {
   for (const path of PAGES_WITHOUT_BREADCRUMB) {
     test(`${path} has no breadcrumb`, async ({ page }) => {
       await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeAttached();
+      await expect(visibleBreadcrumb(page)).toHaveCount(0);
+    });
+  }
+
+  for (const path of ACCOUNT_PAGES_WITHOUT_BREADCRUMB) {
+    test(`${path} has no breadcrumb`, async ({ page }) => {
+      await page.request.post("/api/auth/session", {
+        data: {
+          userId: "demo-user",
+          email: "demo@labiso.com",
+          name: "Atik Adnan",
+          role: "CUSTOMER",
+        },
+      });
+      await page.goto(path);
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.getByRole("heading", { level: 1 })).toBeAttached();
       await expect(visibleBreadcrumb(page)).toHaveCount(0);
     });

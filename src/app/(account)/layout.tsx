@@ -1,31 +1,47 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { Fraunces, Inter, Manrope, Poppins, Roboto } from "next/font/google";
+import { DashboardShell } from "@/modules/user-dashboard";
 
-const ACCOUNT_NAV = [
-  { href: "/account", label: "Overview" },
-  { href: "/account/orders", label: "Orders" },
-  { href: "/account/addresses", label: "Addresses" },
-  { href: "/account/wishlist", label: "Wishlist" },
-] as const;
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  axes: ["SOFT", "WONK"],
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-inter",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-poppins",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-roboto",
+});
+
+const FONT_VARIABLES = [fraunces, manrope, inter, poppins, roboto]
+  .map((font) => font.variable)
+  .join(" ");
 
 export default function AccountLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto grid min-h-screen w-full max-w-6xl grid-cols-1 gap-8 px-4 py-10 md:grid-cols-[220px_1fr]">
-      <aside className="flex flex-col gap-1 border-r border-border pr-4">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          My Account
-        </h2>
-        {ACCOUNT_NAV.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="rounded-md px-3 py-2 text-sm hover:bg-muted"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </aside>
-      <main>{children}</main>
+    <div
+      className={`${FONT_VARIABLES} font-[family-name:var(--font-manrope)] antialiased`}
+    >
+      <DashboardShell>{children}</DashboardShell>
     </div>
   );
 }

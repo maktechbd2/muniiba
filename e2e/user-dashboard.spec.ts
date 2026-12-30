@@ -1,0 +1,90 @@
+import { expect, test, type Page } from "@playwright/test";
+
+if (process.env.E2E_BASE_URL) {
+  test.use({ baseURL: process.env.E2E_BASE_URL });
+}
+
+const BREAKPOINTS = [
+  { name: "Desktop", width: 1920, height: 1080 },
+  { name: "Laptop L", width: 1440, height: 900 },
+  { name: "Laptop", width: 1024, height: 768 },
+  { name: "Tablet", width: 768, height: 1024 },
+  { name: "Mobile L", width: 425, height: 812 },
+  { name: "Mobile M", width: 375, height: 812 },
+  { name: "Mobile S", width: 320, height: 740 },
+] as const;
+
+const SIDEBAR_MIN_WIDTH = 1024;
+
+async function signInAsDemo(page: Page) {
+  await page.goto("/login", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Continue as demo user" }).click();
+  await expect(page).toHaveURL(/\/account\/orders$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "My Orders" })
+  ).toBeVisible();
+}
+
+test.describe("User dashboard: My Orders", () => {
+  test("redirects guests to login", async ({ page }) => {
+    await page.goto("/account/orders");
+    await expect(page).toHaveURL(/\/login\?next=/);
+  });
+
+  test("demo login, filtering, cancelling and logout", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signInAsDemo(page);
+
+    const cards = page.getByRole("article");
+    await expect(cards).toHaveCount(9);
+
+    await page.getByRole("button", { name: "Paid", exact: true }).click();
+    await expect(cards).toHaveCount(3);
+
+    await cards.first().getByRole("button", { name: /^Cancel/ }).click();
+    await page.getByRole("button", { name: "Yes, cancel order" }).click();
+    await expect(cards).toHaveCount(2);
+
+    await page.getByRole("button", { name: "Log Out" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test("matches the saved desktop appearance", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1920, height: 1460 });
+    await signInAsDemo(page);
+    await expect(page).toHaveScreenshot("my-orders-desktop.png");
+  });
+
+  for (const breakpoint of BREAKPOINTS) {
+    test(`${breakpoint.name} fits without horizontal overflow`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({
+        width: breakpoint.width,
+        height: breakpoint.height,
+      });
+      await signInAsDemo(page);
+
+      const hasOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
+      );
+      expect(hasOverflow).toBe(false);
+
+      const menuButton = page.getByRole("button", {
+        name: "Open dashboard menu",
+      });
+      if (breakpoint.width < SIDEBAR_MIN_WIDTH) {
+        await menuButton.click();
+        await expect(
+          page.getByRole("dialog").getByRole("link", { name: "My Orders" })
+        ).toBeVisible();
+      } else {
+        await expect(menuButton).toBeHidden();
+        await expect(page.getByRole("complementary")).toBeVisible();
+      }
+    });
+  }
+});

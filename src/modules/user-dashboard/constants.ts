@@ -1,0 +1,138 @@
+import type { AuthUser } from "@/core/auth/auth-store";
+import type { DashboardOrderStatus, DashboardProfile } from "./types";
+
+export const DASHBOARD_ROUTES = {
+  HOME: "/",
+  LOGIN: "/login",
+  ACCOUNT: "/account",
+  ORDERS: "/account/orders",
+} as const;
+
+export const DASHBOARD_IDS = {
+  MAIN_CONTENT: "main-content",
+  ORDERS_HEADING: "my-orders-heading",
+} as const;
+
+export const DASHBOARD_ASSETS = {
+  LOGO_WORDMARK: "/assets/user-dashboard/logo-wordmark.svg",
+  LOGO_RULES: "/assets/user-dashboard/logo-rules.svg",
+  LOGO_TAGLINE: "/assets/user-dashboard/logo-tagline.svg",
+  AVATAR: "/assets/user-dashboard/demo-user-avatar.webp",
+  ORDER_ITEM_1: "/assets/user-dashboard/order-item-1.webp",
+  ORDER_ITEM_2: "/assets/user-dashboard/order-item-2.webp",
+  ORDER_ITEM_3: "/assets/user-dashboard/order-item-3.webp",
+  ORDER_ITEM_4: "/assets/user-dashboard/order-item-4.webp",
+} as const;
+
+export const DASHBOARD_ICON = {
+  STROKE_WIDTH: 2,
+} as const;
+
+export const DASHBOARD_SIZES = {
+  AVATAR_PX: 50,
+  ORDER_IMAGE_SIZES: "90px",
+  LOGO_SIZES: "200px",
+  EAGER_ORDER_IMAGES: 4,
+} as const;
+
+export const DASHBOARD_FORMAT = {
+  LOCALE: "en-US",
+  CURRENCY: "USD",
+  TIME_ZONE: "UTC",
+} as const;
+
+export const DASHBOARD_RULES = {
+  EMPTY_COUNT: 0,
+  FOCUSABLE_TAB_INDEX: -1,
+  MIN_TEXT_LENGTH: 1,
+  MIN_ITEM_COUNT: 1,
+  MIN_TOTAL_MINOR: 0,
+  NEXT_PARAM: "next",
+  SAFE_ACCOUNT_PATH: /^\/account(?:\/[a-z0-9-]+)*$/,
+  LOCAL_ASSET_PREFIX: "/assets/",
+  ISO_DATE: /^\d{4}-\d{2}-\d{2}$/,
+} as const;
+
+/** Frontend-only demo access. Turn off with NEXT_PUBLIC_DEMO_LOGIN=false. */
+export const DEMO_LOGIN_DISABLED_VALUE = "false";
+
+export const DEMO_CREDENTIALS = {
+  email: "demo@labiso.com",
+  password: "Labiso123",
+} as const;
+
+export const DEMO_SESSION_USER: AuthUser = {
+  userId: "demo-user",
+  email: DEMO_CREDENTIALS.email,
+  name: "Atik Adnan",
+  role: "CUSTOMER",
+};
+
+export const DEMO_PROFILE: DashboardProfile = {
+  name: DEMO_SESSION_USER.name,
+  roleLabel: "User",
+  avatarSrc: DASHBOARD_ASSETS.AVATAR,
+};
+
+export const DEMO_LOGIN_COPY = {
+  HEADING: "Demo access",
+  EMAIL_LABEL: "Email",
+  PASSWORD_LABEL: "Password",
+  CTA: "Continue as demo user",
+  PENDING_CTA: "Opening dashboard...",
+  ERROR: "Unable to start the demo session. Please try again.",
+} as const;
+
+export const SHELL_COPY = {
+  SKIP_TO_CONTENT: "Skip to main content",
+  HOME_ARIA: "Labiso home",
+  SIDEBAR_ARIA: "Dashboard sidebar",
+  NAV_HEADING: "User Dashboard",
+  COMING_SOON: "Coming soon",
+  LOGOUT_CTA: "Log Out",
+  LOGGING_OUT_CTA: "Logging out...",
+  LOGOUT_ERROR: "Unable to log out. Please try again.",
+  OPEN_MENU_ARIA: "Open dashboard menu",
+  CLOSE_MENU_ARIA: "Close dashboard menu",
+  MENU_TITLE: "Dashboard menu",
+} as const;
+
+export const ORDERS_SEO = {
+  TITLE: "My Orders",
+  DESCRIPTION: "Track your purchases and manage your orders.",
+} as const;
+
+export const ORDER_STATUS_LABELS: Readonly<
+  Record<DashboardOrderStatus, string>
+> = {
+  paid: "Paid",
+  shipped: "Shipped",
+  cancelled: "Cancelled",
+  completed: "Completed",
+};
+
+export const ORDERS_COPY = {
+  HEADING: "My Orders",
+  SUBTITLE: "Track your purchases and manage your orders.",
+  FILTERS_ARIA: "Filter orders by status",
+  ALL_ORDERS: "All Orders",
+  SOLD_BY: "Sold by",
+  PURCHASED: "Purchased",
+  SEPARATOR: "·",
+  ITEM_LABEL: "Item",
+  TOTAL_LABEL: "Total Price",
+  DETAILS_CTA: "View order details",
+  CANCEL_CTA: "Cancel",
+  EMPTY_MESSAGE: "No orders found for this status.",
+  SHOW_ALL_CTA: "Show all orders",
+  DETAILS_TITLE: "Order details",
+  DETAILS_DESCRIPTION: "A summary of this purchase.",
+  REFERENCE_LABEL: "Order number",
+  SELLER_LABEL: "Seller",
+  DATE_LABEL: "Purchase date",
+  STATUS_LABEL: "Status",
+  CLOSE_ARIA: "Close",
+  CANCEL_TITLE: "Cancel this order?",
+  KEEP_CTA: "Keep order",
+  CONFIRM_CANCEL_CTA: "Yes, cancel order",
+} as const;

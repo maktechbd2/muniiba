@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { LoginScreen } from "@/modules/auth";
+import {
+  DemoLoginScreen,
+  isDemoLoginEnabled,
+} from "@/modules/user-dashboard";
 
 export const metadata: Metadata = {
   title: "Log In",
@@ -8,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
-  return <LoginScreen />;
+  return isDemoLoginEnabled(process.env.NEXT_PUBLIC_DEMO_LOGIN) ? (
+    <DemoLoginScreen />
+  ) : (
+    <LoginScreen />
+  );
 }

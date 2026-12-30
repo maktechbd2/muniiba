@@ -1,0 +1,53 @@
+import type { DashboardOrderStatus } from "./types";
+
+export const FRAUNCES_CLASSES =
+  "font-[family-name:var(--font-fraunces)] font-semibold leading-[normal] [font-variation-settings:'SOFT'_0,'WONK'_1]";
+
+export const INTER_CLASSES = "font-[family-name:var(--font-inter)]";
+
+export const POPPINS_CLASSES = "font-[family-name:var(--font-poppins)]";
+
+export const FOCUS_RING_CLASSES =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e7563]";
+
+export const SIDEBAR_FOCUS_CLASSES =
+  "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#f3efe4]";
+
+export const ICON_CLASSES = "size-[18px] shrink-0 sm:size-5";
+
+export const ENTER_ANIMATION_CLASSES =
+  "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300";
+
+export const NAV_ITEM_BASE_CLASSES = `${INTER_CLASSES} ${SIDEBAR_FOCUS_CLASSES} flex w-full items-center py-3 text-left text-[15px] font-medium leading-[1.5] whitespace-nowrap transition-colors duration-200 sm:text-[16px]`;
+
+export const NAV_ITEM_ACTIVE_CLASSES = `${NAV_ITEM_BASE_CLASSES} cursor-pointer gap-[10px] rounded-[8px] border-l-4 border-[#93a396] bg-[#5a705f] pr-2 pl-3 text-[#f3efe4]`;
+
+export const NAV_ITEM_IDLE_CLASSES = `${NAV_ITEM_BASE_CLASSES} gap-[11px] rounded-[9px] px-[10px] text-[#a6a6aa] hover:bg-[#34483a] hover:text-[#f3efe4]`;
+
+export const BUTTON_BASE_CLASSES = `${FOCUS_RING_CLASSES} inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border px-[15px] text-[12px] font-bold leading-[18px] whitespace-nowrap transition duration-200 motion-safe:enabled:active:scale-[0.97] disabled:cursor-not-allowed`;
+
+export const PRIMARY_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#5e7563] bg-[#2f3d33] text-[#fefdfc] enabled:hover:bg-[#465c4b] disabled:border-[#eff1ef] disabled:bg-[#eff1ef] disabled:text-[#93a396]`;
+
+export const SECONDARY_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#5e7563] bg-[#eff1ef] text-[#566c5b] hover:bg-[#e2e5df]`;
+
+export const DANGER_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#ba0404] bg-[#ba0404] text-white hover:bg-[#960303]`;
+
+export const STATUS_BADGE_CLASSES: Readonly<
+  Record<DashboardOrderStatus, string>
+> = {
+  paid: "bg-[#fff1d8] text-[#8b6422]",
+  shipped: "bg-[#eaffd8] text-[#367400]",
+  cancelled: "bg-[#ffefef] text-[#ba0404]",
+  completed: "bg-[#eff1ef] text-[#566c5b]",
+};
+
+export const OVERLAY_CLASSES =
+  "fixed inset-0 z-50 bg-[#1e2621]/50 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200";
+
+export const DIALOG_CLASSES =
+  "fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[440px] overflow-y-auto rounded-[12px] border border-[#e2e5df] bg-white p-5 text-[#1e2621] shadow-xl outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200 sm:p-6";
+
+export const DIALOG_TITLE_CLASSES = `${FRAUNCES_CLASSES} text-[22px] sm:text-[24px]`;
+
+export const DIALOG_DESCRIPTION_CLASSES =
+  "mt-2 text-[14px] leading-[22px] text-[#4b514d]";

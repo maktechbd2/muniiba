@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
+import { MyOrdersPage, ORDERS_SEO } from "@/modules/user-dashboard";
 
 export const metadata: Metadata = {
-  title: "My Account",
+  title: ORDERS_SEO.TITLE,
+  description: ORDERS_SEO.DESCRIPTION,
   robots: { index: false, follow: false },
 };
 
+/** The dashboard opens on My Orders, its first sidebar item. */
 export default function AccountOverviewPage() {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold tracking-tight">Account Overview</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Customer profile summary and recent orders mount here.
-      </p>
-    </section>
-  );
+  return <MyOrdersPage />;
 }
