@@ -4,9 +4,9 @@ import { ComingSoonPage } from "../components/ComingSoonPage";
 
 describe("ComingSoonPage", () => {
   it("shows the section name and the coming soon text", () => {
-    render(<ComingSoonPage slug="following" />);
+    render(<ComingSoonPage slug="notifications" />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Following" })
+      screen.getByRole("heading", { level: 1, name: "Notifications" })
     ).toBeInTheDocument();
     expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });

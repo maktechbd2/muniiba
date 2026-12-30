@@ -75,9 +75,17 @@ test.describe("User dashboard: My Orders", () => {
       { ratio: 1 }
     );
 
-    await sidebar.getByRole("link", { name: "Following" }).click();
-    await expect(page).toHaveURL(/\/account\/following$/);
+    await sidebar.getByRole("link", { name: "Notifications" }).click();
+    await expect(page).toHaveURL(/\/account\/notifications$/);
     await expect(page.getByText("Coming soon")).toBeVisible();
+  });
+
+  test("unfollows a seller on the Following page", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/following", { waitUntil: "networkidle" });
+    const card = page.getByRole("article").first();
+    await card.getByRole("button", { name: /^Following / }).click();
+    await expect(card.getByRole("button", { name: /^Follow / })).toBeVisible();
   });
 
   test("removes a product from My Likes", async ({ page }) => {

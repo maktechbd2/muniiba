@@ -1,6 +1,7 @@
 import {
   DASHBOARD_ASSETS,
   DASHBOARD_ROUTES,
+  FOLLOWING_COPY,
   LIKES_COPY,
   ORDER_STATUS_LABELS,
   ORDERS_COPY,
@@ -10,6 +11,7 @@ import {
   type ComingSoonSection,
   type DashboardOrder,
   type DashboardOrderStatus,
+  type FollowedSeller,
   type OrderCustomer,
   type OrderFilterOption,
   type SidebarNavItem,
@@ -17,7 +19,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "following", label: "Following", slug: "following" },
   { iconKey: "reviews", label: "Customer Reviews", slug: "reviews" },
   { iconKey: "listings", label: "My Listings", slug: "listings" },
   { iconKey: "addListing", label: "Add New Listing", slug: "add-listing" },
@@ -37,6 +38,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     href: DASHBOARD_ROUTES.ORDERS,
   },
   { iconKey: "likes", label: LIKES_COPY.HEADING, href: DASHBOARD_ROUTES.LIKES },
+  {
+    iconKey: "following",
+    label: FOLLOWING_COPY.HEADING,
+    href: DASHBOARD_ROUTES.FOLLOWING,
+  },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,
     label,
@@ -121,3 +127,41 @@ function buildDemoOrder(
 /** The nine rows in Figma 194:3429. */
 export const DEMO_ORDERS: readonly DashboardOrder[] =
   DEMO_ORDER_ROWS.map(buildDemoOrder);
+
+const DEMO_SELLER_ROWS = 4;
+
+const MYSA_STUDIO = {
+  name: "Mysa Studio",
+  description: "Soft tailoring for a considered wardrobe.",
+  rating: 5,
+  followers: 968,
+  listings: 16,
+} as const;
+
+const DEMO_SELLER_ROW: readonly Omit<FollowedSeller, "id">[] = [
+  {
+    name: "Noor Collection",
+    description: "Timeless abayas and refined everyday layers.",
+    rating: 4.9,
+    followers: 2400,
+    listings: 34,
+  },
+  {
+    name: "Atelier Hana",
+    description: "Elevated modest dresses, thoughtfully sourced.",
+    rating: 4.8,
+    followers: 1800,
+    listings: 21,
+  },
+  MYSA_STUDIO,
+  MYSA_STUDIO,
+  MYSA_STUDIO,
+];
+
+/** The 4 rows x 5 cards in Figma 202:6308. */
+export const DEMO_FOLLOWED_SELLERS: readonly FollowedSeller[] = Array.from(
+  { length: DEMO_SELLER_ROWS },
+  () => DEMO_SELLER_ROW
+)
+  .flat()
+  .map((seller, index) => ({ ...seller, id: `followed-seller-${index}` }));

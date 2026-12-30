@@ -1,10 +1,16 @@
 export { ComingSoonPage } from "./components/ComingSoonPage";
 export { DashboardShell } from "./components/DashboardShell";
 export { DemoLoginScreen } from "./components/DemoLoginScreen";
+export { FollowingPage } from "./components/FollowingPage";
 export { MyLikesPage } from "./components/MyLikesPage";
 export { MyOrdersPage } from "./components/MyOrdersPage";
 export { OrderDetailsPage } from "./components/OrderDetailsPage";
-export { LIKES_SEO, ORDER_DETAILS_SEO, ORDERS_SEO } from "./constants";
+export {
+  FOLLOWING_SEO,
+  LIKES_SEO,
+  ORDER_DETAILS_SEO,
+  ORDERS_SEO,
+} from "./constants";
 export { DEMO_ORDERS } from "./data";
 export { isDemoLoginEnabled } from "./demo-session";
 export { buildComingSoonMetadata, findOrderById } from "./utils";

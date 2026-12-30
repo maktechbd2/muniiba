@@ -11,6 +11,9 @@ export const DASHBOARD_ROUTES = {
   ACCOUNT: "/account",
   ORDERS: "/account/orders",
   LIKES: "/account/likes",
+  FOLLOWING: "/account/following",
+  SELLERS: "/sellers",
+  SHOP: "/shop-preview",
   CATALOG: "/abayas",
   CART: "/cart",
 } as const;
@@ -18,6 +21,7 @@ export const DASHBOARD_ROUTES = {
 export const DASHBOARD_IDS = {
   MAIN_CONTENT: "main-content",
   ORDERS_HEADING: "my-orders-heading",
+  FOLLOWING_HEADING: "following-heading",
   LIKES_HEADING: "my-likes-heading",
   LIKE_REMOVE_PREFIX: "remove-like-",
 } as const;
@@ -204,4 +208,35 @@ export const LIKES_COPY = {
   EXPLORE_CTA: "Explore abayas",
   VIEW_BAG_CTA: "View bag",
   DISMISS_ARIA: "Dismiss notification",
+} as const;
+
+export const FOLLOWING_SEO = {
+  TITLE: "Following",
+  DESCRIPTION: "Keep up with the sellers and shops you love.",
+} as const;
+
+export const FOLLOWING_RULES = {
+  MAX_INITIALS: 2,
+  MAX_RATING: 5,
+  RATING_DECIMALS: 1,
+  FOLLOWER_DECIMALS: 1,
+  FOLLOWER_DELTA: 1,
+  WORD_SEPARATOR: /\s+/,
+} as const;
+
+export const FOLLOWING_COPY = {
+  HEADING: "Following",
+  SUBTITLE: "Keep up with the sellers and shops you love.",
+  FOLLOW_CTA: "Follow",
+  FOLLOWING_CTA: "Following",
+  VIEW_SHOP_CTA: "View shop",
+  RATING_LABEL: "Rating",
+  FOLLOWER: "follower",
+  FOLLOWERS: "followers",
+  LISTING: "listing",
+  LISTINGS: "listings",
+  FOLLOWED: "Now following",
+  UNFOLLOWED: "Unfollowed",
+  EMPTY_MESSAGE: "You are not following any sellers yet.",
+  EXPLORE_CTA: "Discover sellers",
 } as const;

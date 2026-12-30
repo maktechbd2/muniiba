@@ -80,3 +80,14 @@ export const LIKE_PRICE_CLASSES =
 export const LIKE_REMOVE_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} absolute top-2.5 right-2.5 flex size-7 cursor-pointer items-center justify-center rounded-full bg-white text-[#5e7563] transition duration-200 hover:text-[#2f3d33] motion-safe:hover:scale-110 motion-safe:active:scale-90 @min-[260px]:top-[21px] @min-[260px]:right-[21px] @min-[260px]:size-[30px]`;
 
 export const LIKE_BAG_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} absolute inset-x-2.5 bottom-2.5 flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] bg-[#fefdfc] px-2 py-1.5 text-[13px] font-medium leading-[1.5] whitespace-nowrap text-[#1e2621] transition duration-300 ease-out hover:bg-[#5e7563] hover:text-white motion-safe:active:scale-[0.98] @min-[260px]:inset-x-4 @min-[260px]:bottom-4 @min-[260px]:gap-[10px] @min-[260px]:px-4 @min-[260px]:py-2 @min-[260px]:text-[16px] [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-has-[:focus-visible]:translate-y-0 [@media(hover:hover)]:group-has-[:focus-visible]:opacity-100`;
+
+export const SELLER_NAME_CLASSES =
+  "font-[family-name:var(--font-fraunces)] font-normal [font-variation-settings:'SOFT'_0,'WONK'_1]";
+
+const SELLER_ACTION_CLASSES = "min-w-0 flex-1 px-2";
+
+export const SELLER_FOLLOWING_BUTTON_CLASSES = `${SECONDARY_BUTTON_CLASSES} ${SELLER_ACTION_CLASSES}`;
+
+export const SELLER_FOLLOW_BUTTON_CLASSES = `${PRIMARY_BUTTON_CLASSES} ${SELLER_ACTION_CLASSES}`;
+
+export const SELLER_SHOP_LINK_CLASSES = `${BUTTON_BASE_CLASSES} ${SELLER_ACTION_CLASSES} border-transparent text-[#566c5b] hover:bg-[#eff1ef]`;

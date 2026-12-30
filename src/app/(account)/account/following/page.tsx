@@ -1,12 +1,12 @@
-import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
-} from "@/modules/user-dashboard";
+import type { Metadata } from "next";
+import { FOLLOWING_SEO, FollowingPage } from "@/modules/user-dashboard";
 
-const SECTION = "following";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: FOLLOWING_SEO.TITLE,
+  description: FOLLOWING_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountFollowingPage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <FollowingPage />;
 }

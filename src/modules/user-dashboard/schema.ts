@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DASHBOARD_RULES } from "./constants";
+import { DASHBOARD_RULES, FOLLOWING_RULES } from "./constants";
 import { DASHBOARD_ORDER_STATUSES } from "./types";
 
 const textSchema = z.string().min(DASHBOARD_RULES.MIN_TEXT_LENGTH);
@@ -42,4 +42,16 @@ export const dashboardOrderSchema = z.object({
   customer: orderCustomerSchema,
   lines: z.array(orderLineSchema).min(DASHBOARD_RULES.MIN_ITEM_COUNT),
   shippingMinor: moneySchema,
+});
+
+export const followedSellerSchema = z.object({
+  id: textSchema,
+  name: textSchema,
+  description: textSchema,
+  rating: z
+    .number()
+    .min(DASHBOARD_RULES.EMPTY_COUNT)
+    .max(FOLLOWING_RULES.MAX_RATING),
+  followers: moneySchema,
+  listings: moneySchema,
 });

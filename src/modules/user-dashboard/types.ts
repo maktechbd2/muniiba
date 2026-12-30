@@ -121,3 +121,12 @@ export interface LogoutDependencies {
   readonly end?: () => Promise<void>;
   readonly navigate?: Navigate;
 }
+
+export interface FollowedSeller {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly rating: number;
+  readonly followers: number;
+  readonly listings: number;
+}
