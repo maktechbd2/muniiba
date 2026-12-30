@@ -12,6 +12,7 @@ export const DASHBOARD_ROUTES = {
   ORDERS: "/account/orders",
   LIKES: "/account/likes",
   FOLLOWING: "/account/following",
+  REVIEWS: "/account/reviews",
   SELLERS: "/sellers",
   SHOP: "/shop-preview",
   CATALOG: "/abayas",
@@ -21,6 +22,9 @@ export const DASHBOARD_ROUTES = {
 export const DASHBOARD_IDS = {
   MAIN_CONTENT: "main-content",
   ORDERS_HEADING: "my-orders-heading",
+  REVIEWS_HEADING: "reviews-heading",
+  AVERAGE_RATING_HEADING: "average-rating-heading",
+  DISTRIBUTION_HEADING: "rating-distribution-heading",
   FOLLOWING_HEADING: "following-heading",
   LIKES_HEADING: "my-likes-heading",
   LIKE_REMOVE_PREFIX: "remove-like-",
@@ -239,4 +243,38 @@ export const FOLLOWING_COPY = {
   UNFOLLOWED: "Unfollowed",
   EMPTY_MESSAGE: "You are not following any sellers yet.",
   EXPLORE_CTA: "Discover sellers",
+} as const;
+
+export const REVIEWS_SEO = {
+  TITLE: "Customer Reviews",
+  DESCRIPTION: "Your feedback helps build a trusted Labiso community.",
+} as const;
+
+export const REVIEWS_RULES = {
+  MIN_RATING: 1,
+  MAX_RATING: 5,
+  RATING_DECIMALS: 1,
+  PERCENT_SCALE: 100,
+  COUNT_DELTA: 1,
+  STARS_ASCENDING: [1, 2, 3, 4, 5],
+  STARS_DESCENDING: [5, 4, 3, 2, 1],
+} as const;
+
+export const REVIEWS_COPY = {
+  HEADING: "Customer Reviews",
+  SUBTITLE: "Your feedback helps build a trusted Labiso community.",
+  AVERAGE_LABEL: "Average Rating",
+  DISTRIBUTION_LABEL: "Rating Distribution",
+  REVIEW: "review",
+  REVIEWS: "reviews",
+  STAR: "star",
+  STARS: "stars",
+  PUBLISHED: "Published",
+  DELETE_CTA: "Delete",
+  EMPTY_MESSAGE: "No customer reviews yet.",
+  DELETE_TITLE: "Delete This Review?",
+  DELETE_DESCRIPTION:
+    "Are you sure you want to delete this review? This action cannot be undone.",
+  KEEP_CTA: "Keep Review",
+  CONFIRM_DELETE_CTA: "Delete Review",
 } as const;

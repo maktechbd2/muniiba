@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DASHBOARD_RULES, FOLLOWING_RULES } from "./constants";
+import { DASHBOARD_RULES, FOLLOWING_RULES, REVIEWS_RULES } from "./constants";
 import { DASHBOARD_ORDER_STATUSES } from "./types";
 
 const textSchema = z.string().min(DASHBOARD_RULES.MIN_TEXT_LENGTH);
@@ -54,4 +54,17 @@ export const followedSellerSchema = z.object({
     .max(FOLLOWING_RULES.MAX_RATING),
   followers: moneySchema,
   listings: moneySchema,
+});
+
+export const customerReviewSchema = z.object({
+  id: textSchema,
+  author: textSchema,
+  product: textSchema.nullable(),
+  createdAt: z.string().regex(DASHBOARD_RULES.ISO_DATE),
+  rating: z
+    .number()
+    .int()
+    .min(REVIEWS_RULES.MIN_RATING)
+    .max(REVIEWS_RULES.MAX_RATING),
+  comment: textSchema,
 });

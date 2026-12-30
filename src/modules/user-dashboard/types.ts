@@ -130,3 +130,27 @@ export interface FollowedSeller {
   readonly followers: number;
   readonly listings: number;
 }
+
+export interface CustomerReview {
+  readonly id: string;
+  readonly author: string;
+  readonly product: string | null;
+  readonly createdAt: string;
+  readonly rating: number;
+  readonly comment: string;
+}
+
+/** Number of reviews per star rating. */
+export type RatingCounts = Readonly<Record<number, number>>;
+
+export interface RatingRow {
+  readonly stars: number;
+  readonly count: number;
+  readonly percent: number;
+}
+
+export interface RatingSummary {
+  readonly total: number;
+  readonly average: number;
+  readonly rows: readonly RatingRow[];
+}

@@ -1,4 +1,5 @@
 export { ComingSoonPage } from "./components/ComingSoonPage";
+export { CustomerReviewsPage } from "./components/CustomerReviewsPage";
 export { DashboardShell } from "./components/DashboardShell";
 export { DemoLoginScreen } from "./components/DemoLoginScreen";
 export { FollowingPage } from "./components/FollowingPage";
@@ -10,6 +11,7 @@ export {
   LIKES_SEO,
   ORDER_DETAILS_SEO,
   ORDERS_SEO,
+  REVIEWS_SEO,
 } from "./constants";
 export { DEMO_ORDERS } from "./data";
 export { isDemoLoginEnabled } from "./demo-session";

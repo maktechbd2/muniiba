@@ -91,3 +91,15 @@ export const SELLER_FOLLOWING_BUTTON_CLASSES = `${SECONDARY_BUTTON_CLASSES} ${SE
 export const SELLER_FOLLOW_BUTTON_CLASSES = `${PRIMARY_BUTTON_CLASSES} ${SELLER_ACTION_CLASSES}`;
 
 export const SELLER_SHOP_LINK_CLASSES = `${BUTTON_BASE_CLASSES} ${SELLER_ACTION_CLASSES} border-transparent text-[#566c5b] hover:bg-[#eff1ef]`;
+
+export const REVIEW_PANEL_CLASSES = `${ENTER_ANIMATION_CLASSES} min-w-0 rounded-[14px] border border-[#e5e5e5] bg-white p-4 sm:p-6`;
+
+export const REVIEW_STAR_FILLED_CLASSES = "fill-[#fdc700] text-[#fdc700]";
+
+export const REVIEW_STAR_EMPTY_CLASSES = "text-[#d4d4d4]";
+
+const REVIEW_ACTION_CLASSES = `${INTER_CLASSES} inline-flex items-center justify-center rounded-[8px] px-3.5 py-1.5 text-[14px] leading-[1.5] font-medium whitespace-nowrap text-white shadow-[0px_1px_2px_#0000000d] sm:px-4 sm:py-2 sm:text-[16px]`;
+
+export const REVIEW_STATUS_CLASSES = `${REVIEW_ACTION_CLASSES} bg-[#5e7563]`;
+
+export const REVIEW_DELETE_BUTTON_CLASSES = `${REVIEW_ACTION_CLASSES} ${FOCUS_RING_CLASSES} cursor-pointer bg-[#222423] transition duration-200 hover:bg-[#3d403e] motion-safe:active:scale-[0.97]`;

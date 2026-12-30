@@ -88,6 +88,14 @@ test.describe("User dashboard: My Orders", () => {
     await expect(card.getByRole("button", { name: /^Follow / })).toBeVisible();
   });
 
+  test("deletes a customer review", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/reviews", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Delete review by John Doe" }).click();
+    await page.getByRole("button", { name: "Delete Review" }).click();
+    await expect(page.getByText("Based on 183 reviews")).toBeVisible();
+  });
+
   test("removes a product from My Likes", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/likes", { waitUntil: "networkidle" });
