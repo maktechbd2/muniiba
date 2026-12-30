@@ -126,7 +126,39 @@ test.describe("Landing Page E2E workflows", () => {
     await page.keyboard.press("Escape");
     await expect(drawer).not.toBeVisible();
   });
+
+  test("keeps category chips swipeable on compact screens", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const categoryNav = page.getByRole("navigation", {
+      name: "Product categories",
+    });
+    const scroller = categoryNav.locator("div").first();
+    const accessoriesLink = categoryNav.getByRole("link", {
+      name: "Accessories",
+    });
+
+    const abayasLink = categoryNav.getByRole("link", { name: "Abayas" });
+    await expect(abayasLink).toBeVisible();
+    expect(
+      await scroller.evaluate((node) => node.scrollWidth > node.clientWidth)
+    ).toBe(true);
+    expect(await scroller.evaluate((node) => node.scrollLeft)).toBeLessThanOrEqual(
+      1
+    );
+    expect(
+      await abayasLink.evaluate((node) => node.getBoundingClientRect().left)
+    ).toBeGreaterThanOrEqual(12);
+    await expect(categoryNav.locator(".category-nav-fade")).toHaveCount(1);
+
+    await accessoriesLink.scrollIntoViewIfNeeded();
+    await expect(accessoriesLink).toBeVisible();
+    await accessoriesLink.click();
+    await expect(page).toHaveURL(/\/categories\/accessories$/);
+  });
 });
+
 
 test.describe("Landing Page responsive layout across all 7 breakpoints", () => {
   for (const breakpoint of BREAKPOINTS) {
