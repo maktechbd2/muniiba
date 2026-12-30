@@ -24,6 +24,7 @@ export const DASHBOARD_ASSETS = {
 
 export const DASHBOARD_ICON = {
   STROKE_WIDTH: 2,
+  CLOSE_STROKE_WIDTH: 2.13,
 } as const;
 
 export const DASHBOARD_SIZES = {
@@ -131,7 +132,9 @@ export const ORDERS_COPY = {
   DATE_LABEL: "Purchase date",
   STATUS_LABEL: "Status",
   CLOSE_ARIA: "Close",
-  CANCEL_TITLE: "Cancel this order?",
-  KEEP_CTA: "Keep order",
-  CONFIRM_CANCEL_CTA: "Yes, cancel order",
+  CANCEL_TITLE: "Cancel This Order?",
+  CANCEL_DESCRIPTION:
+    "Are you sure you want to cancel this order? You will receive a full refund to your original payment method.",
+  KEEP_CTA: "Keep Order",
+  CONFIRM_CANCEL_CTA: "Confirm Cancellation",
 } as const;

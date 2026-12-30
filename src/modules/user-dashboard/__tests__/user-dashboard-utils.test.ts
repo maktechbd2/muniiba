@@ -22,6 +22,7 @@ const ORDER: DashboardOrder = {
   purchasedAt: "2025-05-28",
   itemCount: 2,
   totalMinor: 20000,
+  paymentMethod: "Visa ending in 4242",
   status: "paid",
   imageSrc: "/assets/user-dashboard/order-item-1.webp",
 };

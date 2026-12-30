@@ -91,10 +91,6 @@ export function formatCancelledMessage(reference: string): string {
   return `Order ${reference} has been cancelled.`;
 }
 
-export function formatCancelPrompt(reference: string): string {
-  return `Order ${reference} will be cancelled. This cannot be undone.`;
-}
-
 export function buildActionLabel(action: string, reference: string): string {
   return `${action} ${reference}`;
 }

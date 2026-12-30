@@ -59,6 +59,7 @@ const DEMO_ORDER_BASE = {
   purchasedAt: "2025-05-28",
   itemCount: 2,
   totalMinor: 20000,
+  paymentMethod: "Visa ending in 4242",
 } as const;
 
 const DEMO_ORDER_ROWS: readonly (readonly [DashboardOrderStatus, string])[] = [

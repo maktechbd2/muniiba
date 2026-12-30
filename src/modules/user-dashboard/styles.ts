@@ -32,7 +32,16 @@ export const PRIMARY_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#5e7563] b
 
 export const SECONDARY_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#5e7563] bg-[#eff1ef] text-[#566c5b] hover:bg-[#e2e5df]`;
 
-export const DANGER_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#ba0404] bg-[#ba0404] text-white hover:bg-[#960303]`;
+export const CANCEL_DIALOG_CLASSES =
+  "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[484px] flex-col gap-[14px] overflow-y-auto rounded-[18px] bg-white p-5 text-[#3a3d3b] shadow-[0px_12px_32px_-8px_#00000024,0px_2px_6px_-1px_#0000000f] outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200 sm:p-6";
+
+export const CANCEL_DIALOG_CLOSE_CLASSES = `${FOCUS_RING_CLASSES} flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[#e3e4e2] bg-white text-[#272a28] transition-colors duration-200 hover:bg-[#f3f4f2] sm:size-[38px]`;
+
+const CANCEL_DIALOG_BUTTON_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-9 cursor-pointer items-center justify-center rounded-[10px] border text-[13.5px] font-semibold leading-none whitespace-nowrap transition duration-200 motion-safe:active:scale-[0.97]`;
+
+export const KEEP_ORDER_BUTTON_CLASSES = `${CANCEL_DIALOG_BUTTON_CLASSES} border-[#e2e3e1] bg-white px-4 text-[#1d201e] hover:bg-[#f3f4f2]`;
+
+export const CONFIRM_CANCEL_BUTTON_CLASSES = `${CANCEL_DIALOG_BUTTON_CLASSES} border-transparent bg-[#a54337] px-[18px] text-white hover:bg-[#8f382d]`;
 
 export const STATUS_BADGE_CLASSES: Readonly<
   Record<DashboardOrderStatus, string>

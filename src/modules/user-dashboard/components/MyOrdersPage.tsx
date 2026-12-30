@@ -100,6 +100,7 @@ export function MyOrdersPage({ orders = DEMO_ORDERS }: MyOrdersPageProps) {
       <CancelOrderDialog
         order={myOrders.cancelTarget}
         onConfirm={myOrders.confirmCancel}
+        onClose={myOrders.closeDialog}
         onOpenChange={myOrders.handleDialogOpenChange}
       />
     </>

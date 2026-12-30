@@ -27,6 +27,8 @@ export interface DashboardOrder {
   readonly itemCount: number;
   /** Total in USD cents. */
   readonly totalMinor: number;
+  /** Masked label, e.g. "Visa ending in 4242". */
+  readonly paymentMethod: string;
   readonly status: DashboardOrderStatus;
   readonly imageSrc: string;
 }

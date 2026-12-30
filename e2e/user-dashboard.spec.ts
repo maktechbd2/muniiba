@@ -42,7 +42,7 @@ test.describe("User dashboard: My Orders", () => {
     await expect(cards).toHaveCount(3);
 
     await cards.first().getByRole("button", { name: /^Cancel/ }).click();
-    await page.getByRole("button", { name: "Yes, cancel order" }).click();
+    await page.getByRole("button", { name: "Confirm Cancellation" }).click();
     await expect(cards).toHaveCount(2);
 
     await page.getByRole("button", { name: "Log Out" }).click();

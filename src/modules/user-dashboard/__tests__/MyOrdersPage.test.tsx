@@ -49,12 +49,31 @@ describe("MyOrdersPage", () => {
     expect(getCard(1).getByRole("button", { name: /^Cancel/ })).toBeDisabled();
   });
 
+  it("shows the refund amount and payment method before cancelling", () => {
+    render(<MyOrdersPage />);
+    fireEvent.click(getCard(0).getByRole("button", { name: /^Cancel/ }));
+    const dialog = within(
+      screen.getByRole("alertdialog", { name: "Cancel This Order?" })
+    );
+    expect(dialog.getByText(/full refund/)).toBeInTheDocument();
+    expect(dialog.getByText("$200.00")).toBeInTheDocument();
+    expect(dialog.getByText("Visa ending in 4242")).toBeInTheDocument();
+  });
+
+  it("keeps the order when the close icon is used", () => {
+    render(<MyOrdersPage />);
+    fireEvent.click(getCard(0).getByRole("button", { name: /^Cancel/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(getCard(0).getByText("Paid")).toBeInTheDocument();
+  });
+
   it("cancels an order after confirmation", () => {
     render(<MyOrdersPage />);
     fireEvent.click(getCard(0).getByRole("button", { name: /^Cancel/ }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: "Yes, cancel order",
+        name: "Confirm Cancellation",
       })
     );
     expect(getCard(0).getByText("Cancelled")).toBeInTheDocument();
@@ -63,7 +82,7 @@ describe("MyOrdersPage", () => {
   it("keeps the order when confirmation is dismissed", () => {
     render(<MyOrdersPage />);
     fireEvent.click(getCard(0).getByRole("button", { name: /^Cancel/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Keep order" }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep Order" }));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(getCard(0).getByText("Paid")).toBeInTheDocument();
   });
