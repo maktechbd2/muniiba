@@ -1,12 +1,12 @@
-import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
-} from "@/modules/user-dashboard";
+import type { Metadata } from "next";
+import { LIKES_SEO, MyLikesPage } from "@/modules/user-dashboard";
 
-const SECTION = "likes";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: LIKES_SEO.TITLE,
+  description: LIKES_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountLikesPage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <MyLikesPage />;
 }

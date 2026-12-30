@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { formatMoney } from "@/shared/utils/money";
+import { formatMoney, toMinorUnits } from "@/shared/utils/money";
 import {
   DASHBOARD_FORMAT,
+  DASHBOARD_IDS,
   DASHBOARD_ROUTES,
   DASHBOARD_RULES,
   DASHBOARD_SIZES,
+  LIKES_COPY,
   SHELL_COPY,
 } from "./constants";
 import { COMING_SOON_SECTIONS } from "./data";
@@ -129,4 +131,53 @@ export function resolvePostLoginPath(search: string): string {
   return next && DASHBOARD_RULES.SAFE_ACCOUNT_PATH.test(next)
     ? next
     : DASHBOARD_ROUTES.ORDERS;
+}
+
+export function formatLikesCount(count: number): string {
+  const label =
+    count === DASHBOARD_RULES.SINGULAR_COUNT
+      ? LIKES_COPY.SINGULAR
+      : LIKES_COPY.PLURAL;
+  return `${count} ${label}`;
+}
+
+export function formatLikePrice(amountDollars: number): string {
+  return formatMoney(toMinorUnits(amountDollars, DASHBOARD_FORMAT.CURRENCY), {
+    currency: DASHBOARD_FORMAT.CURRENCY,
+    locale: DASHBOARD_FORMAT.LOCALE,
+  });
+}
+
+export function buildRemoveLikeLabel(title: string): string {
+  return `Remove ${title} from likes`;
+}
+
+export function buildAddToBagLabel(title: string): string {
+  return `${LIKES_COPY.ADD_TO_BAG_CTA}: ${title}`;
+}
+
+export function formatAddedToBagMessage(title: string): string {
+  return `Added ${title} to your bag`;
+}
+
+export function buildRemoveLikeId(productId: string): string {
+  return `${DASHBOARD_IDS.LIKE_REMOVE_PREFIX}${productId}`;
+}
+
+/** Where keyboard focus goes once a liked card is removed. */
+export function findFocusIdAfterRemoval(
+  productIds: readonly string[],
+  removedId: string
+): string {
+  const index = productIds.indexOf(removedId);
+  const neighbourId =
+    productIds[index + DASHBOARD_RULES.NEIGHBOUR_OFFSET] ??
+    productIds[index - DASHBOARD_RULES.NEIGHBOUR_OFFSET];
+  return neighbourId
+    ? buildRemoveLikeId(neighbourId)
+    : DASHBOARD_IDS.LIKES_HEADING;
+}
+
+export function getLikeImageLoading(index: number): "eager" | "lazy" {
+  return index < DASHBOARD_SIZES.EAGER_LIKE_IMAGES ? "eager" : "lazy";
 }

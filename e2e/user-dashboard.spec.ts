@@ -75,9 +75,21 @@ test.describe("User dashboard: My Orders", () => {
       { ratio: 1 }
     );
 
-    await sidebar.getByRole("link", { name: "My Likes" }).click();
-    await expect(page).toHaveURL(/\/account\/likes$/);
+    await sidebar.getByRole("link", { name: "Following" }).click();
+    await expect(page).toHaveURL(/\/account\/following$/);
     await expect(page.getByText("Coming soon")).toBeVisible();
+  });
+
+  test("removes a product from My Likes", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/likes", { waitUntil: "networkidle" });
+    const cards = page.getByRole("article");
+    await expect(cards).toHaveCount(20);
+    await cards
+      .first()
+      .getByRole("button", { name: /from likes$/ })
+      .click();
+    await expect(cards).toHaveCount(19);
   });
 
   test("matches the saved desktop appearance", async ({ page }) => {

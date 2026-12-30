@@ -1,6 +1,7 @@
 import {
   DASHBOARD_ASSETS,
   DASHBOARD_ROUTES,
+  LIKES_COPY,
   ORDER_STATUS_LABELS,
   ORDERS_COPY,
 } from "./constants";
@@ -16,7 +17,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "likes", label: "My Likes", slug: "likes" },
   { iconKey: "following", label: "Following", slug: "following" },
   { iconKey: "reviews", label: "Customer Reviews", slug: "reviews" },
   { iconKey: "listings", label: "My Listings", slug: "listings" },
@@ -36,6 +36,7 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     label: ORDERS_COPY.HEADING,
     href: DASHBOARD_ROUTES.ORDERS,
   },
+  { iconKey: "likes", label: LIKES_COPY.HEADING, href: DASHBOARD_ROUTES.LIKES },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,
     label,

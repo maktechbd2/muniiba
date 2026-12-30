@@ -110,7 +110,8 @@ describe("order helpers", () => {
 
 describe("navigation helpers", () => {
   it("finds coming soon sections by slug", () => {
-    expect(findComingSoonSection("likes")?.label).toBe("My Likes");
+    expect(findComingSoonSection("following")?.label).toBe("Following");
+    expect(findComingSoonSection("likes")).toBeNull();
     expect(findComingSoonSection("orders")).toBeNull();
   });
 

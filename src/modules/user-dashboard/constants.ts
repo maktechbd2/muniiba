@@ -10,11 +10,16 @@ export const DASHBOARD_ROUTES = {
   LOGIN: "/login",
   ACCOUNT: "/account",
   ORDERS: "/account/orders",
+  LIKES: "/account/likes",
+  CATALOG: "/abayas",
+  CART: "/cart",
 } as const;
 
 export const DASHBOARD_IDS = {
   MAIN_CONTENT: "main-content",
   ORDERS_HEADING: "my-orders-heading",
+  LIKES_HEADING: "my-likes-heading",
+  LIKE_REMOVE_PREFIX: "remove-like-",
 } as const;
 
 export const DASHBOARD_ASSETS = {
@@ -37,6 +42,9 @@ export const DASHBOARD_SIZES = {
   ORDER_IMAGE_SIZES: "90px",
   LOGO_SIZES: "200px",
   EAGER_ORDER_IMAGES: 4,
+  EAGER_LIKE_IMAGES: 5,
+  LIKE_IMAGE_SIZES:
+    "(max-width: 424px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, 296px",
 } as const;
 
 export const DASHBOARD_FORMAT = {
@@ -48,6 +56,8 @@ export const DASHBOARD_FORMAT = {
 
 export const DASHBOARD_RULES = {
   EMPTY_COUNT: 0,
+  SINGULAR_COUNT: 1,
+  NEIGHBOUR_OFFSET: 1,
   FOCUSABLE_TAB_INDEX: -1,
   MIN_TEXT_LENGTH: 1,
   MIN_ITEM_COUNT: 1,
@@ -176,3 +186,22 @@ export const COPY_STATUS_LABELS: Readonly<Record<CopyStatus, string>> = {
   copied: "Copied",
   failed: "Copy failed",
 };
+
+export const LIKES_SEO = {
+  TITLE: "My Likes",
+  DESCRIPTION: "Your saved modest fashion pieces, all in one place.",
+} as const;
+
+export const LIKES_COPY = {
+  HEADING: "My Likes",
+  SUBTITLE: "Your saved modest fashion pieces, all in one place.",
+  SINGULAR: "like",
+  PLURAL: "likes",
+  ADD_TO_BAG_CTA: "Add to bag",
+  ORIGINAL_PRICE: "Original price",
+  EMPTY_MESSAGE:
+    "You have no likes yet. Tap the heart on any piece to save it here.",
+  EXPLORE_CTA: "Explore abayas",
+  VIEW_BAG_CTA: "View bag",
+  DISMISS_ARIA: "Dismiss notification",
+} as const;
