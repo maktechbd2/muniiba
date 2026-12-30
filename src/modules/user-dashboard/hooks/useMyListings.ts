@@ -15,13 +15,22 @@ import type { Listing } from "../types";
 import { useListingDialog } from "./useListingDialog";
 
 export function useMyListings(initialListings: readonly Listing[]) {
-  const { edits, deletedIds, save, markDeleted } = useListingsStore();
+  const { created, edits, deletedIds, save, markDeleted } = useListingsStore();
   const [category, setCategory] = useState<string>(
     LISTINGS_RULES.ALL_CATEGORIES
   );
   const [announcement, setAnnouncement] = useState("");
+  const [seenCreatedCount, setSeenCreatedCount] = useState(created.length);
 
-  const listings = applyListingChanges(initialListings, edits, deletedIds);
+  // A preserved filter could hide a listing that was just published.
+  if (seenCreatedCount !== created.length) {
+    setSeenCreatedCount(created.length);
+    setCategory(LISTINGS_RULES.ALL_CATEGORIES);
+    setAnnouncement("");
+  }
+
+  const allListings = [...created, ...initialListings];
+  const listings = applyListingChanges(allListings, edits, deletedIds);
   const visibleListings = filterListings(listings, category);
   const editDialog = useListingDialog(listings);
   const deleteDialog = useListingDialog(listings);
@@ -61,7 +70,7 @@ export function useMyListings(initialListings: readonly Listing[]) {
 
   return {
     category,
-    categories: getListingCategories(initialListings),
+    categories: getListingCategories(allListings),
     visibleListings,
     hasListings: listings.length > DASHBOARD_RULES.EMPTY_COUNT,
     hasVisibleListings: visibleListings.length > DASHBOARD_RULES.EMPTY_COUNT,

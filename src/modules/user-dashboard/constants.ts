@@ -25,6 +25,8 @@ export const DASHBOARD_ROUTES = {
 export const DASHBOARD_IDS = {
   MAIN_CONTENT: "main-content",
   ORDERS_HEADING: "my-orders-heading",
+  ADD_LISTING_HEADING: "add-listing-heading",
+  ADD_LISTING_STEP_HEADING: "add-listing-step-heading",
   LISTINGS_HEADING: "listings-heading",
   LISTINGS_FILTER: "listings-filter",
   REVIEWS_HEADING: "reviews-heading",
@@ -53,6 +55,7 @@ export const DASHBOARD_ICON = {
   STROKE_WIDTH: 2,
   CLOSE_STROKE_WIDTH: 2.13,
   SMALL_STROKE_WIDTH: 2.2,
+  THIN_STROKE_WIDTH: 1.8,
 } as const;
 
 export const DASHBOARD_SIZES = {
@@ -314,7 +317,7 @@ export const LISTINGS_RULES = {
   NO_DISCOUNT: 0,
   MIN_PRICE_MINOR: 1,
   MAX_PRICE: 100000,
-  MAX_TITLE_LENGTH: 80,
+  MAX_TITLE_LENGTH: 60,
   MAX_SIZES: 10,
   MAX_SIZE_LENGTH: 10,
   PRICE_PATTERN: /^\d+(?:\.\d{1,2})?$/,

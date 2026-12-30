@@ -90,7 +90,7 @@ describe("listings utils", () => {
     expect(getListingCategories(DEMO_LISTINGS)).toEqual([
       "Abayas",
       "Dresses",
-      "Hijab",
+      "Hijabs",
       "Tops",
     ]);
     expect(filterListings(DEMO_LISTINGS, "")).toHaveLength(FIGMA_LISTING_COUNT);

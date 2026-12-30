@@ -174,6 +174,13 @@ export interface Listing {
   readonly priceMinor: number;
   readonly compareAtMinor: number | null;
   readonly imageSrc: string;
+  readonly details?: ListingDetails;
+}
+
+export interface ListingDetails {
+  readonly description: string;
+  readonly photoUrls: readonly string[];
+  readonly attributes: ListingAttributes;
 }
 
 export interface ListingFormValues {
@@ -192,3 +199,68 @@ export type ListingFormErrors = Partial<Record<ListingFormField, string>>;
 export type ListingFormResult =
   | { readonly listing: Listing }
   | { readonly errors: ListingFormErrors };
+
+export const ADD_LISTING_STEPS = [
+  "photos",
+  "about",
+  "category",
+  "details",
+  "price",
+] as const;
+
+export type AddListingStep = (typeof ADD_LISTING_STEPS)[number];
+
+export interface ListingPhoto {
+  readonly id: string;
+  readonly url: string;
+}
+
+export interface ListingAttributes {
+  readonly size: string;
+  readonly condition: string;
+  readonly sleeveLength: string;
+  readonly sheerness: string;
+  readonly length: string;
+  readonly fit: string;
+  readonly occasion: string;
+  readonly fabric: string;
+  readonly brand: string;
+  readonly color: string;
+}
+
+export interface ListingDraft extends ListingAttributes {
+  readonly photos: readonly ListingPhoto[];
+  readonly title: string;
+  readonly description: string;
+  readonly category: string;
+  readonly price: string;
+}
+
+export type DraftTextField = Exclude<keyof ListingDraft, "photos">;
+
+export type DraftErrors = Partial<Record<keyof ListingDraft, string>>;
+
+export interface DraftOption {
+  readonly value: string;
+  readonly label: string;
+}
+
+export interface AttributeField {
+  readonly field: keyof ListingAttributes;
+  readonly label: string;
+  readonly placeholder: string;
+  /** Fields without options are free text. */
+  readonly options?: readonly DraftOption[];
+  readonly isRequired?: boolean;
+}
+
+export interface CommissionTier {
+  readonly name: string;
+  readonly percent: number;
+}
+
+export interface EarningsEstimate {
+  readonly priceMinor: number;
+  readonly commissionMinor: number;
+  readonly earningsMinor: number;
+}

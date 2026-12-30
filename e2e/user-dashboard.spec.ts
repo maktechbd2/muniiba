@@ -106,6 +106,28 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByRole("article")).toHaveCount(2);
   });
 
+  test("publishes a new listing", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/add-listing", { waitUntil: "networkidle" });
+    const next = page.getByRole("button", { name: "Continue" });
+    await page
+      .getByLabel("Add product photo")
+      .setInputFiles("public/assets/user-dashboard/listing-dresses.webp");
+    await next.click();
+    await page.getByLabel("Product title").fill("E2E Abaya");
+    await page.getByLabel("Description").fill("Gently worn.");
+    await next.click();
+    await page.getByText("Abayas", { exact: true }).click();
+    await next.click();
+    await page.getByLabel("Size").selectOption("M");
+    await page.getByLabel("Condition").selectOption("likeNew");
+    await next.click();
+    await page.getByLabel("Listing price (USD)").fill("250");
+    await page.getByRole("button", { name: "Publish" }).click();
+    await expect(page).toHaveURL(/\/account\/listings$/);
+    await expect(page.getByText("E2E Abaya")).toBeVisible();
+  });
+
   test("removes a product from My Likes", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/likes", { waitUntil: "networkidle" });

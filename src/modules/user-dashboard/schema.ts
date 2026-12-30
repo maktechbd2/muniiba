@@ -91,7 +91,7 @@ export const listingSchema = z.object({
   imageSrc: z.string().startsWith(DASHBOARD_RULES.LOCAL_ASSET_PREFIX),
 });
 
-const priceInputSchema = z
+export const priceInputSchema = z
   .string()
   .trim()
   .regex(LISTINGS_RULES.PRICE_PATTERN, LISTINGS_COPY.PRICE_ERROR)

@@ -125,3 +125,31 @@ export const LISTING_FILTER_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full cursor-
 export const FORM_INPUT_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full rounded-[8px] border border-[#d5d8d3] bg-white px-3 text-[14px] text-[#1d201e] aria-invalid:border-[#a54337]`;
 
 export const FORM_SAVE_BUTTON_CLASSES = `${CANCEL_DIALOG_BUTTON_CLASSES} border-transparent bg-[#2f3d33] px-[18px] text-white hover:bg-[#465c4b]`;
+
+export const WIZARD_NEXT_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} ml-auto border-transparent bg-[#5e7563] px-[14px] text-white hover:bg-[#4e6353]`;
+
+export const WIZARD_BACK_BUTTON_CLASSES = `${BUTTON_BASE_CLASSES} border-[#e2e5df] bg-white px-[14px] text-[#1e2621] hover:bg-[#f7f8f5]`;
+
+export const WIZARD_INPUT_CLASSES = `${FOCUS_RING_CLASSES} block h-10 w-full min-w-0 rounded-[8px] border border-[#e2e5df] bg-white px-[11px] text-[14px] leading-[18px] text-[#1e2621] transition-colors placeholder:text-[#6f776f] hover:border-[#aab4ac] aria-invalid:border-[#a54337] sm:text-[13px]`;
+
+export const WIZARD_LABEL_CLASSES =
+  "min-h-[22px] text-[14px] leading-[1.5] font-medium text-[#1e2621]";
+
+export const WIZARD_HINT_CLASSES = "text-[11px] leading-[14px] text-[#6a726a]";
+
+export const WIZARD_ERROR_CLASSES = "text-[12px] leading-[16px] text-[#a54337]";
+
+export const WIZARD_ASIDE_CLASSES =
+  "flex min-w-0 flex-col rounded-[11px] bg-[#f3efe4] p-4 text-[#1e2621] sm:p-5";
+
+export const WIZARD_ASIDE_TITLE_CLASSES = `${SELLER_NAME_CLASSES} text-[15px] leading-[21px] sm:text-[14px]`;
+
+export const DROPZONE_CLASSES =
+  "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[#aab4ac] bg-[#f7f8f5] px-4 text-center transition-colors duration-200 hover:border-[#5e7563] hover:bg-[#eff1ef] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#5e7563] data-dragging:border-[#5e7563] data-dragging:bg-[#e2e5df]";
+
+export const CATEGORY_OPTION_CLASSES =
+  "flex min-h-12 cursor-pointer items-center gap-[9px] rounded-[9px] border border-[#e2e5df] px-3 py-2 text-[14px] leading-[21px] text-[#1e2621] transition-colors duration-200 hover:border-[#aab4ac] hover:bg-[#f7f8f5] has-checked:border-[#5e7563] has-checked:bg-[#eff1ef] has-checked:font-semibold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#5e7563] sm:min-h-[58px] sm:px-[14px]";
+
+export const PHOTO_REMOVE_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} absolute top-2 right-2 flex size-7 cursor-pointer items-center justify-center rounded-full bg-white text-[#1e2621] shadow-sm transition duration-200 hover:text-[#a54337] motion-safe:hover:scale-110`;
+
+export const PHOTO_COVER_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} absolute bottom-2 left-2 cursor-pointer rounded-[6px] bg-white px-2 py-1 text-[11px] leading-[16px] font-bold whitespace-nowrap text-[#1e2621] shadow-sm transition-colors duration-200 hover:bg-[#5e7563] hover:text-white`;

@@ -1,12 +1,12 @@
-import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
-} from "@/modules/user-dashboard";
+import type { Metadata } from "next";
+import { ADD_LISTING_SEO, AddListingPage } from "@/modules/user-dashboard";
 
-const SECTION = "add-listing";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: ADD_LISTING_SEO.TITLE,
+  description: ADD_LISTING_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountAddListingPage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <AddListingPage />;
 }

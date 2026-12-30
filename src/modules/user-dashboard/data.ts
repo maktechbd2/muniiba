@@ -24,7 +24,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "addListing", label: "Add New Listing", slug: "add-listing" },
   { iconKey: "sales", label: "Sales & Orders", slug: "sales" },
   { iconKey: "earnings", label: "Earnings", slug: "earnings" },
   { iconKey: "messages", label: "Messages", slug: "messages" },
@@ -55,6 +54,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     iconKey: "listings",
     label: LISTINGS_COPY.HEADING,
     href: DASHBOARD_ROUTES.LISTINGS,
+  },
+  {
+    iconKey: "addListing",
+    label: LISTINGS_COPY.ADD_CTA,
+    href: DASHBOARD_ROUTES.ADD_LISTING,
   },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,
@@ -257,7 +261,7 @@ const DEMO_SHARED_LISTINGS: readonly DemoListing[] = [
   {
     title: "Hijab For Girl",
     sizes: DEMO_ALL_SIZES,
-    category: "Hijab",
+    category: "Hijabs",
     condition: "usedExcellent",
     priceMinor: 15000,
     compareAtMinor: 25000,
