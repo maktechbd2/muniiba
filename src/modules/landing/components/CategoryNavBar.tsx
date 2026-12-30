@@ -103,13 +103,13 @@ export function CategoryNavBar({
       {canScrollLeft ? (
         <div
           aria-hidden="true"
-          className="category-nav-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent"
+          className="category-nav-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-7 bg-gradient-to-r from-white to-transparent"
         />
       ) : null}
       {canScrollRight ? (
         <div
           aria-hidden="true"
-          className="category-nav-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent"
+          className="category-nav-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-7 bg-gradient-to-l from-white to-transparent"
         />
       ) : null}
 
