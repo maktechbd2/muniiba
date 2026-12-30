@@ -3,6 +3,11 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant compact-nav (@media (max-width: 1024px));
+@custom-variant nav-w-360 (@media (min-width: 360px) and (max-width: 399px));
+@custom-variant nav-w-400 (@media (min-width: 400px) and (max-width: 413px));
+@custom-variant nav-w-414 (@media (min-width: 414px) and (max-width: 639px));
+@custom-variant nav-w-640 (@media (min-width: 640px) and (max-width: 1024px));
 
 @theme inline {
   --color-background: var(--background);
@@ -137,13 +142,13 @@
   input[type="radio"]:not(:disabled),
   select:not(:disabled),
   summary {
-    cursor: pointer;
+    @apply cursor-pointer;
   }
   button:disabled,
   [role="button"][aria-disabled="true"],
   input:disabled,
   select:disabled,
   textarea:disabled {
-    cursor: not-allowed;
+    @apply cursor-not-allowed;
   }
 }
