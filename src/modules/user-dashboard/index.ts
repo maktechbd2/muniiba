@@ -3,12 +3,14 @@ export { CustomerReviewsPage } from "./components/CustomerReviewsPage";
 export { DashboardShell } from "./components/DashboardShell";
 export { DemoLoginScreen } from "./components/DemoLoginScreen";
 export { FollowingPage } from "./components/FollowingPage";
+export { MyListingsPage } from "./components/MyListingsPage";
 export { MyLikesPage } from "./components/MyLikesPage";
 export { MyOrdersPage } from "./components/MyOrdersPage";
 export { OrderDetailsPage } from "./components/OrderDetailsPage";
 export {
   FOLLOWING_SEO,
   LIKES_SEO,
+  LISTINGS_SEO,
   ORDER_DETAILS_SEO,
   ORDERS_SEO,
   REVIEWS_SEO,

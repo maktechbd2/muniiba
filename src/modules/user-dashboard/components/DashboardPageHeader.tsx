@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 import { DASHBOARD_RULES } from "../constants";
 import {
@@ -10,15 +11,16 @@ interface DashboardPageHeaderProps {
   readonly headingId: string;
   readonly title: string;
   readonly subtitle: string;
+  readonly action?: ReactNode;
 }
 
-export function DashboardPageHeader({
+function HeaderText({
   headingId,
   title,
   subtitle,
-}: DashboardPageHeaderProps) {
+}: Omit<DashboardPageHeaderProps, "action">) {
   return (
-    <header className={ENTER_ANIMATION_CLASSES}>
+    <div>
       <h1
         id={headingId}
         tabIndex={DASHBOARD_RULES.FOCUSABLE_TAB_INDEX}
@@ -37,6 +39,23 @@ export function DashboardPageHeader({
       >
         {subtitle}
       </p>
+    </div>
+  );
+}
+
+export function DashboardPageHeader({
+  action,
+  ...text
+}: DashboardPageHeaderProps) {
+  return (
+    <header
+      className={cn(
+        ENTER_ANIMATION_CLASSES,
+        "flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+      )}
+    >
+      <HeaderText {...text} />
+      {action}
     </header>
   );
 }

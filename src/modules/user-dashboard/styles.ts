@@ -1,4 +1,4 @@
-import type { DashboardOrderStatus } from "./types";
+import type { DashboardOrderStatus, ListingCondition } from "./types";
 
 export const FRAUNCES_CLASSES =
   "font-[family-name:var(--font-fraunces)] font-semibold leading-[normal] [font-variation-settings:'SOFT'_0,'WONK'_1]";
@@ -103,3 +103,25 @@ const REVIEW_ACTION_CLASSES = `${INTER_CLASSES} inline-flex items-center justify
 export const REVIEW_STATUS_CLASSES = `${REVIEW_ACTION_CLASSES} bg-[#5e7563]`;
 
 export const REVIEW_DELETE_BUTTON_CLASSES = `${REVIEW_ACTION_CLASSES} ${FOCUS_RING_CLASSES} cursor-pointer bg-[#222423] transition duration-200 hover:bg-[#3d403e] motion-safe:active:scale-[0.97]`;
+
+export const LISTING_CONDITION_CLASSES: Readonly<
+  Record<ListingCondition, string>
+> = {
+  brandNew: "bg-[#15803d]",
+  likeNew: "bg-[#b45309]",
+  usedExcellent: "bg-[#dc2626]",
+  usedGood: "bg-[#2563eb]",
+  usedFair: "bg-[#5600bf]",
+};
+
+const LISTING_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center rounded-[8px] px-2 py-1.5 text-[16px] leading-[28px] font-medium whitespace-nowrap transition duration-200 motion-safe:active:scale-[0.97] @min-[300px]:py-2 @min-[300px]:text-[20px] @min-[300px]:leading-[32px]`;
+
+export const LISTING_EDIT_BUTTON_CLASSES = `${LISTING_BUTTON_CLASSES} bg-[#5e7563] text-[#fefdfc] hover:bg-[#4e6353]`;
+
+export const LISTING_DELETE_BUTTON_CLASSES = `${LISTING_BUTTON_CLASSES} bg-[#2f3d33] text-[#f3efe4] hover:bg-[#465c4b]`;
+
+export const LISTING_FILTER_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full cursor-pointer appearance-none rounded-[4px] border border-[#00000033] bg-white pr-9 pl-[10px] text-[14px] text-[#697076] transition-colors hover:border-[#5e7563]`;
+
+export const FORM_INPUT_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full rounded-[8px] border border-[#d5d8d3] bg-white px-3 text-[14px] text-[#1d201e] aria-invalid:border-[#a54337]`;
+
+export const FORM_SAVE_BUTTON_CLASSES = `${CANCEL_DIALOG_BUTTON_CLASSES} border-transparent bg-[#2f3d33] px-[18px] text-white hover:bg-[#465c4b]`;

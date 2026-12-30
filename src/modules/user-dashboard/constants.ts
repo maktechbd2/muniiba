@@ -3,6 +3,7 @@ import type {
   CopyStatus,
   DashboardOrderStatus,
   DashboardProfile,
+  ListingCondition,
 } from "./types";
 
 export const DASHBOARD_ROUTES = {
@@ -13,6 +14,8 @@ export const DASHBOARD_ROUTES = {
   LIKES: "/account/likes",
   FOLLOWING: "/account/following",
   REVIEWS: "/account/reviews",
+  LISTINGS: "/account/listings",
+  ADD_LISTING: "/account/add-listing",
   SELLERS: "/sellers",
   SHOP: "/shop-preview",
   CATALOG: "/abayas",
@@ -22,6 +25,8 @@ export const DASHBOARD_ROUTES = {
 export const DASHBOARD_IDS = {
   MAIN_CONTENT: "main-content",
   ORDERS_HEADING: "my-orders-heading",
+  LISTINGS_HEADING: "listings-heading",
+  LISTINGS_FILTER: "listings-filter",
   REVIEWS_HEADING: "reviews-heading",
   AVERAGE_RATING_HEADING: "average-rating-heading",
   DISTRIBUTION_HEADING: "rating-distribution-heading",
@@ -33,6 +38,11 @@ export const DASHBOARD_IDS = {
 export const DASHBOARD_ASSETS = {
   LOGO: "/assets/logo2.webp",
   AVATAR: "/assets/user-dashboard/demo-user-avatar.webp",
+  LISTING_ABAYAS: "/assets/user-dashboard/listing-abayas.webp",
+  LISTING_DRESSES: "/assets/user-dashboard/listing-dresses.webp",
+  LISTING_HIJAB: "/assets/user-dashboard/listing-hijab.webp",
+  LISTING_TOPS: "/assets/user-dashboard/listing-tops.webp",
+  LISTING_DAILY_TOPS: "/assets/user-dashboard/listing-daily-tops.webp",
   ORDER_ITEM_1: "/assets/user-dashboard/order-item-1.webp",
   ORDER_ITEM_2: "/assets/user-dashboard/order-item-2.webp",
   ORDER_ITEM_3: "/assets/user-dashboard/order-item-3.webp",
@@ -51,6 +61,9 @@ export const DASHBOARD_SIZES = {
   LOGO_SIZES: "200px",
   EAGER_ORDER_IMAGES: 4,
   EAGER_LIKE_IMAGES: 5,
+  EAGER_LISTING_IMAGES: 4,
+  LISTING_IMAGE_SIZES:
+    "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 360px",
   LIKE_IMAGE_SIZES:
     "(max-width: 424px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, 296px",
 } as const;
@@ -277,4 +290,69 @@ export const REVIEWS_COPY = {
     "Are you sure you want to delete this review? This action cannot be undone.",
   KEEP_CTA: "Keep Review",
   CONFIRM_DELETE_CTA: "Delete Review",
+} as const;
+
+export const LISTINGS_SEO = {
+  TITLE: "My Listings",
+  DESCRIPTION: "Manage your products and keep your shop up to date.",
+} as const;
+
+export const LISTING_CONDITION_LABELS: Readonly<
+  Record<ListingCondition, string>
+> = {
+  brandNew: "Brand New",
+  likeNew: "Like New",
+  usedExcellent: "Used-Excellent",
+  usedGood: "Used-Good",
+  usedFair: "Used-Fair",
+};
+
+export const LISTINGS_RULES = {
+  ALL_CATEGORIES: "",
+  SIZE_SEPARATOR: ",",
+  PERCENT_SCALE: 100,
+  NO_DISCOUNT: 0,
+  MIN_PRICE_MINOR: 1,
+  MAX_PRICE: 100000,
+  MAX_TITLE_LENGTH: 80,
+  MAX_SIZES: 10,
+  MAX_SIZE_LENGTH: 10,
+  PRICE_PATTERN: /^\d+(?:\.\d{1,2})?$/,
+  FIELD_ID_PREFIX: "listing-field-",
+  ERROR_ID_SUFFIX: "-error",
+} as const;
+
+export const LISTINGS_COPY = {
+  HEADING: "My Listings",
+  SUBTITLE: "Manage your products and keep your shop up to date.",
+  FILTER_LABEL: "Sort by:",
+  ALL_CATEGORIES: "All Categories",
+  EDIT_CTA: "Edit",
+  DELETE_CTA: "Delete",
+  ORIGINAL_PRICE: "Original price",
+  LISTING: "listing",
+  LISTINGS: "listings",
+  EMPTY_MESSAGE: "You have no listings yet.",
+  ADD_CTA: "Add New Listing",
+  NO_MATCH_MESSAGE: "No listings found in this category.",
+  SHOW_ALL_CTA: "Show all listings",
+  DELETE_TITLE: "Delete This Listing?",
+  DELETE_DESCRIPTION:
+    "Are you sure you want to delete this listing? It will be removed from your shop.",
+  KEEP_CTA: "Keep Listing",
+  CONFIRM_DELETE_CTA: "Delete Listing",
+  EDIT_TITLE: "Edit Listing",
+  CANCEL_CTA: "Cancel",
+  SAVE_CTA: "Save Changes",
+  TITLE_LABEL: "Title",
+  SIZES_LABEL: "Sizes (comma separated)",
+  CATEGORY_LABEL: "Category",
+  CONDITION_LABEL: "Condition",
+  PRICE_LABEL: "Price ($)",
+  COMPARE_AT_LABEL: "Original price ($, optional)",
+  TITLE_ERROR: "Enter a title.",
+  TITLE_LENGTH_ERROR: "Title is too long.",
+  SIZES_ERROR: "Enter sizes separated by commas, such as M,L,XL.",
+  PRICE_ERROR: "Enter a valid price.",
+  COMPARE_AT_ERROR: "Original price must be higher than the price.",
 } as const;

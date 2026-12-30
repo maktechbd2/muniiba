@@ -154,3 +154,41 @@ export interface RatingSummary {
   readonly average: number;
   readonly rows: readonly RatingRow[];
 }
+
+export const LISTING_CONDITIONS = [
+  "brandNew",
+  "likeNew",
+  "usedExcellent",
+  "usedGood",
+  "usedFair",
+] as const;
+
+export type ListingCondition = (typeof LISTING_CONDITIONS)[number];
+
+export interface Listing {
+  readonly id: string;
+  readonly title: string;
+  readonly sizes: readonly string[];
+  readonly category: string;
+  readonly condition: ListingCondition;
+  readonly priceMinor: number;
+  readonly compareAtMinor: number | null;
+  readonly imageSrc: string;
+}
+
+export interface ListingFormValues {
+  readonly title: string;
+  readonly sizes: string;
+  readonly category: string;
+  readonly condition: string;
+  readonly price: string;
+  readonly compareAt: string;
+}
+
+export type ListingFormField = keyof ListingFormValues;
+
+export type ListingFormErrors = Partial<Record<ListingFormField, string>>;
+
+export type ListingFormResult =
+  | { readonly listing: Listing }
+  | { readonly errors: ListingFormErrors };

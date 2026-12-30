@@ -3,6 +3,7 @@ import {
   DASHBOARD_ROUTES,
   FOLLOWING_COPY,
   LIKES_COPY,
+  LISTINGS_COPY,
   ORDER_STATUS_LABELS,
   ORDERS_COPY,
   REVIEWS_COPY,
@@ -15,6 +16,7 @@ import {
   type DashboardOrder,
   type DashboardOrderStatus,
   type FollowedSeller,
+  type Listing,
   type OrderCustomer,
   type OrderFilterOption,
   type SidebarNavItem,
@@ -22,7 +24,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "listings", label: "My Listings", slug: "listings" },
   { iconKey: "addListing", label: "Add New Listing", slug: "add-listing" },
   { iconKey: "sales", label: "Sales & Orders", slug: "sales" },
   { iconKey: "earnings", label: "Earnings", slug: "earnings" },
@@ -49,6 +50,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     iconKey: "reviews",
     label: REVIEWS_COPY.HEADING,
     href: DASHBOARD_ROUTES.REVIEWS,
+  },
+  {
+    iconKey: "listings",
+    label: LISTINGS_COPY.HEADING,
+    href: DASHBOARD_ROUTES.LISTINGS,
   },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,
@@ -213,3 +219,65 @@ export const DEMO_REVIEWS: readonly CustomerReview[] = [
   { ...DEMO_SKIRT_REVIEW, id: "review-4" },
   { ...DEMO_SKIRT_REVIEW, id: "review-5" },
 ];
+
+type DemoListing = Omit<Listing, "id">;
+
+const DEMO_LISTING_PRICE = 18500;
+const DEMO_ALL_SIZES = ["M", "L", "XL", "XXL"];
+const DEMO_EXTRA_LISTING_ROWS = 2;
+
+const DEMO_ABAYA_LISTING: DemoListing = {
+  title: "Multicolor Abayas",
+  sizes: ["M"],
+  category: "Abayas",
+  condition: "brandNew",
+  priceMinor: DEMO_LISTING_PRICE,
+  compareAtMinor: null,
+  imageSrc: DASHBOARD_ASSETS.LISTING_ABAYAS,
+};
+
+const DEMO_DAILY_TOPS_LISTING: DemoListing = {
+  ...DEMO_ABAYA_LISTING,
+  title: "Tops for Daily use",
+  category: "Tops",
+  condition: "usedFair",
+  imageSrc: DASHBOARD_ASSETS.LISTING_DAILY_TOPS,
+};
+
+const DEMO_SHARED_LISTINGS: readonly DemoListing[] = [
+  {
+    title: "Premium Dresses",
+    sizes: DEMO_ALL_SIZES,
+    category: "Dresses",
+    condition: "likeNew",
+    priceMinor: 16000,
+    compareAtMinor: 20000,
+    imageSrc: DASHBOARD_ASSETS.LISTING_DRESSES,
+  },
+  {
+    title: "Hijab For Girl",
+    sizes: DEMO_ALL_SIZES,
+    category: "Hijab",
+    condition: "usedExcellent",
+    priceMinor: 15000,
+    compareAtMinor: 25000,
+    imageSrc: DASHBOARD_ASSETS.LISTING_HIJAB,
+  },
+  {
+    ...DEMO_ABAYA_LISTING,
+    title: "Beautiful Tops",
+    category: "Tops",
+    condition: "usedGood",
+    imageSrc: DASHBOARD_ASSETS.LISTING_TOPS,
+  },
+];
+
+/** The 3 rows x 4 cards in Figma 206:8809. */
+export const DEMO_LISTINGS: readonly Listing[] = [
+  DEMO_ABAYA_LISTING,
+  ...DEMO_SHARED_LISTINGS,
+  ...Array.from({ length: DEMO_EXTRA_LISTING_ROWS }, () => [
+    DEMO_DAILY_TOPS_LISTING,
+    ...DEMO_SHARED_LISTINGS,
+  ]).flat(),
+].map((listing, index) => ({ ...listing, id: `listing-${index}` }));

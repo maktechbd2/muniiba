@@ -96,6 +96,16 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByText("Based on 183 reviews")).toBeVisible();
   });
 
+  test("filters and deletes listings", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/listings", { waitUntil: "networkidle" });
+    await page.getByLabel("Sort by:").selectOption("Dresses");
+    await expect(page.getByRole("article")).toHaveCount(3);
+    await page.getByRole("button", { name: /^Delete / }).first().click();
+    await page.getByRole("button", { name: "Delete Listing" }).click();
+    await expect(page.getByRole("article")).toHaveCount(2);
+  });
+
   test("removes a product from My Likes", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/likes", { waitUntil: "networkidle" });
