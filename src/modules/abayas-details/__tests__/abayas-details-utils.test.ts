@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ABAYAS_CATALOG_PRODUCTS } from "@/modules/abayas/data";
+import { LANDING_ASSETS } from "@/modules/landing/constants";
 import { ABAYA_DETAILS_COUNTS } from "../constants";
 import {
   ABAYA_DETAIL_COLORS,
@@ -16,6 +18,7 @@ import {
   clampAbayaQuantity,
   formatQuantityDisplay,
   resolveAbayaDetailBySlug,
+  resolveCatalogDetailSlug,
 } from "../utils";
 
 describe("abayas-details utilities & data integrity", () => {
@@ -56,14 +59,31 @@ describe("abayas-details utilities & data integrity", () => {
     const known = resolveAbayaDetailBySlug("abaya-elegant-womens-dress-1");
     expect(known.title).toBe("Elegant Women's Dress");
     expect(known.price).toBe(185);
+    expect(known.gallery[0]?.src).toBe(LANDING_ASSETS.PRODUCT_DRESS);
 
     const featured = resolveAbayaDetailBySlug(
       "abaya-traditional-fashion-outfit-a-1"
     );
     expect(featured.title).toBe("Traditional Fashion Outfit");
+    expect(featured.gallery[0]?.src).toBe(LANDING_ASSETS.PRODUCT_TRADITIONAL);
+    expect(featured.gallery).toHaveLength(ABAYA_DETAIL_GALLERY.length);
 
     const fallback = resolveAbayaDetailBySlug("unknown-abaya-slug");
     expect(fallback.title).toBe("Traditional Fashion Outfit");
+    expect(fallback.gallery[0]?.src).toBe(
+      ABAYAS_CATALOG_PRODUCTS.find(
+        (product) => product.slug === "abaya-traditional-fashion-outfit-a-1"
+      )?.imageSrc
+    );
+  });
+
+  it("maps a home card slug onto the matching catalog detail slug", () => {
+    expect(resolveCatalogDetailSlug("elegant-womens-dress")).toBe(
+      "abaya-elegant-womens-dress-1"
+    );
+    expect(resolveCatalogDetailSlug("abaya-premium-handbag-2")).toBe(
+      "abaya-premium-handbag-2"
+    );
   });
 });
 

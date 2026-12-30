@@ -17,6 +17,7 @@ import {
 import {
   computeNextCarouselIndex,
   filterLandingProducts,
+  getProductSlug,
   getUniqueCategoryProducts,
   toCategoryFilterProduct,
   formatCategoryPieceCount,
@@ -141,6 +142,9 @@ describe("landing data & asset integrity", () => {
     if (!dress) {
       throw new Error("Expected a dresses product.");
     }
+
+    expect(dress.href).toBe("/abayas/abaya-elegant-womens-dress-1");
+    expect(getProductSlug(dress.href)).toBe("elegant-womens-dress");
 
     const filterProduct = toCategoryFilterProduct(dress);
     expect(filterProduct.attributes.size).toBe("M");

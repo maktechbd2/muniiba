@@ -1,3 +1,4 @@
+import { ABAYAS_ROUTES } from "@/modules/abayas/constants";
 import {
   FOOTER_COPY,
   LANDING_ASSETS,
@@ -160,6 +161,7 @@ function buildSectionProducts(
         rowIndex * LANDING_COUNTS.PRODUCTS_PER_ROW +
         colIndex +
         LANDING_COUNTS.INCREMENT_STEP;
+      const catalogRowNumber = rowIndex + LANDING_COUNTS.INCREMENT_STEP;
       items.push({
         id: `${sectionPrefix}-${itemNumber}`,
         title: template.title,
@@ -169,7 +171,7 @@ function buildSectionProducts(
         badge: template.badge,
         imageSrc: template.imageSrc,
         categorySlug: template.categorySlug,
-        href: `${LANDING_ROUTES.PRODUCT_PREFIX}${template.slugKey}`,
+        href: `${ABAYAS_ROUTES.PRODUCT_PREFIX}abaya-${template.slugKey}-${catalogRowNumber}`,
         defaultWishlisted,
       });
     }

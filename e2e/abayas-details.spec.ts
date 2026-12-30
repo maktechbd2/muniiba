@@ -44,6 +44,38 @@ test.describe("Abayas Details Page E2E workflows", () => {
     await expect(page).toHaveURL(/\/abayas$/);
   });
 
+  test("opens the details page from a home card and uses that card image as the main photo", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const firstDressCard = page
+      .locator("article")
+      .filter({ hasText: "Elegant Women's Dress" })
+      .first();
+    const cardImageSrc = await firstDressCard
+      .locator("img")
+      .first()
+      .getAttribute("src");
+    expect(cardImageSrc).toBeTruthy();
+
+    await firstDressCard.locator("a").first().click();
+    await expect(page).toHaveURL(/\/abayas\/abaya-elegant-womens-dress-/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Elegant Women's Dress" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("navigation", { name: "Breadcrumb" })
+    ).toBeVisible();
+
+    const mainImageSrc = await page
+      .locator("#abaya-detail-hero img")
+      .first()
+      .getAttribute("src");
+    expect(mainImageSrc).toBe(cardImageSrc);
+  });
+
   test("renders Figma 85:8909 details, gallery, swatches, sizes, stepper, CTAs, modal, and pointer cursors", async ({
     page,
   }) => {

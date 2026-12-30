@@ -1,24 +1,37 @@
 import { ABAYAS_ROUTES } from "@/modules/abayas/constants";
 import { ABAYAS_CATALOG_PRODUCTS } from "@/modules/abayas/data";
 import type { AbayaCatalogProduct } from "@/modules/abayas/types";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
 import { SUGGESTED_PRODUCTS } from "@/modules/landing/data";
 import type { LandingProductCard } from "@/modules/landing/types";
+import { getProductSlug } from "@/modules/landing/utils";
 import { FAVOURITES_COPY, FAVOURITES_COUNTS } from "./constants";
 
 const UNCATEGORISED_SLUG = "";
 
-function isSamePiece(
+function isSameCatalogPiece(
   landingProduct: LandingProductCard,
   catalogProduct: AbayaCatalogProduct
 ): boolean {
-  const slugKey = landingProduct.href.replace(LANDING_ROUTES.PRODUCT_PREFIX, "");
-  return catalogProduct.slug.includes(slugKey);
+  if (landingProduct.href.startsWith(ABAYAS_ROUTES.PRODUCT_PREFIX)) {
+    const catalogSlug = landingProduct.href.slice(
+      ABAYAS_ROUTES.PRODUCT_PREFIX.length
+    );
+    return catalogProduct.slug === catalogSlug;
+  }
+
+  return catalogProduct.slug.includes(getProductSlug(landingProduct.href));
+}
+
+function isSameTemplate(
+  landingProduct: LandingProductCard,
+  catalogProduct: AbayaCatalogProduct
+): boolean {
+  return catalogProduct.slug.includes(getProductSlug(landingProduct.href));
 }
 
 function findCategorySlug(catalogProduct: AbayaCatalogProduct): string {
   const landingMatch = SUGGESTED_PRODUCTS.find((landingProduct) =>
-    isSamePiece(landingProduct, catalogProduct)
+    isSameTemplate(landingProduct, catalogProduct)
   );
   return landingMatch?.categorySlug ?? UNCATEGORISED_SLUG;
 }
@@ -48,7 +61,7 @@ export function toLandingFavouriteCard(
   landingProduct: LandingProductCard
 ): LandingProductCard {
   const catalogMatch = ABAYAS_CATALOG_PRODUCTS.find((catalogProduct) =>
-    isSamePiece(landingProduct, catalogProduct)
+    isSameCatalogPiece(landingProduct, catalogProduct)
   );
   return catalogMatch
     ? { ...toFavouriteCard(catalogMatch), id: landingProduct.id }

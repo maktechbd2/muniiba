@@ -1,4 +1,5 @@
 import { ABAYAS_CATALOG_PRODUCTS } from "@/modules/abayas/data";
+import type { AbayaCatalogProduct } from "@/modules/abayas/types";
 import {
   ABAYA_DETAILS_COPY,
   ABAYA_DETAILS_COUNTS,
@@ -13,7 +14,31 @@ import {
   MORE_FROM_SELLER_PRODUCTS,
   YOU_MIGHT_ALSO_LIKE_PRODUCTS,
 } from "./data";
-import type { AbayaDetailProduct } from "./types";
+import type { AbayaDetailProduct, AbayaGalleryImage } from "./types";
+
+const FIRST_CATALOG_ROW = 1;
+
+function findCatalogProduct(slug: string): AbayaCatalogProduct | undefined {
+  return ABAYAS_CATALOG_PRODUCTS.find((item) => item.slug === slug);
+}
+
+function buildDetailGallery(
+  product: AbayaCatalogProduct
+): readonly AbayaGalleryImage[] {
+  const [mainImage, ...restImages] = ABAYA_DETAIL_GALLERY;
+  if (!mainImage) {
+    return ABAYA_DETAIL_GALLERY;
+  }
+
+  return [
+    {
+      id: mainImage.id,
+      src: product.imageSrc,
+      alt: product.imageAlt,
+    },
+    ...restImages,
+  ];
+}
 
 export function buildStarIndices(starCount: number): readonly number[] {
   const safeCount = Math.max(ABAYA_DETAILS_COUNTS.EMPTY_COUNT, starCount);
@@ -37,10 +62,21 @@ export function formatQuantityDisplay(quantity: number): string {
   );
 }
 
+export function resolveCatalogDetailSlug(slug: string): string {
+  const exactMatch = findCatalogProduct(slug);
+  if (exactMatch) {
+    return exactMatch.slug;
+  }
+
+  const firstRowSlug = `abaya-${slug}-${FIRST_CATALOG_ROW}`;
+  return findCatalogProduct(firstRowSlug)?.slug ?? slug;
+}
+
 export function resolveAbayaDetailBySlug(slug: string): AbayaDetailProduct {
-  const matchedProduct = ABAYAS_CATALOG_PRODUCTS.find(
-    (item) => item.slug === slug
-  );
+  const matchedProduct = findCatalogProduct(slug);
+  const galleryProduct =
+    matchedProduct ??
+    findCatalogProduct(ABAYA_DETAILS_DEFAULTS.DEFAULT_PRODUCT_ID);
 
   return {
     id: matchedProduct?.id ?? ABAYA_DETAILS_DEFAULTS.DEFAULT_PRODUCT_ID,
@@ -52,7 +88,9 @@ export function resolveAbayaDetailBySlug(slug: string): AbayaDetailProduct {
     starCount: ABAYA_DETAILS_COUNTS.STAR_COUNT,
     conditionBadge: ABAYA_DETAILS_COPY.CONDITION_BADGE,
     description: ABAYA_DETAILS_COPY.DEFAULT_DESCRIPTION,
-    gallery: ABAYA_DETAIL_GALLERY,
+    gallery: galleryProduct
+      ? buildDetailGallery(galleryProduct)
+      : ABAYA_DETAIL_GALLERY,
     specifications: ABAYA_GARMENT_SPECS,
     seller: ABAYA_SELLER_PROFILE,
     colors: ABAYA_DETAIL_COLORS,

@@ -1,3 +1,4 @@
+import { ABAYAS_ROUTES } from "@/modules/abayas/constants";
 import { getAbayaFilterAttributes } from "@/modules/abayas/data";
 import type {
   AbayaCatalogProduct,
@@ -31,11 +32,18 @@ const DEFAULT_CATEGORY_ATTRIBUTES: AbayaProductAttributes = {
   fabric: "Nida",
 };
 
-function getProductSlug(href: string): string {
-  if (href.startsWith(LANDING_ROUTES.PRODUCT_PREFIX)) {
-    return href.slice(LANDING_ROUTES.PRODUCT_PREFIX.length);
+const CATALOG_DETAIL_SLUG_PATTERN = /^abaya-(.+)-\d+$/;
+
+export function getProductSlug(href: string): string {
+  let slug = href;
+  if (slug.startsWith(LANDING_ROUTES.PRODUCT_PREFIX)) {
+    slug = slug.slice(LANDING_ROUTES.PRODUCT_PREFIX.length);
+  } else if (slug.startsWith(ABAYAS_ROUTES.PRODUCT_PREFIX)) {
+    slug = slug.slice(ABAYAS_ROUTES.PRODUCT_PREFIX.length);
   }
-  return href;
+
+  const catalogMatch = slug.match(CATALOG_DETAIL_SLUG_PATTERN);
+  return catalogMatch?.[1] ?? slug;
 }
 
 export function toCategoryFilterProduct(
