@@ -6,26 +6,40 @@ import {
 } from "./constants";
 import {
   DASHBOARD_ORDER_STATUSES,
+  type ComingSoonSection,
   type DashboardOrder,
   type DashboardOrderStatus,
   type OrderFilterOption,
   type SidebarNavItem,
 } from "./types";
 
+/** Sections that show a placeholder until their design is built. */
+export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
+  { iconKey: "likes", label: "My Likes", slug: "likes" },
+  { iconKey: "following", label: "Following", slug: "following" },
+  { iconKey: "reviews", label: "Customer Reviews", slug: "reviews" },
+  { iconKey: "listings", label: "My Listings", slug: "listings" },
+  { iconKey: "addListing", label: "Add New Listing", slug: "add-listing" },
+  { iconKey: "sales", label: "Sales & Orders", slug: "sales" },
+  { iconKey: "earnings", label: "Earnings", slug: "earnings" },
+  { iconKey: "messages", label: "Messages", slug: "messages" },
+  { iconKey: "profile", label: "My Profile", slug: "profile" },
+  { iconKey: "returns", label: "Return & Refund", slug: "returns" },
+  { iconKey: "promo", label: "Promo Code", slug: "promo-code" },
+  { iconKey: "notifications", label: "Notifications", slug: "notifications" },
+];
+
 export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
-  { iconKey: "orders", label: "My Orders", href: DASHBOARD_ROUTES.ORDERS },
-  { iconKey: "likes", label: "My Likes", href: null },
-  { iconKey: "following", label: "Following", href: null },
-  { iconKey: "reviews", label: "Customer Reviews", href: null },
-  { iconKey: "listings", label: "My Listings", href: null },
-  { iconKey: "addListing", label: "Add New Listing", href: null },
-  { iconKey: "sales", label: "Sales & Orders", href: null },
-  { iconKey: "earnings", label: "Earnings", href: null },
-  { iconKey: "messages", label: "Messages", href: null },
-  { iconKey: "profile", label: "My Profile", href: null },
-  { iconKey: "returns", label: "Return & Refund", href: null },
-  { iconKey: "promo", label: "Promo Code", href: null },
-  { iconKey: "notifications", label: "Notifications", href: null },
+  {
+    iconKey: "orders",
+    label: ORDERS_COPY.HEADING,
+    href: DASHBOARD_ROUTES.ORDERS,
+  },
+  ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
+    iconKey,
+    label,
+    href: `${DASHBOARD_ROUTES.ACCOUNT}/${slug}`,
+  })),
 ];
 
 export const ORDER_FILTERS: readonly OrderFilterOption[] = [

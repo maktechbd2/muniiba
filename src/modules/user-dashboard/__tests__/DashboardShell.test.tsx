@@ -30,16 +30,18 @@ describe("DashboardShell", () => {
     expect(screen.getByRole("main")).toHaveTextContent("Content");
   });
 
-  it("links the logo home and marks unbuilt sections unavailable", () => {
+  it("links the logo2 image home and every section to its page", () => {
     renderShell();
     const sidebar = within(screen.getByRole("complementary"));
-    expect(sidebar.getByRole("link", { name: "Labiso home" })).toHaveAttribute(
-      "href",
-      "/"
+    const logo = sidebar.getByRole("link", { name: "Labiso home" });
+    expect(logo).toHaveAttribute("href", "/");
+    expect(decodeURIComponent(logo.querySelector("img")!.src)).toContain(
+      "/assets/logo2.webp"
     );
-    expect(sidebar.getByRole("button", { name: /My Likes/ })).toHaveAttribute(
-      "aria-disabled",
-      "true"
+    expect(sidebar.getAllByRole("link")).toHaveLength(14);
+    expect(sidebar.getByRole("link", { name: "My Likes" })).toHaveAttribute(
+      "href",
+      "/account/likes"
     );
   });
 

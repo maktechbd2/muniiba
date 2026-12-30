@@ -49,8 +49,13 @@ export type SidebarIconKey =
 export interface SidebarNavItem {
   readonly iconKey: SidebarIconKey;
   readonly label: string;
-  /** `null` until the section is built. */
-  readonly href: string | null;
+  readonly href: string;
+}
+
+export interface ComingSoonSection {
+  readonly iconKey: SidebarIconKey;
+  readonly label: string;
+  readonly slug: string;
 }
 
 export interface DashboardProfile {

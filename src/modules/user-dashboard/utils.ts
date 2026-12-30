@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { formatMoney } from "@/shared/utils/money";
 import {
   DASHBOARD_FORMAT,
@@ -5,8 +6,11 @@ import {
   DASHBOARD_RULES,
   DASHBOARD_SIZES,
   ORDERS_COPY,
+  SHELL_COPY,
 } from "./constants";
+import { COMING_SOON_SECTIONS } from "./data";
 import type {
+  ComingSoonSection,
   DashboardOrder,
   OrderDetailRow,
   OrderDialogKind,
@@ -121,6 +125,17 @@ function normalizeAccountPath(pathname: string): string {
   return pathname === DASHBOARD_ROUTES.ACCOUNT
     ? DASHBOARD_ROUTES.ORDERS
     : pathname;
+}
+
+export function findComingSoonSection(slug: string): ComingSoonSection | null {
+  return COMING_SOON_SECTIONS.find((section) => section.slug === slug) ?? null;
+}
+
+export function buildComingSoonMetadata(slug: string): Metadata {
+  return {
+    title: findComingSoonSection(slug)?.label ?? SHELL_COPY.NAV_HEADING,
+    robots: { index: false, follow: false },
+  };
 }
 
 export function isActiveNavPath(

@@ -35,6 +35,18 @@ const PAGES_WITH_BREADCRUMB = [
 const ACCOUNT_PAGES_WITHOUT_BREADCRUMB = [
   "/account",
   "/account/orders",
+  "/account/likes",
+  "/account/following",
+  "/account/reviews",
+  "/account/listings",
+  "/account/add-listing",
+  "/account/sales",
+  "/account/earnings",
+  "/account/messages",
+  "/account/profile",
+  "/account/returns",
+  "/account/promo-code",
+  "/account/notifications",
 ] as const;
 
 const AUTH_PAGES = ["/login", "/register"] as const;

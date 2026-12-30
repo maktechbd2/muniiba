@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
 import { DASHBOARD_IDS, DEMO_PROFILE, SHELL_COPY } from "../constants";
 import { useLogout } from "../hooks/useLogout";
 import { MobileDashboardNav } from "./MobileDashboardNav";
@@ -19,10 +18,8 @@ function SkipToContentLink() {
 }
 
 export function DashboardShell({ children }: { readonly children: ReactNode }) {
-  const pathname = usePathname();
   const { logout, isLoggingOut, errorMessage } = useLogout();
   const sidebarProps = {
-    pathname,
     profile: DEMO_PROFILE,
     isLoggingOut,
     errorMessage,
@@ -37,7 +34,7 @@ export function DashboardShell({ children }: { readonly children: ReactNode }) {
         aria-label={SHELL_COPY.SIDEBAR_ARIA}
         className="hidden w-[260px] shrink-0 border-r border-[#e8ebf1] bg-[#2f3d33] lg:block xl:w-[280px]"
       >
-        <div className="sticky top-0 h-dvh overflow-y-auto [scrollbar-color:#5e7563_transparent] [scrollbar-width:thin]">
+        <div className="sticky top-0 h-dvh overflow-hidden">
           <SidebarContent {...sidebarProps} />
         </div>
       </aside>

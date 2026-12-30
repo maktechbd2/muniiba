@@ -14,9 +14,7 @@ export const DASHBOARD_IDS = {
 } as const;
 
 export const DASHBOARD_ASSETS = {
-  LOGO_WORDMARK: "/assets/user-dashboard/logo-wordmark.svg",
-  LOGO_RULES: "/assets/user-dashboard/logo-rules.svg",
-  LOGO_TAGLINE: "/assets/user-dashboard/logo-tagline.svg",
+  LOGO: "/assets/logo2.webp",
   AVATAR: "/assets/user-dashboard/demo-user-avatar.webp",
   ORDER_ITEM_1: "/assets/user-dashboard/order-item-1.webp",
   ORDER_ITEM_2: "/assets/user-dashboard/order-item-2.webp",
@@ -86,6 +84,7 @@ export const DEMO_LOGIN_COPY = {
 export const SHELL_COPY = {
   SKIP_TO_CONTENT: "Skip to main content",
   HOME_ARIA: "Labiso home",
+  BRAND_NAME: "Labiso",
   SIDEBAR_ARIA: "Dashboard sidebar",
   NAV_HEADING: "User Dashboard",
   COMING_SOON: "Coming soon",

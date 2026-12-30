@@ -6,6 +6,7 @@ import {
   canCancelOrder,
   cancelOrderById,
   filterOrders,
+  findComingSoonSection,
   findOrderById,
   formatOrderDate,
   formatOrderTotal,
@@ -106,6 +107,12 @@ describe("order helpers", () => {
 });
 
 describe("navigation helpers", () => {
+  it("finds coming soon sections by slug", () => {
+    expect(findComingSoonSection("likes")?.label).toBe("My Likes");
+    expect(findComingSoonSection("orders")).toBeNull();
+  });
+
+
   it("marks My Orders active on both account entry points", () => {
     expect(isActiveNavPath("/account/orders", "/account/orders")).toBe(true);
     expect(isActiveNavPath("/account/orders", "/account")).toBe(true);

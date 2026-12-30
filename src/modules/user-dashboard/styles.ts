@@ -18,9 +18,11 @@ export const ICON_CLASSES = "size-[18px] shrink-0 sm:size-5";
 export const ENTER_ANIMATION_CLASSES =
   "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300";
 
-export const NAV_ITEM_BASE_CLASSES = `${INTER_CLASSES} ${SIDEBAR_FOCUS_CLASSES} flex w-full items-center py-3 text-left text-[15px] font-medium leading-[1.5] whitespace-nowrap transition-colors duration-200 sm:text-[16px]`;
+export const NAV_ICON_CLASSES = "size-[clamp(16px,2.6dvh,20px)] shrink-0";
 
-export const NAV_ITEM_ACTIVE_CLASSES = `${NAV_ITEM_BASE_CLASSES} cursor-pointer gap-[10px] rounded-[8px] border-l-4 border-[#93a396] bg-[#5a705f] pr-2 pl-3 text-[#f3efe4]`;
+export const NAV_ITEM_BASE_CLASSES = `${INTER_CLASSES} ${SIDEBAR_FOCUS_CLASSES} flex h-full w-full cursor-pointer items-center text-[clamp(13px,2.2dvh,16px)] font-medium leading-none whitespace-nowrap transition-colors duration-200`;
+
+export const NAV_ITEM_ACTIVE_CLASSES = `${NAV_ITEM_BASE_CLASSES} gap-[10px] rounded-[8px] border-l-4 border-[#93a396] bg-[#5a705f] pr-2 pl-3 text-[#f3efe4]`;
 
 export const NAV_ITEM_IDLE_CLASSES = `${NAV_ITEM_BASE_CLASSES} gap-[11px] rounded-[9px] px-[10px] text-[#a6a6aa] hover:bg-[#34483a] hover:text-[#f3efe4]`;
 

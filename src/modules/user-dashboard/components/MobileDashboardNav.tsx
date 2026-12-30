@@ -20,12 +20,12 @@ function MenuDrawer(sidebarProps: SidebarContentProps) {
   return (
     <Dialog.Content
       aria-describedby={undefined}
-      className="fixed inset-y-0 left-0 z-50 w-[280px] max-w-[calc(100%-24px)] overflow-y-auto overscroll-contain bg-[#2f3d33] outline-none motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300"
+      className="fixed inset-y-0 left-0 z-50 w-[280px] max-w-[calc(100%-24px)] overflow-hidden bg-[#2f3d33] outline-none motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300"
     >
       <Dialog.Title className="sr-only">{SHELL_COPY.MENU_TITLE}</Dialog.Title>
       <Dialog.Close
         aria-label={SHELL_COPY.CLOSE_MENU_ARIA}
-        className={cn(MENU_BUTTON_CLASSES, "absolute top-7 right-2 z-10")}
+        className={cn(MENU_BUTTON_CLASSES, "absolute top-[clamp(10px,2.5dvh,28px)] right-2 z-10")}
       >
         <X
           aria-hidden

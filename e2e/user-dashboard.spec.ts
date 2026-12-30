@@ -49,6 +49,23 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
+  test("opens a coming soon page and fits the sidebar", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 650 });
+    await signInAsDemo(page);
+
+    const sidebar = page.getByRole("complementary");
+    await expect(
+      sidebar.getByRole("link", { name: "Notifications" })
+    ).toBeInViewport({ ratio: 1 });
+    await expect(sidebar.getByRole("button", { name: "Log Out" })).toBeInViewport(
+      { ratio: 1 }
+    );
+
+    await sidebar.getByRole("link", { name: "My Likes" }).click();
+    await expect(page).toHaveURL(/\/account\/likes$/);
+    await expect(page.getByText("Coming soon")).toBeVisible();
+  });
+
   test("matches the saved desktop appearance", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1920, height: 1460 });

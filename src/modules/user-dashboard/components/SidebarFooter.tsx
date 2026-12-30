@@ -7,24 +7,24 @@ import type { DashboardProfile } from "../types";
 
 function ProfileCard({ profile }: { readonly profile: DashboardProfile }) {
   return (
-    <div className="flex items-center gap-5 rounded-[8px] bg-[#34483a] p-[10px]">
+    <div className="flex items-center gap-[clamp(12px,2dvh,20px)] rounded-[8px] bg-[#34483a] p-[clamp(6px,1dvh,10px)]">
       <Image
         src={profile.avatarSrc}
         alt=""
         width={DASHBOARD_SIZES.AVATAR_PX}
         height={DASHBOARD_SIZES.AVATAR_PX}
-        className="size-[50px] shrink-0 rounded-full object-cover"
+        className="size-[clamp(36px,5dvh,50px)] shrink-0 rounded-full object-cover"
       />
       <div className="flex min-w-0 flex-col gap-[2px]">
         <p
           className={cn(
             POPPINS_CLASSES,
-            "truncate text-[16px] font-medium leading-[normal] text-[#f3efe4] capitalize"
+            "truncate text-[clamp(14px,2dvh,16px)] font-medium leading-[normal] text-[#f3efe4] capitalize"
           )}
         >
           {profile.name}
         </p>
-        <p className="font-[family-name:var(--font-roboto)] text-[14px] leading-[22px] text-[#b5c0b7]">
+        <p className="font-[family-name:var(--font-roboto)] text-[clamp(12px,1.8dvh,14px)] leading-[clamp(16px,2.2dvh,22px)] text-[#b5c0b7]">
           {profile.roleLabel}
         </p>
       </div>
@@ -46,7 +46,7 @@ export function SidebarFooter({
   onLogout,
 }: SidebarFooterProps) {
   return (
-    <div className="flex shrink-0 flex-col gap-4 border-t border-[#6f7370] pt-6">
+    <div className="flex shrink-0 flex-col gap-[clamp(4px,1.6dvh,16px)] border-t border-[#6f7370] pt-[clamp(8px,2.4dvh,24px)]">
       <ProfileCard profile={profile} />
       <button
         type="button"
@@ -55,7 +55,7 @@ export function SidebarFooter({
         className={cn(
           POPPINS_CLASSES,
           SIDEBAR_FOCUS_CLASSES,
-          "flex w-full cursor-pointer items-center gap-2 rounded-[6px] px-4 py-[9px] text-[16px] leading-[22.4px] text-[#ff8585] transition-colors duration-200 hover:bg-[#34483a] disabled:cursor-wait"
+          "flex w-full cursor-pointer items-center gap-2 rounded-[6px] px-4 py-[clamp(4px,0.9dvh,9px)] text-[clamp(14px,2dvh,16px)] leading-[22.4px] text-[#ff8585] transition-colors duration-200 hover:bg-[#34483a] disabled:cursor-wait"
         )}
       >
         <LogOut
