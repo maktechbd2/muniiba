@@ -3,6 +3,11 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant compact-nav (@media (max-width: 1024px));
+@custom-variant nav-w-360 (@media (min-width: 360px) and (max-width: 399px));
+@custom-variant nav-w-400 (@media (min-width: 400px) and (max-width: 413px));
+@custom-variant nav-w-414 (@media (min-width: 414px) and (max-width: 639px));
+@custom-variant nav-w-640 (@media (min-width: 640px) and (max-width: 1024px));
 
 @theme inline {
   --color-background: var(--background);
@@ -126,5 +131,24 @@
   }
   html {
     @apply font-sans;
+  }
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  select:not(:disabled),
+  summary {
+    @apply cursor-pointer;
+  }
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed;
   }
 }

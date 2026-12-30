@@ -2,8 +2,9 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import type { CartItem } from "./schemas";
 import { mergeGuestAndUserCarts } from "./cart-logic";
+import { DEMO_CART_ITEMS } from "./cart-seed";
+import { persistedCartSchema, type CartItem } from "./schemas";
 
 interface CartStoreState {
   items: CartItem[];
@@ -20,10 +21,18 @@ interface CartStoreState {
   toggleDrawer: () => void;
 }
 
+function mergePersistedCart(
+  persisted: unknown,
+  current: CartStoreState
+): CartStoreState {
+  const parsed = persistedCartSchema.safeParse(persisted);
+  return parsed.success ? { ...current, ...parsed.data } : current;
+}
+
 export const useCartStore = create<CartStoreState>()(
   persist(
     (set) => ({
-      items: [],
+      items: [...DEMO_CART_ITEMS],
       drawerOpen: false,
       couponCode: null,
       addItem: (incoming) =>
@@ -34,7 +43,7 @@ export const useCartStore = create<CartStoreState>()(
               i.variantId === incoming.variantId
           );
           if (idx === -1) {
-            return { items: [...state.items, incoming] };
+            return { items: [incoming, ...state.items] };
           }
           const next = [...state.items];
           const existing = next[idx];
@@ -92,6 +101,7 @@ export const useCartStore = create<CartStoreState>()(
         items: state.items,
         couponCode: state.couponCode,
       }),
+      merge: mergePersistedCart,
     }
   )
 );
