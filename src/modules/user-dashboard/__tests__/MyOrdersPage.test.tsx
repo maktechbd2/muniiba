@@ -1,7 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { MyOrdersPage } from "../components/MyOrdersPage";
 import { DEMO_ORDERS } from "../data";
+import { useOrdersStore } from "../orders-store";
+
+beforeEach(() => useOrdersStore.getState().reset());
 
 function getCard(index: number) {
   return within(screen.getAllByRole("article")[index]!);
@@ -87,15 +90,11 @@ describe("MyOrdersPage", () => {
     expect(getCard(0).getByText("Paid")).toBeInTheDocument();
   });
 
-  it("shows order details in a dialog", () => {
+  it("links to the order details page", () => {
     render(<MyOrdersPage />);
-    fireEvent.click(
-      getCard(0).getByRole("button", { name: /^View order details/ })
-    );
-    const dialog = within(screen.getByRole("dialog"));
-    expect(dialog.getByText("LB-24081")).toBeInTheDocument();
-    fireEvent.click(dialog.getByRole("button", { name: "Close" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(
+      getCard(0).getByRole("link", { name: /^View order details/ })
+    ).toHaveAttribute("href", "/account/orders/LB-24081");
   });
 
   it("shows an empty state with a way back", () => {

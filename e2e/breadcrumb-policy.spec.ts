@@ -35,6 +35,7 @@ const PAGES_WITH_BREADCRUMB = [
 const ACCOUNT_PAGES_WITHOUT_BREADCRUMB = [
   "/account",
   "/account/orders",
+  "/account/orders/LB-24081",
   "/account/likes",
   "/account/following",
   "/account/reviews",

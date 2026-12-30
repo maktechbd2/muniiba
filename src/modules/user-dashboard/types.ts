@@ -17,6 +17,36 @@ export interface OrderFilterOption {
   readonly label: string;
 }
 
+export interface OrderCustomer {
+  readonly name: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly region: string;
+  readonly city: string;
+  readonly zipCode: string;
+  readonly address: string;
+}
+
+export interface OrderLine {
+  readonly id: string;
+  readonly product: string;
+  readonly category: string;
+  readonly color: string;
+  readonly size: string;
+  readonly quantity: number;
+  /** Unit price in USD cents. */
+  readonly unitMinor: number;
+}
+
+export interface OrderTotals {
+  readonly quantity: number;
+  readonly subtotalMinor: number;
+  readonly shippingMinor: number;
+  readonly totalMinor: number;
+}
+
+export type CopyStatus = "idle" | "copied" | "failed";
+
 export interface DashboardOrder {
   readonly id: string;
   readonly reference: string;
@@ -31,6 +61,12 @@ export interface DashboardOrder {
   readonly paymentMethod: string;
   readonly status: DashboardOrderStatus;
   readonly imageSrc: string;
+  readonly trackingId: string;
+  /** ISO timestamp. */
+  readonly placedAt: string;
+  readonly customer: OrderCustomer;
+  readonly lines: readonly OrderLine[];
+  readonly shippingMinor: number;
 }
 
 export type SidebarIconKey =
@@ -70,13 +106,6 @@ export interface OrderDetailRow {
   readonly label: string;
   readonly value: string;
 }
-
-export type OrderDialogKind = "details" | "cancel";
-
-export type OrderDialogState = {
-  readonly kind: OrderDialogKind;
-  readonly orderId: string;
-} | null;
 
 export type OrderAction = (orderId: string) => void;
 

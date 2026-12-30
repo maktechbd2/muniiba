@@ -13,7 +13,6 @@ import type { DashboardOrder, OrderAction } from "../types";
 import { getOrderImageLoading } from "../utils";
 import { CancelOrderDialog } from "./CancelOrderDialog";
 import { OrderCard } from "./OrderCard";
-import { OrderDetailsDialog } from "./OrderDetailsDialog";
 import { OrderFilters } from "./OrderFilters";
 import { OrdersEmptyState } from "./OrdersEmptyState";
 
@@ -44,11 +43,10 @@ function OrdersHeader() {
 
 interface OrderListProps {
   readonly orders: readonly DashboardOrder[];
-  readonly onViewDetails: OrderAction;
   readonly onCancel: OrderAction;
 }
 
-function OrderList({ orders, onViewDetails, onCancel }: OrderListProps) {
+function OrderList({ orders, onCancel }: OrderListProps) {
   return (
     <div className="@container flex flex-col gap-4 sm:gap-5">
       {orders.map((order, index) => (
@@ -56,7 +54,6 @@ function OrderList({ orders, onViewDetails, onCancel }: OrderListProps) {
           key={order.id}
           order={order}
           imageLoading={getOrderImageLoading(index)}
-          onViewDetails={onViewDetails}
           onCancel={onCancel}
         />
       ))}
@@ -84,7 +81,6 @@ export function MyOrdersPage({ orders = DEMO_ORDERS }: MyOrdersPageProps) {
         <OrderList
           key={myOrders.activeFilter}
           orders={myOrders.visibleOrders}
-          onViewDetails={myOrders.openDetails}
           onCancel={myOrders.requestCancel}
         />
       ) : (
@@ -93,10 +89,6 @@ export function MyOrdersPage({ orders = DEMO_ORDERS }: MyOrdersPageProps) {
       <p role="status" className="sr-only">
         {myOrders.announcement}
       </p>
-      <OrderDetailsDialog
-        order={myOrders.detailsOrder}
-        onOpenChange={myOrders.handleDialogOpenChange}
-      />
       <CancelOrderDialog
         order={myOrders.cancelTarget}
         onConfirm={myOrders.confirmCancel}

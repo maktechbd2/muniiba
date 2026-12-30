@@ -9,6 +9,7 @@ import {
   type ComingSoonSection,
   type DashboardOrder,
   type DashboardOrderStatus,
+  type OrderCustomer,
   type OrderFilterOption,
   type SidebarNavItem,
 } from "./types";
@@ -53,13 +54,40 @@ export const ORDER_FILTERS: readonly OrderFilterOption[] = [
 const FIRST_REFERENCE_NUMBER = 24081;
 const REFERENCE_PREFIX = "LB-";
 
+const DEMO_TITLE = "Black Open Abaya with Embroidered Sleeves";
+
+const DEMO_CUSTOMER: OrderCustomer = {
+  name: "Zarah Islam",
+  email: "zaraislam@gmail.com",
+  phone: "+123 765 3490",
+  region: "America",
+  city: "America",
+  zipCode: "095764",
+  address: "2118 Thornridge Cir. Syracuse, Connecticut 35624",
+};
+
+const DEMO_LINE = {
+  product: DEMO_TITLE,
+  category: "Abaya",
+  color: "Black",
+  quantity: 1,
+  unitMinor: 9000,
+} as const;
+
 const DEMO_ORDER_BASE = {
-  title: "Black Open Abaya with Embroidered Sleeves",
+  title: DEMO_TITLE,
   seller: "Noor Collection",
   purchasedAt: "2025-05-28",
+  placedAt: "2025-05-28T15:42:00Z",
   itemCount: 2,
   totalMinor: 20000,
+  shippingMinor: 2000,
   paymentMethod: "Visa ending in 4242",
+  customer: DEMO_CUSTOMER,
+  lines: [
+    { ...DEMO_LINE, id: "line-1", size: "M" },
+    { ...DEMO_LINE, id: "line-2", size: "L" },
+  ],
 } as const;
 
 const DEMO_ORDER_ROWS: readonly (readonly [DashboardOrderStatus, string])[] = [
@@ -79,7 +107,14 @@ function buildDemoOrder(
   index: number
 ): DashboardOrder {
   const reference = `${REFERENCE_PREFIX}${FIRST_REFERENCE_NUMBER + index}`;
-  return { ...DEMO_ORDER_BASE, id: reference, reference, status, imageSrc };
+  return {
+    ...DEMO_ORDER_BASE,
+    id: reference,
+    reference,
+    trackingId: reference,
+    status,
+    imageSrc,
+  };
 }
 
 /** The nine rows in Figma 194:3429. */

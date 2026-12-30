@@ -15,6 +15,7 @@ import {
 } from "../utils";
 
 const ORDER: DashboardOrder = {
+  ...DEMO_ORDERS[0]!,
   id: "order-1",
   reference: "LB-24081",
   title: "Black Open Abaya",

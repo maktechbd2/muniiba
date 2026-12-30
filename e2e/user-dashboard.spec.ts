@@ -49,6 +49,20 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
+  test("opens order details and goes back", async ({ page }) => {
+    await signInAsDemo(page);
+    await page
+      .getByRole("link", { name: "View order details LB-24081" })
+      .click();
+    await expect(page).toHaveURL(/\/account\/orders\/LB-24081$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Order #LB-24081" })
+    ).toBeVisible();
+
+    await page.getByRole("link", { name: "Back to all orders" }).click();
+    await expect(page).toHaveURL(/\/account\/orders$/);
+  });
+
   test("opens a coming soon page and fits the sidebar", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 650 });
     await signInAsDemo(page);

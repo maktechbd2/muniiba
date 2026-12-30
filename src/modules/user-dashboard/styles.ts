@@ -5,6 +5,8 @@ export const FRAUNCES_CLASSES =
 
 export const INTER_CLASSES = "font-[family-name:var(--font-inter)]";
 
+export const ROBOTO_CLASSES = "font-[family-name:var(--font-roboto)]";
+
 export const POPPINS_CLASSES = "font-[family-name:var(--font-poppins)]";
 
 export const FOCUS_RING_CLASSES =
@@ -52,13 +54,20 @@ export const STATUS_BADGE_CLASSES: Readonly<
   completed: "bg-[#eff1ef] text-[#566c5b]",
 };
 
+export const DETAILS_BADGE_CLASSES: Readonly<
+  Record<DashboardOrderStatus, string>
+> = {
+  ...STATUS_BADGE_CLASSES,
+  paid: "bg-[#ffedd4] text-[#c53a00]",
+};
+
+export const DETAILS_TITLE_CLASSES = `${INTER_CLASSES} text-[22px] leading-[1.18] font-semibold tracking-[-0.025em] wrap-anywhere text-[#161614] sm:text-[28px] sm:leading-[33px]`;
+
+export const DETAILS_BODY_CLASSES = `${ROBOTO_CLASSES} text-[15px] leading-6 text-[#2d3036] sm:text-[16px]`;
+
+export const PRODUCT_ROW_CLASSES =
+  "@min-[700px]:grid @min-[700px]:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] @min-[700px]:items-center @min-[700px]:px-2 @min-[1400px]:grid-cols-[minmax(0,240.5fr)_repeat(5,minmax(0,237.5fr))_minmax(0,100fr)] @min-[1400px]:px-4";
+
 export const OVERLAY_CLASSES =
   "fixed inset-0 z-50 bg-[#1e2621]/50 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200";
 
-export const DIALOG_CLASSES =
-  "fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[440px] overflow-y-auto rounded-[12px] border border-[#e2e5df] bg-white p-5 text-[#1e2621] shadow-xl outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200 sm:p-6";
-
-export const DIALOG_TITLE_CLASSES = `${FRAUNCES_CLASSES} text-[22px] sm:text-[24px]`;
-
-export const DIALOG_DESCRIPTION_CLASSES =
-  "mt-2 text-[14px] leading-[22px] text-[#4b514d]";

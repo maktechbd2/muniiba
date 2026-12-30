@@ -28,7 +28,7 @@ const poppins = Poppins({
 
 const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500"],
   variable: "--font-roboto",
 });
 

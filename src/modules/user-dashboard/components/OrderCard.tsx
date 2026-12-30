@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/shared/utils/cn";
 import { DASHBOARD_SIZES, ORDERS_COPY } from "../constants";
+import { buildOrderDetailsPath } from "../order-details-utils";
 import {
   ENTER_ANIMATION_CLASSES,
   FRAUNCES_CLASSES,
@@ -102,21 +104,22 @@ function OrderStats({ order }: { readonly order: DashboardOrder }) {
 
 interface OrderActionsProps {
   readonly order: DashboardOrder;
-  readonly onViewDetails: OrderAction;
   readonly onCancel: OrderAction;
 }
 
-function OrderActions({ order, onViewDetails, onCancel }: OrderActionsProps) {
+function OrderActions({ order, onCancel }: OrderActionsProps) {
   return (
     <div className="col-span-2 flex flex-wrap items-center gap-2 sm:gap-4 @min-[640px]:col-span-1 @min-[640px]:justify-end @min-[1000px]:gap-3 @min-[1400px]:gap-4">
-      <button
-        type="button"
+      <Link
+        href={buildOrderDetailsPath(order.id)}
         aria-label={buildActionLabel(ORDERS_COPY.DETAILS_CTA, order.reference)}
-        onClick={() => onViewDetails(order.id)}
-        className={cn(SECONDARY_BUTTON_CLASSES, "flex-1 sm:w-[136px] sm:flex-none")}
+        className={cn(
+          SECONDARY_BUTTON_CLASSES,
+          "flex-1 motion-safe:active:scale-[0.97] sm:w-[136px] sm:flex-none"
+        )}
       >
         {ORDERS_COPY.DETAILS_CTA}
-      </button>
+      </Link>
       <button
         type="button"
         aria-label={buildActionLabel(ORDERS_COPY.CANCEL_CTA, order.reference)}
@@ -135,7 +138,6 @@ type OrderCardProps = OrderSummaryProps & OrderActionsProps;
 export function OrderCard({
   order,
   imageLoading,
-  onViewDetails,
   onCancel,
 }: OrderCardProps) {
   return (
@@ -154,7 +156,6 @@ export function OrderCard({
       </div>
       <OrderActions
         order={order}
-        onViewDetails={onViewDetails}
         onCancel={onCancel}
       />
     </article>

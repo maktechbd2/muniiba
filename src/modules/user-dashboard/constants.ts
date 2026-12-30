@@ -1,5 +1,9 @@
 import type { AuthUser } from "@/core/auth/auth-store";
-import type { DashboardOrderStatus, DashboardProfile } from "./types";
+import type {
+  CopyStatus,
+  DashboardOrderStatus,
+  DashboardProfile,
+} from "./types";
 
 export const DASHBOARD_ROUTES = {
   HOME: "/",
@@ -25,6 +29,7 @@ export const DASHBOARD_ASSETS = {
 export const DASHBOARD_ICON = {
   STROKE_WIDTH: 2,
   CLOSE_STROKE_WIDTH: 2.13,
+  SMALL_STROKE_WIDTH: 2.2,
 } as const;
 
 export const DASHBOARD_SIZES = {
@@ -38,6 +43,7 @@ export const DASHBOARD_FORMAT = {
   LOCALE: "en-US",
   CURRENCY: "USD",
   TIME_ZONE: "UTC",
+  PLACED_TIME_ZONE: "America/Chicago",
 } as const;
 
 export const DASHBOARD_RULES = {
@@ -47,7 +53,8 @@ export const DASHBOARD_RULES = {
   MIN_ITEM_COUNT: 1,
   MIN_TOTAL_MINOR: 0,
   NEXT_PARAM: "next",
-  SAFE_ACCOUNT_PATH: /^\/account(?:\/[a-z0-9-]+)*$/,
+  SAFE_ACCOUNT_PATH: /^\/account(?:\/[a-z0-9-]+)*$/i,
+  COPY_FEEDBACK_MS: 2000,
   LOCAL_ASSET_PREFIX: "/assets/",
   ISO_DATE: /^\d{4}-\d{2}-\d{2}$/,
 } as const;
@@ -125,12 +132,6 @@ export const ORDERS_COPY = {
   CANCEL_CTA: "Cancel",
   EMPTY_MESSAGE: "No orders found for this status.",
   SHOW_ALL_CTA: "Show all orders",
-  DETAILS_TITLE: "Order details",
-  DETAILS_DESCRIPTION: "A summary of this purchase.",
-  REFERENCE_LABEL: "Order number",
-  SELLER_LABEL: "Seller",
-  DATE_LABEL: "Purchase date",
-  STATUS_LABEL: "Status",
   CLOSE_ARIA: "Close",
   CANCEL_TITLE: "Cancel This Order?",
   CANCEL_DESCRIPTION:
@@ -138,3 +139,40 @@ export const ORDERS_COPY = {
   KEEP_CTA: "Keep Order",
   CONFIRM_CANCEL_CTA: "Confirm Cancellation",
 } as const;
+
+export const ORDER_DETAILS_SEO = {
+  TITLE: "Order Details",
+} as const;
+
+export const ORDER_DETAILS_IDS = {
+  CUSTOMER_HEADING: "order-customer-heading",
+  PRODUCTS_HEADING: "order-products-heading",
+} as const;
+
+export const ORDER_DETAILS_COPY = {
+  BACK_CTA: "Back to all orders",
+  ORDER_PREFIX: "Order #",
+  TRACK_PREFIX: "TRACK ID #",
+  PLACED: "Placed",
+  AT: "at",
+  ITEM: "item",
+  ITEMS: "items",
+  QUANTITY_UNIT: "PCS",
+  CUSTOMER_EYEBROW: "Recipient",
+  CUSTOMER_HEADING: "Customer Information",
+  REGION_LABEL: "Region",
+  CITY_LABEL: "City",
+  ZIP_LABEL: "Zip Code",
+  ADDRESS_LABEL: "Address",
+  PRODUCTS_EYEBROW: "Materials",
+  PRODUCTS_HEADING: "Product Details",
+  SUBTOTAL_LABEL: "Grand total:",
+  SHIPPING_LABEL: "Shipping:",
+  TOTAL_LABEL: "Total:",
+} as const;
+
+export const COPY_STATUS_LABELS: Readonly<Record<CopyStatus, string>> = {
+  idle: "Copy Track ID",
+  copied: "Copied",
+  failed: "Copy failed",
+};

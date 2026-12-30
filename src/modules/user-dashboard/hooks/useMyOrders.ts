@@ -2,41 +2,34 @@
 
 import { useCallback, useState } from "react";
 import { DASHBOARD_RULES } from "../constants";
-import type {
-  DashboardOrder,
-  OrderDialogState,
-  OrderFilterValue,
-} from "../types";
+import { useOrdersStore } from "../orders-store";
+import type { DashboardOrder, OrderFilterValue } from "../types";
 import {
+  applyCancellations,
   canCancelOrderById,
-  cancelOrderById,
   filterOrders,
-  findDialogOrder,
+  findOrderById,
   formatCancelledMessage,
 } from "../utils";
 
 export function useMyOrders(initialOrders: readonly DashboardOrder[]) {
-  const [orders, setOrders] = useState(initialOrders);
+  const cancelledIds = useOrdersStore((state) => state.cancelledIds);
+  const markCancelled = useOrdersStore((state) => state.markCancelled);
   const [activeFilter, setActiveFilter] = useState<OrderFilterValue>("all");
-  const [dialog, setDialog] = useState<OrderDialogState>(null);
+  const [cancelId, setCancelId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
 
+  const orders = applyCancellations(initialOrders, cancelledIds);
   const visibleOrders = filterOrders(orders, activeFilter);
-  const detailsOrder = findDialogOrder(orders, dialog, "details");
-  const cancelTarget = findDialogOrder(orders, dialog, "cancel");
+  const cancelTarget = findOrderById(orders, cancelId);
 
   const showAllOrders = useCallback(() => setActiveFilter("all"), []);
-  const closeDialog = useCallback(() => setDialog(null), []);
-
-  const openDetails = useCallback(
-    (orderId: string) => setDialog({ kind: "details", orderId }),
-    []
-  );
+  const closeDialog = useCallback(() => setCancelId(null), []);
 
   const requestCancel = useCallback(
     (orderId: string) => {
       if (canCancelOrderById(orders, orderId)) {
-        setDialog({ kind: "cancel", orderId });
+        setCancelId(orderId);
       }
     },
     [orders]
@@ -46,14 +39,14 @@ export function useMyOrders(initialOrders: readonly DashboardOrder[]) {
     if (!cancelTarget) {
       return;
     }
-    setOrders((current) => cancelOrderById(current, cancelTarget.id));
+    markCancelled(cancelTarget.id);
     setAnnouncement(formatCancelledMessage(cancelTarget.reference));
-    setDialog(null);
-  }, [cancelTarget]);
+    setCancelId(null);
+  }, [cancelTarget, markCancelled]);
 
   const handleDialogOpenChange = useCallback((isOpen: boolean) => {
     if (!isOpen) {
-      setDialog(null);
+      setCancelId(null);
     }
   }, []);
 
@@ -63,10 +56,8 @@ export function useMyOrders(initialOrders: readonly DashboardOrder[]) {
     activeFilter,
     selectFilter: setActiveFilter,
     showAllOrders,
-    detailsOrder,
     cancelTarget,
     announcement,
-    openDetails,
     requestCancel,
     confirmCancel,
     closeDialog,

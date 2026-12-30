@@ -5,16 +5,12 @@ import {
   DASHBOARD_ROUTES,
   DASHBOARD_RULES,
   DASHBOARD_SIZES,
-  ORDERS_COPY,
   SHELL_COPY,
 } from "./constants";
 import { COMING_SOON_SECTIONS } from "./data";
 import type {
   ComingSoonSection,
   DashboardOrder,
-  OrderDetailRow,
-  OrderDialogKind,
-  OrderDialogState,
   OrderFilterValue,
 } from "./types";
 
@@ -42,14 +38,6 @@ export function findOrderById(
   return orders.find((order) => order.id === orderId) ?? null;
 }
 
-export function findDialogOrder(
-  orders: readonly DashboardOrder[],
-  dialog: OrderDialogState,
-  kind: OrderDialogKind
-): DashboardOrder | null {
-  return dialog?.kind === kind ? findOrderById(orders, dialog.orderId) : null;
-}
-
 export function canCancelOrder(order: DashboardOrder): boolean {
   return order.status === "paid";
 }
@@ -75,6 +63,15 @@ export function cancelOrderById(
   );
 }
 
+export function applyCancellations(
+  orders: readonly DashboardOrder[],
+  cancelledIds: readonly string[]
+): readonly DashboardOrder[] {
+  return orders.map((order) =>
+    cancelledIds.includes(order.id) ? cancelIfAllowed(order) : order
+  );
+}
+
 export function formatOrderTotal(totalMinor: number): string {
   return formatMoney(totalMinor, {
     currency: DASHBOARD_FORMAT.CURRENCY,
@@ -93,24 +90,6 @@ export function formatCancelledMessage(reference: string): string {
 
 export function buildActionLabel(action: string, reference: string): string {
   return `${action} ${reference}`;
-}
-
-export function buildOrderDetailRows(
-  order: DashboardOrder
-): readonly OrderDetailRow[] {
-  return [
-    { label: ORDERS_COPY.REFERENCE_LABEL, value: order.reference },
-    { label: ORDERS_COPY.SELLER_LABEL, value: order.seller },
-    {
-      label: ORDERS_COPY.DATE_LABEL,
-      value: formatOrderDate(order.purchasedAt),
-    },
-    { label: ORDERS_COPY.ITEM_LABEL, value: String(order.itemCount) },
-    {
-      label: ORDERS_COPY.TOTAL_LABEL,
-      value: formatOrderTotal(order.totalMinor),
-    },
-  ];
 }
 
 export function getOrderImageLoading(index: number): "eager" | "lazy" {

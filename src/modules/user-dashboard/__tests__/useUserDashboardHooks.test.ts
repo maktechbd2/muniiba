@@ -1,11 +1,15 @@
 import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEMO_ORDERS } from "../data";
 import { useDemoLogin } from "../hooks/useDemoLogin";
 import { useLogout } from "../hooks/useLogout";
 import { useMyOrders } from "../hooks/useMyOrders";
 
+import { useOrdersStore } from "../orders-store";
+
 const [PAID_ORDER, SHIPPED_ORDER] = DEMO_ORDERS;
+
+beforeEach(() => useOrdersStore.getState().reset());
 
 describe("useMyOrders", () => {
   it("filters orders", () => {
@@ -17,13 +21,13 @@ describe("useMyOrders", () => {
     expect(result.current.visibleOrders).toHaveLength(3);
   });
 
-  it("opens and closes order details", () => {
+  it("opens and closes the cancel dialog", () => {
     const { result } = renderHook(() => useMyOrders(DEMO_ORDERS));
-    act(() => result.current.openDetails(PAID_ORDER!.id));
-    expect(result.current.detailsOrder).toEqual(PAID_ORDER);
+    act(() => result.current.requestCancel(PAID_ORDER!.id));
+    expect(result.current.cancelTarget).toEqual(PAID_ORDER);
 
     act(() => result.current.closeDialog());
-    expect(result.current.detailsOrder).toBeNull();
+    expect(result.current.cancelTarget).toBeNull();
   });
 
   it("cancels a paid order after confirmation", () => {
