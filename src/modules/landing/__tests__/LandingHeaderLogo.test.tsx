@@ -8,13 +8,13 @@ vi.mock("next/link", async (importOriginal) => ({
   useLinkStatus: () => ({ pending: false }),
 }));
 
-function renderHeader() {
+function renderHeader(isMobileMenuOpen = false) {
   render(
     <LandingHeader
       draftQuery=""
       wishlistCount={0}
       bagCount={0}
-      isMobileMenuOpen={false}
+      isMobileMenuOpen={isMobileMenuOpen}
       categories={[]}
       activeCategorySlug={null}
       onDraftQueryChange={vi.fn()}
@@ -49,5 +49,18 @@ describe("LandingHeader logo", () => {
     expect(sources).not.toContain("/assets/landing/logo-wordmark.svg");
     expect(sources).not.toContain("/assets/landing/logo-rules.svg");
     expect(sources).not.toContain("/assets/landing/logo-tagline.svg");
+  });
+
+  it("renders the navbar logo inside the open mobile sidebar", () => {
+    renderHeader(true);
+
+    const drawer = screen.getByRole("dialog", {
+      name: HEADER_COPY.MOBILE_MENU_DIALOG_ARIA,
+    });
+    const drawerLogo = drawer.querySelector("img");
+
+    expect(drawerLogo).not.toBeNull();
+    expect(drawerLogo).toHaveAttribute("src", "/assets/logo2.webp");
+    expect(drawerLogo).toHaveAttribute("alt", HEADER_COPY.BRAND_NAME);
   });
 });

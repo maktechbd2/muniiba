@@ -177,6 +177,7 @@ interface MobileNavDrawerProps {
   readonly categoryLinks?: Readonly<Record<string, string>>;
   readonly onClose: () => void;
   readonly onSelectCategory: (slug: string) => void;
+  readonly onHomeClick?: () => void;
 }
 
 function MobileNavDrawer({
@@ -186,6 +187,7 @@ function MobileNavDrawer({
   categoryLinks,
   onClose,
   onSelectCategory,
+  onHomeClick,
 }: MobileNavDrawerProps) {
   if (!isOpen) {
     return null;
@@ -205,9 +207,12 @@ function MobileNavDrawer({
     >
       <div className="flex h-full w-full max-w-[320px] flex-col gap-6 overflow-y-auto bg-white p-5 shadow-2xl animate-in slide-in-from-right duration-200">
         <div className="flex items-center justify-between border-b border-[#eff1ef] pb-4">
-          <span className="font-[family-name:var(--font-fraunces)] text-[22px] font-semibold text-[#1e2621]">
-            {HEADER_COPY.BRAND_NAME}
-          </span>
+          <LabisoHeaderLogo
+            onHomeClick={() => {
+              onHomeClick?.();
+              onClose();
+            }}
+          />
           <button
             type="button"
             onClick={onClose}
@@ -379,6 +384,7 @@ export function LandingHeader({
         categoryLinks={categoryLinks}
         onClose={onCloseMobileMenu}
         onSelectCategory={onSelectCategory}
+        onHomeClick={onHomeClick}
       />
     </div>
   );

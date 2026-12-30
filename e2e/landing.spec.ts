@@ -118,6 +118,10 @@ test.describe("Landing Page E2E workflows", () => {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     const drawer = page.getByRole("dialog", { name: "Mobile navigation" });
     await expect(drawer).toBeVisible();
+    await expect(drawer.locator("img")).toHaveAttribute(
+      "src",
+      "/assets/logo2.webp"
+    );
 
     await page.keyboard.press("Escape");
     await expect(drawer).not.toBeVisible();
