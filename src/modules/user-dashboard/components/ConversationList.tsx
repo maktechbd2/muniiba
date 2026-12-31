@@ -12,6 +12,7 @@ import {
   MESSAGES_LIST_CLASSES,
   MESSAGES_ROW_ACTIVE_CLASSES,
   MESSAGES_ROW_CLASSES,
+  MESSAGES_SCROLLBAR_CLASSES,
   MESSAGES_SEARCH_CLASSES,
 } from "../messages-styles";
 import {
@@ -138,7 +139,7 @@ export function ConversationList({
       </div>
       <ul
         aria-label={MESSAGES_COPY.LIST_LABEL}
-        className="min-h-0 flex-1 overflow-y-auto"
+        className={cn("min-h-0 flex-1", MESSAGES_SCROLLBAR_CLASSES)}
       >
         {conversations.length === 0 ? (
           <li

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MessagesPage } from "../components/MessagesPage";
+import { MESSAGES_SCROLLBAR_CLASSES } from "../messages-styles";
 import { DEMO_CONVERSATIONS, MARCUS_THREAD } from "../messages-data";
 import { useMessagesStore } from "../messages-store";
 import {
@@ -42,6 +43,9 @@ describe("MessagesPage", () => {
     ).toBeInTheDocument();
     expect(conversationList().getAllByRole("button")).toHaveLength(
       DEMO_CONVERSATIONS.length
+    );
+    expect(screen.getByRole("list", { name: "Conversations" })).toHaveClass(
+      ...MESSAGES_SCROLLBAR_CLASSES.split(" ")
     );
   });
 

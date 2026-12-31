@@ -152,3 +152,33 @@
     @apply cursor-not-allowed;
   }
 }
+
+.messages-scrollbar {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.messages-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.messages-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-scrollbar::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+.messages-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .messages-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 transparent;
+  }
+}

@@ -7,6 +7,8 @@ export const MESSAGES_PAGE_CLASSES = `${ENTER_ANIMATION_CLASSES} -mx-4 -mt-6 -mb
 export const MESSAGES_LIST_CLASSES =
   "flex h-full w-full shrink-0 flex-col border-[#e2e8f0] bg-white lg:w-[320px] lg:border-r";
 
+export const MESSAGES_SCROLLBAR_CLASSES = "messages-scrollbar";
+
 export const MESSAGES_THREAD_CLASSES =
   "relative flex h-full min-w-0 flex-1 flex-col bg-[#f8fafc]";
 
