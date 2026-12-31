@@ -13,6 +13,8 @@ import type { DisputeFilter, DisputeTab } from "../returns-data";
 import {
   PLEX_CLASSES,
   RETURNS_FILTER_CLASSES,
+  RETURNS_CUSTOMER_TAB_RADIUS_CLASSES,
+  RETURNS_MY_TAB_RADIUS_CLASSES,
   RETURNS_NEW_BUTTON_CLASSES,
   RETURNS_TAB_ACTIVE_CLASSES,
   RETURNS_TAB_IDLE_CLASSES,
@@ -40,9 +42,9 @@ export function ReturnsToolbar({
           type="button"
           role="tab"
           aria-selected={tab === "mine"}
-          className={
+          className={`${
             tab === "mine" ? RETURNS_TAB_ACTIVE_CLASSES : RETURNS_TAB_IDLE_CLASSES
-          }
+          } ${RETURNS_MY_TAB_RADIUS_CLASSES}`}
           onClick={() => onTabChange("mine")}
         >
           {RETURNS_COPY.MY_REQUEST}
@@ -51,11 +53,11 @@ export function ReturnsToolbar({
           type="button"
           role="tab"
           aria-selected={tab === "customer"}
-          className={
+          className={`${
             tab === "customer"
               ? RETURNS_TAB_ACTIVE_CLASSES
               : RETURNS_TAB_IDLE_CLASSES
-          }
+          } ${RETURNS_CUSTOMER_TAB_RADIUS_CLASSES}`}
           onClick={() => onTabChange("customer")}
         >
           {RETURNS_COPY.CUSTOMER_REQUEST}
@@ -93,21 +95,23 @@ export function ReturnsToolbar({
             />
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onCreate}
-          className={RETURNS_NEW_BUTTON_CLASSES}
-        >
-          {RETURNS_COPY.NEW_DISPUTE}
-          <Image
-            src={RETURNS_ASSETS.PLUS}
-            alt=""
-            width={RETURNS_SIZES.PLUS_PX}
-            height={RETURNS_SIZES.PLUS_PX}
-            unoptimized
-            className="size-6"
-          />
-        </button>
+        {tab === "mine" ? (
+          <button
+            type="button"
+            onClick={onCreate}
+            className={RETURNS_NEW_BUTTON_CLASSES}
+          >
+            {RETURNS_COPY.NEW_DISPUTE}
+            <Image
+              src={RETURNS_ASSETS.PLUS}
+              alt=""
+              width={RETURNS_SIZES.PLUS_PX}
+              height={RETURNS_SIZES.PLUS_PX}
+              unoptimized
+              className="size-6"
+            />
+          </button>
+        ) : null}
       </div>
     </div>
   );

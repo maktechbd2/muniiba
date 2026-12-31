@@ -15,7 +15,11 @@ import {
   RETURNS_MENU_ITEM_CLASSES,
   RETURNS_MENU_TRIGGER_CLASSES,
 } from "../returns-styles";
-import { buildDisputeDetailsPath, canCancelDispute } from "../returns-utils";
+import {
+  buildDisputeDetailsPath,
+  canCancelDispute,
+  disputeDisplayId,
+} from "../returns-utils";
 import { useReturnMenu } from "../hooks/useReturnMenu";
 
 interface ReturnActionsMenuProps {
@@ -35,7 +39,7 @@ export function ReturnActionsMenu({
     <DropdownMenu.Root open={isOpen} onOpenChange={setIsOpen} modal={false}>
       <DropdownMenu.Trigger
         ref={triggerRef}
-        aria-label={`Actions for ${dispute.id}`}
+        aria-label={`Actions for ${disputeDisplayId(dispute)}`}
         className={RETURNS_MENU_TRIGGER_CLASSES}
       >
         <Image

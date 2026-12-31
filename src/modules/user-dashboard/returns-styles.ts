@@ -14,9 +14,13 @@ export const PUBLIC_SANS_CLASSES = "font-[family-name:var(--font-public-sans)]";
 
 export const RETURNS_HEADING_CLASSES = `${FRAUNCES_CLASSES} text-[24px] leading-[normal] text-[#050609] outline-none sm:text-[28px]`;
 
-export const RETURNS_TAB_ACTIVE_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[34.5px] cursor-pointer items-center justify-center rounded-[4px] bg-[#2f3d33] px-[13px] text-[16px] leading-[1.5] font-medium text-white`;
+export const RETURNS_TAB_ACTIVE_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[34.5px] cursor-pointer items-center justify-center bg-[#2f3d33] px-[13px] text-[16px] leading-[1.5] font-medium text-white`;
 
-export const RETURNS_TAB_IDLE_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[34.5px] cursor-pointer items-center justify-center rounded-[8px] px-[13px] text-[16px] leading-[1.5] font-medium text-[#6f776f] transition-colors hover:bg-[#eff1ef]`;
+export const RETURNS_TAB_IDLE_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[34.5px] cursor-pointer items-center justify-center px-[13px] text-[16px] leading-[1.5] font-medium text-[#6f776f] transition-colors hover:bg-[#eff1ef]`;
+
+export const RETURNS_MY_TAB_RADIUS_CLASSES = "rounded-[4px]";
+
+export const RETURNS_CUSTOMER_TAB_RADIUS_CLASSES = "rounded-[8px]";
 
 export const RETURNS_FILTER_CLASSES = `${PLEX_CLASSES} ${FOCUS_RING_CLASSES} h-[35px] cursor-pointer appearance-none rounded-[8px] border border-[#e5e7eb] bg-white py-[7px] pr-9 pl-[13px] text-[14px] leading-5 text-[#1b1d0e]`;
 

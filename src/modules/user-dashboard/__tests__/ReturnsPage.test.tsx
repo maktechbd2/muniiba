@@ -46,8 +46,15 @@ describe("ReturnsPage", () => {
   it("switches to customer requests", () => {
     render(<ReturnsPage />);
     fireEvent.click(screen.getByRole("button", { name: "Customer Request" }));
-    expect(screen.getByText("CUS-001")).toBeInTheDocument();
-    expect(screen.queryByText("DIS-001")).not.toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Customer" })).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Supplier" })).not.toBeInTheDocument();
+    expect(screen.getByText("DIS-001")).toBeInTheDocument();
+    expect(screen.getByText("Wade Warren")).toBeInTheDocument();
+    expect(screen.getByText("ORD-001")).toBeInTheDocument();
+    expect(screen.getByText("DIS-006")).toBeInTheDocument();
+    expect(screen.getByText("Showing 1 to 6 of 6 results")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "New Dispute" })).not.toBeInTheDocument();
+    expect(screen.queryByText("CUS-001")).not.toBeInTheDocument();
   });
 
   it("opens dispute details from the action menu", () => {

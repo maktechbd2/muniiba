@@ -76,6 +76,10 @@ export function buildDisputeDetailsPath(disputeId: string): string {
   return `${DASHBOARD_ROUTES.RETURNS}/${encodeURIComponent(disputeId)}`;
 }
 
+export function disputeDisplayId(dispute: DisputeRecord): string {
+  return dispute.displayId ?? dispute.id;
+}
+
 export function findDisputeById(
   disputes: readonly DisputeRecord[],
   disputeId: string

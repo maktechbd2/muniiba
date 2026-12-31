@@ -12,6 +12,7 @@ import {
   ROBOTO_CLASSES,
 } from "../returns-styles";
 import { ENTER_ANIMATION_CLASSES, INTER_CLASSES } from "../styles";
+import { disputeDisplayId } from "../returns-utils";
 import { ReturnActionsMenu } from "./ReturnActionsMenu";
 
 interface ReturnsTableProps {
@@ -102,7 +103,7 @@ function DisputeRow({
         scope="row"
         className="pb-1 text-left font-normal whitespace-nowrap text-[#0c0c0c] @min-[960px]:px-2.5 @min-[960px]:py-6"
       >
-        {dispute.id}
+        {disputeDisplayId(dispute)}
       </th>
       <td
         role="cell"
