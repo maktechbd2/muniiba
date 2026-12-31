@@ -20,6 +20,7 @@ export const DASHBOARD_ROUTES = {
   EARNINGS: "/account/earnings",
   MESSAGES: "/account/messages",
   PROFILE: "/account/profile",
+  RETURNS: "/account/returns",
   SELLERS: "/sellers",
   SHOP: "/shop-preview",
   CATALOG: "/abayas",

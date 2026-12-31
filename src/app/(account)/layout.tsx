@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Fraunces,
+  IBM_Plex_Sans,
   Inter,
   Manrope,
   Plus_Jakarta_Sans,
@@ -52,6 +53,12 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-plex",
+});
+
 const FONT_VARIABLES = [
   fraunces,
   manrope,
@@ -60,6 +67,7 @@ const FONT_VARIABLES = [
   poppins,
   publicSans,
   roboto,
+  plex,
 ]
   .map((font) => font.variable)
   .join(" ");

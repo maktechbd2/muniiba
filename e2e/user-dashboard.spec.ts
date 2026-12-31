@@ -122,6 +122,17 @@ test.describe("User dashboard: My Orders", () => {
     ).toBeVisible();
   });
 
+  test("shows disputes and opens the action menu", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/returns", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Disputes Resolution" })
+    ).toBeVisible();
+    await expect(page.getByText("DIS-001")).toBeVisible();
+    await page.getByRole("button", { name: "Actions for DIS-001" }).click();
+    await expect(page.getByRole("menuitem", { name: "View Details" })).toBeVisible();
+  });
+
   test("shows messages and sends a reply", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/messages", { waitUntil: "networkidle" });
