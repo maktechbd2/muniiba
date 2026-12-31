@@ -138,6 +138,26 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByText("Premium Marble Slabs")).toBeVisible();
   });
 
+  test("opens customer request dispute details", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/returns", { waitUntil: "networkidle" });
+    await page.getByRole("tab", { name: "Customer Request" }).click();
+    await expect(page.getByRole("columnheader", { name: "Customer" })).toBeVisible();
+    await page.getByRole("button", { name: "Actions for DIS-001" }).click();
+    await page.getByRole("menuitem", { name: "View Details" }).click();
+    await expect(page).toHaveURL(/\/account\/returns\/CUS-001$/);
+    await expect(
+      page.getByRole("tab", { name: "Customer Request" })
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("button", { name: "New Dispute" })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Dispute Information" })
+    ).toBeVisible();
+    await expect(page.getByText("Premium Marble Slabs")).toBeVisible();
+  });
+
   test("shows messages and sends a reply", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/messages", { waitUntil: "networkidle" });

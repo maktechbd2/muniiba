@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useEffect,
   useState,
   type ChangeEvent,
   type FormEvent,
@@ -19,9 +20,16 @@ export function useDisputeDetails(disputeId: string) {
     (state) => state.messagesById[disputeId] ?? DEMO_DISPUTE_MESSAGES
   );
   const addMessage = useReturnsStore((state) => state.addMessage);
+  const setListTab = useReturnsStore((state) => state.setListTab);
   const [draft, setDraft] = useState("");
   const [attachmentName, setAttachmentName] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+
+  useEffect(() => {
+    if (dispute) {
+      setListTab(dispute.tab);
+    }
+  }, [dispute, setListTab]);
 
   const changeDraft = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setDraft(event.target.value);

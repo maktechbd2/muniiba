@@ -34,12 +34,14 @@ const EMPTY_DRAFT = {
   evidenceNames: [] as readonly string[],
 };
 
-export function useReturns(initialTab: DisputeTab = "mine") {
+export function useReturns(initialTab?: DisputeTab) {
   const disputes = useReturnsStore((state) => state.disputes);
   const addDispute = useReturnsStore((state) => state.addDispute);
   const setStatus = useReturnsStore((state) => state.setStatus);
   const removeDispute = useReturnsStore((state) => state.removeDispute);
-  const [tab, setTab] = useState<DisputeTab>(initialTab);
+  const storedTab = useReturnsStore((state) => state.listTab);
+  const setListTab = useReturnsStore((state) => state.setListTab);
+  const [tab, setTab] = useState<DisputeTab>(initialTab ?? storedTab);
   const [filter, setFilter] = useState<DisputeFilter>("all");
   const [page, setPage] = useState<number>(RETURNS_RULES.FIRST_PAGE);
   const [details, setDetails] = useState<DisputeRecord | null>(null);
@@ -67,9 +69,10 @@ export function useReturns(initialTab: DisputeTab = "mine") {
   const selectTab = useCallback(
     (next: DisputeTab) => {
       setTab(next);
+      setListTab(next);
       resetView();
     },
-    [resetView]
+    [resetView, setListTab]
   );
 
   const selectFilter = useCallback(

@@ -64,6 +64,14 @@ describe("ReturnsPage", () => {
     ).toHaveAttribute("href", "/account/returns/DIS-001");
   });
 
+  it("opens customer dispute details from the action menu", () => {
+    render(<ReturnsPage />);
+    fireEvent.click(screen.getByRole("tab", { name: "Customer Request" }));
+    expect(
+      openMenu("DIS-001").getByRole("menuitem", { name: "View Details" })
+    ).toHaveAttribute("href", "/account/returns/CUS-001");
+  });
+
   it("cancels a pending dispute after confirmation", () => {
     render(<ReturnsPage />);
     fireEvent.click(openMenu("DIS-001").getByRole("menuitem", { name: "Cancel" }));

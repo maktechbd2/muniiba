@@ -9,15 +9,18 @@ import {
   DEMO_DISPUTES,
   type DisputeRecord,
   type DisputeStatus,
+  type DisputeTab,
 } from "./returns-data";
 
 interface ReturnsStoreState {
   disputes: readonly DisputeRecord[];
   messagesById: Readonly<Record<string, readonly DisputeMessage[]>>;
+  listTab: DisputeTab;
   addDispute: (dispute: DisputeRecord) => void;
   setStatus: (id: string, status: DisputeStatus) => void;
   removeDispute: (id: string) => void;
   addMessage: (id: string, message: DisputeMessage) => void;
+  setListTab: (tab: DisputeTab) => void;
   reset: () => void;
 }
 
@@ -31,6 +34,7 @@ function seedMessages(): Record<string, readonly DisputeMessage[]> {
 export const useReturnsStore = create<ReturnsStoreState>((set) => ({
   disputes: DEMO_DISPUTES,
   messagesById: seedMessages(),
+  listTab: "mine",
   addDispute: (dispute) =>
     set((state) => ({
       disputes: [dispute, ...state.disputes],
@@ -53,5 +57,11 @@ export const useReturnsStore = create<ReturnsStoreState>((set) => ({
         [id]: [...(state.messagesById[id] ?? DEMO_DISPUTE_MESSAGES), message],
       },
     })),
-  reset: () => set({ disputes: DEMO_DISPUTES, messagesById: seedMessages() }),
+  setListTab: (tab) => set({ listTab: tab }),
+  reset: () =>
+    set({
+      disputes: DEMO_DISPUTES,
+      messagesById: seedMessages(),
+      listTab: "mine",
+    }),
 }));

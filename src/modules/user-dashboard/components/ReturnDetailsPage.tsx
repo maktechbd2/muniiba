@@ -29,6 +29,8 @@ export function ReturnDetailsPage({
     notFound();
   }
 
+  const disputeTab = details.dispute.tab;
+
   return (
     <div className="@container flex flex-col gap-6 sm:gap-[30px]">
       <header className={ENTER_ANIMATION_CLASSES}>
@@ -44,13 +46,19 @@ export function ReturnDetailsPage({
         </p>
       </header>
       <ReturnsToolbar
-        tab={details.dispute.tab}
+        tab={disputeTab}
         filter={list.filter}
-        onTabChange={() => router.push(DASHBOARD_ROUTES.RETURNS)}
-        onFilterChange={() => router.push(DASHBOARD_ROUTES.RETURNS)}
+        onTabChange={(next) => {
+          list.selectTab(next);
+          router.push(DASHBOARD_ROUTES.RETURNS);
+        }}
+        onFilterChange={() => {
+          list.selectTab(disputeTab);
+          router.push(DASHBOARD_ROUTES.RETURNS);
+        }}
         onCreate={list.openCreate}
       />
-      <div className={`${ENTER_ANIMATION_CLASSES} grid gap-5 xl:grid-cols-2`}>
+      <div className={`${ENTER_ANIMATION_CLASSES} grid gap-5 sm:mt-1 xl:grid-cols-2`}>
         <DisputeInfoCard />
         <DisputeDescriptionCard />
       </div>

@@ -58,4 +58,31 @@ describe("ReturnDetailsPage", () => {
     );
     expect(notFound).toHaveBeenCalled();
   });
+
+  it("shows the Figma customer request details", () => {
+    render(<ReturnDetailsPage disputeId="CUS-001" />);
+    expect(
+      screen.getByRole("tab", { name: "Customer Request" })
+    ).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.queryByRole("button", { name: "New Dispute" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Dispute Information" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Premium Marble Slabs")).toBeInTheDocument();
+    expect(screen.getAllByText("Order ID: ORD-5521")).toHaveLength(2);
+    expect(screen.getByText("Evidence (2)")).toBeInTheDocument();
+    expect(screen.getByText("UNDER REVIEW")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Communication Thread" })
+    ).toBeInTheDocument();
+  });
+
+  it("returns to the customer request list from details", () => {
+    render(<ReturnDetailsPage disputeId="CUS-001" />);
+    fireEvent.click(screen.getByRole("tab", { name: "Customer Request" }));
+    expect(push).toHaveBeenCalledWith("/account/returns");
+    expect(useReturnsStore.getState().listTab).toBe("customer");
+  });
 });
