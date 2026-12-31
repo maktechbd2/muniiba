@@ -50,11 +50,9 @@ describe("ReturnsPage", () => {
 
   it("opens dispute details from the action menu", () => {
     render(<ReturnsPage />);
-    fireEvent.click(openMenu("DIS-001").getByRole("menuitem", { name: "View Details" }));
     expect(
-      screen.getByRole("heading", { name: "Dispute DIS-001" })
-    ).toBeInTheDocument();
-    expect(screen.getByText("Damaged goods received")).toBeInTheDocument();
+      openMenu("DIS-001").getByRole("menuitem", { name: "View Details" })
+    ).toHaveAttribute("href", "/account/returns/DIS-001");
   });
 
   it("cancels a pending dispute after confirmation", () => {

@@ -3,12 +3,19 @@ export const RETURNS_SEO = {
   DESCRIPTION: "Manage disputes, returns, and resolution cases.",
 } as const;
 
+export const RETURNS_DETAILS_SEO = {
+  TITLE: "Dispute Details",
+  DESCRIPTION: "Review dispute information, evidence, and the communication thread.",
+} as const;
+
 export const RETURNS_IDS = {
   HEADING: "returns-heading",
   FILTER: "returns-status-filter",
   ORDER: "returns-order-id",
   PARTY: "returns-party",
   ISSUE: "returns-issue",
+  COMPOSER: "returns-thread-composer",
+  ATTACH: "returns-thread-attach",
 } as const;
 
 export const RETURNS_COPY = {
@@ -39,6 +46,25 @@ export const RETURNS_COPY = {
   EMPTY: "No disputes found for this status.",
   SHOW_ALL: "Show all disputes",
   DETAILS_TITLE: "Dispute",
+  INFO_TITLE: "Dispute Information",
+  INFO_SUBTITLE: "Details about the raised issue",
+  DESCRIPTION_TITLE: "Description",
+  EVIDENCE_TITLE: "Evidence (2)",
+  STATUS_LABEL: "Status",
+  CREATED_LABEL: "Created",
+  THREAD_TITLE: "Communication Thread",
+  COMPOSER_PLACEHOLDER: "Type your message...",
+  COMPOSER_LABEL: "Message",
+  ATTACH: "Attach file",
+  SEND: "Send message",
+  ITEM_ISSUE: "Damaged Item",
+  ORDER_PREFIX: "Order ID:",
+  DETAILS_DESCRIPTION:
+    "The materials delivered show significant structural damage. The marble slabs have visible cracks, and the wooden beams are not cut to the specified dimensions.",
+  DETAILS_ORDER_ID: "ORD-5521",
+  DETAILS_STATUS: "UNDER REVIEW",
+  DETAILS_CREATED: "3/15/2024, PM",
+  SENT: "Message sent.",
   NEW_TITLE: "New Dispute",
   NEW_DESCRIPTION: "Open a return or refund case for an order.",
   SUBMIT: "Submit Dispute",
@@ -80,18 +106,31 @@ export const RETURNS_RULES = {
   CUSTOMER_PREFIX: "CUS-",
   ALL_FILTER: "all",
   REGISTERED_ON: "2026-12-31",
+  MAX_MESSAGE_LENGTH: 500,
 } as const;
 
 export const RETURNS_SIZES = {
   DOTS_PX: 24,
   CHEVRON_PX: 21,
   PLUS_PX: 24,
+  ATTACH_PX: 24,
+  SEND_WIDTH_PX: 22,
+  SEND_HEIGHT_PX: 25,
+  ITEM_WIDTH_PX: 183,
+  ITEM_HEIGHT_PX: 141,
 } as const;
 
 export const RETURNS_ASSETS = {
   DOTS: "/assets/user-dashboard/dispute-dots.svg",
   CHEVRON: "/assets/user-dashboard/dispute-chevron.svg",
   PLUS: "/assets/user-dashboard/dispute-plus.svg",
+  MARBLE: "/assets/user-dashboard/dispute-item-marble.png",
+  GRANITE: "/assets/user-dashboard/dispute-item-granite.png",
+  EVIDENCE_WOOD: "/assets/user-dashboard/dispute-evidence-wood.png",
+  EVIDENCE_ROOF: "/assets/user-dashboard/dispute-evidence-roof.png",
+  ATTACH: "/assets/user-dashboard/dispute-attach.svg",
+  SEND: "/assets/user-dashboard/dispute-send.svg",
+  THREAD_LINE: "/assets/user-dashboard/dispute-thread-line.svg",
 } as const;
 
 export const RETURNS_FILTERS = [

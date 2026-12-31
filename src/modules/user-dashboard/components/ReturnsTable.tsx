@@ -18,7 +18,6 @@ interface ReturnsTableProps {
   readonly disputes: readonly DisputeRecord[];
   readonly tab: DisputeTab;
   readonly viewKey: string;
-  readonly onView: (dispute: DisputeRecord) => void;
   readonly onCancel: (dispute: DisputeRecord) => void;
   readonly onDelete: (dispute: DisputeRecord) => void;
 }
@@ -82,13 +81,11 @@ function DisputeBadge({
 function DisputeRow({
   dispute,
   tab,
-  onView,
   onCancel,
   onDelete,
 }: {
   readonly dispute: DisputeRecord;
   readonly tab: DisputeTab;
-  readonly onView: (dispute: DisputeRecord) => void;
   readonly onCancel: (dispute: DisputeRecord) => void;
   readonly onDelete: (dispute: DisputeRecord) => void;
 }) {
@@ -152,7 +149,6 @@ function DisputeRow({
       >
         <ReturnActionsMenu
           dispute={dispute}
-          onView={onView}
           onCancel={onCancel}
           onDelete={onDelete}
         />
@@ -165,7 +161,6 @@ export function ReturnsTable({
   disputes,
   tab,
   viewKey,
-  onView,
   onCancel,
   onDelete,
 }: ReturnsTableProps) {
@@ -186,7 +181,6 @@ export function ReturnsTable({
             key={dispute.id}
             dispute={dispute}
             tab={tab}
-            onView={onView}
             onCancel={onCancel}
             onDelete={onDelete}
           />

@@ -130,7 +130,12 @@ test.describe("User dashboard: My Orders", () => {
     ).toBeVisible();
     await expect(page.getByText("DIS-001")).toBeVisible();
     await page.getByRole("button", { name: "Actions for DIS-001" }).click();
-    await expect(page.getByRole("menuitem", { name: "View Details" })).toBeVisible();
+    await page.getByRole("menuitem", { name: "View Details" }).click();
+    await expect(page).toHaveURL(/\/account\/returns\/DIS-001$/);
+    await expect(
+      page.getByRole("heading", { name: "Dispute Information" })
+    ).toBeVisible();
+    await expect(page.getByText("Premium Marble Slabs")).toBeVisible();
   });
 
   test("shows messages and sends a reply", async ({ page }) => {

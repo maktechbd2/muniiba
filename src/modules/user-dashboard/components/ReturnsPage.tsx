@@ -10,7 +10,6 @@ import {
 } from "../returns-styles";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { NewDisputeDialog } from "./NewDisputeDialog";
-import { ReturnDetailsDialog } from "./ReturnDetailsDialog";
 import { ReturnsPagination } from "./ReturnsPagination";
 import { ReturnsTable } from "./ReturnsTable";
 import { ReturnsToolbar } from "./ReturnsToolbar";
@@ -49,7 +48,6 @@ export function ReturnsPage() {
             disputes={state.result.items}
             tab={state.tab}
             viewKey={`${state.tab}-${state.filter}-${state.result.page}`}
-            onView={state.openDetails}
             onCancel={state.openCancel}
             onDelete={state.openDelete}
           />
@@ -73,11 +71,6 @@ export function ReturnsPage() {
           </button>
         </div>
       )}
-      <ReturnDetailsDialog
-        dispute={state.details}
-        tab={state.tab}
-        onOpenChange={state.handleDetailsOpenChange}
-      />
       <NewDisputeDialog
         isOpen={state.isCreateOpen}
         tab={state.tab}

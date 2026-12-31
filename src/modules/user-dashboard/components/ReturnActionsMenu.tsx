@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
 import {
   RETURNS_ASSETS,
@@ -14,19 +15,17 @@ import {
   RETURNS_MENU_ITEM_CLASSES,
   RETURNS_MENU_TRIGGER_CLASSES,
 } from "../returns-styles";
-import { canCancelDispute } from "../returns-utils";
+import { buildDisputeDetailsPath, canCancelDispute } from "../returns-utils";
 import { useReturnMenu } from "../hooks/useReturnMenu";
 
 interface ReturnActionsMenuProps {
   readonly dispute: DisputeRecord;
-  readonly onView: (dispute: DisputeRecord) => void;
   readonly onCancel: (dispute: DisputeRecord) => void;
   readonly onDelete: (dispute: DisputeRecord) => void;
 }
 
 export function ReturnActionsMenu({
   dispute,
-  onView,
   onCancel,
   onDelete,
 }: ReturnActionsMenuProps) {
@@ -54,11 +53,10 @@ export function ReturnActionsMenu({
         collisionPadding={RETURNS_RULES.MENU_PADDING}
         className={RETURNS_MENU_CLASSES}
       >
-        <DropdownMenu.Item
-          className={RETURNS_MENU_ITEM_CLASSES}
-          onSelect={() => runAfterClose(() => onView(dispute))}
-        >
-          {RETURNS_COPY.VIEW_DETAILS}
+        <DropdownMenu.Item asChild className={RETURNS_MENU_ITEM_CLASSES}>
+          <Link href={buildDisputeDetailsPath(dispute.id)}>
+            {RETURNS_COPY.VIEW_DETAILS}
+          </Link>
         </DropdownMenu.Item>
         <DropdownMenu.Item
           className={RETURNS_MENU_ITEM_CLASSES}

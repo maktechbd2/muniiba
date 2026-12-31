@@ -1,3 +1,4 @@
+import { DASHBOARD_ROUTES } from "./constants";
 import { RETURNS_COPY, RETURNS_RULES } from "./returns-constants";
 import type {
   DisputeFilter,
@@ -65,6 +66,17 @@ export function paginateDisputes(
 
 export function formatDisputeSummary(result: DisputePageResult): string {
   return `Showing ${result.from} to ${result.to} of ${result.total} results`;
+}
+
+export function buildDisputeDetailsPath(disputeId: string): string {
+  return `${DASHBOARD_ROUTES.RETURNS}/${encodeURIComponent(disputeId)}`;
+}
+
+export function findDisputeById(
+  disputes: readonly DisputeRecord[],
+  disputeId: string
+): DisputeRecord | undefined {
+  return disputes.find((dispute) => dispute.id === disputeId);
 }
 
 export function canCancelDispute(status: DisputeStatus): boolean {

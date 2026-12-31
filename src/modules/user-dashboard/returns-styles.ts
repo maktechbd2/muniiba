@@ -49,3 +49,12 @@ export const RETURNS_DIALOG_CLASSES =
   "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[484px] flex-col gap-4 overflow-y-auto rounded-[16px] bg-white p-5 text-[#1d201e] shadow-[0px_12px_32px_-8px_#00000024] outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200";
 
 export const RETURNS_INPUT_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full rounded-[8px] border border-[#d8d8d2] bg-white px-3.5 text-[14px] text-[#222422] placeholder:text-[#6f706b] aria-invalid:border-[#a54337]`;
+
+export const RETURNS_DETAILS_CARD_CLASSES =
+  "rounded-[12px] border border-[#bbbec5] bg-white";
+
+export const RETURNS_DETAILS_TITLE_CLASSES = `${INTER_CLASSES} text-[24px] leading-[normal] font-medium text-[#2d3036] sm:text-[32px]`;
+
+export const RETURNS_THREAD_INPUT_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} h-[39px] min-w-0 flex-1 rounded-[47px] border border-[#00000036] bg-white px-[18px] text-[16px] leading-[normal] text-[#2d3036] placeholder:text-[#697076]`;
+
+export const RETURNS_SEND_BUTTON_CLASSES = `${FOCUS_RING_CLASSES} inline-flex h-11 w-12 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-[#5e7563] transition duration-200 hover:bg-[#546858] motion-safe:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50`;
