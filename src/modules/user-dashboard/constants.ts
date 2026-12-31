@@ -17,6 +17,7 @@ export const DASHBOARD_ROUTES = {
   LISTINGS: "/account/listings",
   ADD_LISTING: "/account/add-listing",
   SALES: "/account/sales",
+  EARNINGS: "/account/earnings",
   SELLERS: "/sellers",
   SHOP: "/shop-preview",
   CATALOG: "/abayas",

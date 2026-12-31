@@ -1,5 +1,12 @@
 import type { ReactNode } from "react";
-import { Fraunces, Inter, Manrope, Poppins, Roboto } from "next/font/google";
+import {
+  Fraunces,
+  Inter,
+  Manrope,
+  Poppins,
+  Public_Sans,
+  Roboto,
+} from "next/font/google";
 import { DashboardShell } from "@/modules/user-dashboard";
 
 const fraunces = Fraunces({
@@ -22,8 +29,14 @@ const inter = Inter({
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+});
+
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-public-sans",
 });
 
 const roboto = Roboto({
@@ -32,7 +45,7 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-const FONT_VARIABLES = [fraunces, manrope, inter, poppins, roboto]
+const FONT_VARIABLES = [fraunces, manrope, inter, poppins, publicSans, roboto]
   .map((font) => font.variable)
   .join(" ");
 

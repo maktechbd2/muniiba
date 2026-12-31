@@ -106,6 +106,18 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByRole("article")).toHaveCount(2);
   });
 
+  test("shows earnings and commission details", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/earnings", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Earnings" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Commission Percentage/ }).click();
+    await expect(
+      page.getByRole("heading", { name: "Seller Commission & Fees" })
+    ).toBeVisible();
+  });
+
   test("updates a sale and opens its details", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/sales", { waitUntil: "networkidle" });
