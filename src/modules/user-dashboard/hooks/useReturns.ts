@@ -16,21 +16,30 @@ import type {
 import { useReturnsStore } from "../returns-store";
 import {
   filterDisputes,
+  findOrderParty,
   formatDisputeSummary,
+  isAllowedEvidenceFile,
+  listDisputeOrders,
   nextDisputeId,
   paginateDisputes,
   parseDisputeFilter,
   validateDisputeDraft,
 } from "../returns-utils";
 
-const EMPTY_DRAFT = { orderId: "", party: "", issue: "" };
+const EMPTY_DRAFT = {
+  orderId: "",
+  issueType: "",
+  paymentAccount: "",
+  description: "",
+  evidenceNames: [] as readonly string[],
+};
 
-export function useReturns() {
+export function useReturns(initialTab: DisputeTab = "mine") {
   const disputes = useReturnsStore((state) => state.disputes);
   const addDispute = useReturnsStore((state) => state.addDispute);
   const setStatus = useReturnsStore((state) => state.setStatus);
   const removeDispute = useReturnsStore((state) => state.removeDispute);
-  const [tab, setTab] = useState<DisputeTab>("mine");
+  const [tab, setTab] = useState<DisputeTab>(initialTab);
   const [filter, setFilter] = useState<DisputeFilter>("all");
   const [page, setPage] = useState<number>(RETURNS_RULES.FIRST_PAGE);
   const [details, setDetails] = useState<DisputeRecord | null>(null);
@@ -46,6 +55,10 @@ export function useReturns() {
     [disputes, filter, tab]
   );
   const result = paginateDisputes(visible, page);
+  const orderOptions = useMemo(
+    () => listDisputeOrders(disputes, tab),
+    [disputes, tab]
+  );
 
   const resetView = useCallback(() => {
     setPage(RETURNS_RULES.FIRST_PAGE);
@@ -73,12 +86,43 @@ export function useReturns() {
   }, [resetView]);
 
   const changeDraft = useCallback(
-    (field: keyof typeof EMPTY_DRAFT) =>
+    (field: "issueType" | "paymentAccount" | "description") =>
       (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setDraft((current) => ({ ...current, [field]: event.target.value }));
         setCreateError(null);
       },
     []
+  );
+
+  const selectOrder = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
+    setDraft((current) => ({ ...current, orderId: event.target.value }));
+    setCreateError(null);
+  }, []);
+
+  const addEvidenceFiles = useCallback((files: readonly File[]) => {
+    if (files.length === 0) {
+      return;
+    }
+    if (files.some((file) => !isAllowedEvidenceFile(file))) {
+      setCreateError(RETURNS_COPY.EVIDENCE_INVALID);
+      return;
+    }
+    setDraft((current) => ({
+      ...current,
+      evidenceNames: [
+        ...current.evidenceNames,
+        ...files.map((file) => file.name),
+      ],
+    }));
+    setCreateError(null);
+  }, []);
+
+  const changeEvidence = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      addEvidenceFiles([...(event.target.files ?? [])]);
+      event.target.value = "";
+    },
+    [addEvidenceFiles]
   );
 
   const submitCreate = useCallback(
@@ -89,14 +133,22 @@ export function useReturns() {
         setCreateError(error);
         return;
       }
+      const party = findOrderParty(disputes, draft.orderId, tab);
+      if (!party) {
+        setCreateError(RETURNS_COPY.ORDER_REQUIRED);
+        return;
+      }
       addDispute({
         id: nextDisputeId(disputes, tab),
-        orderId: draft.orderId.trim(),
-        party: draft.party.trim(),
-        issue: draft.issue.trim(),
+        orderId: draft.orderId,
+        party,
+        issue: draft.issueType.trim(),
         status: "pending",
         registeredAt: RETURNS_RULES.REGISTERED_ON,
         tab,
+        description: draft.description.trim(),
+        paymentAccount: draft.paymentAccount.trim(),
+        evidenceNames: draft.evidenceNames,
       });
       setDraft(EMPTY_DRAFT);
       setIsCreateOpen(false);
@@ -136,6 +188,7 @@ export function useReturns() {
     draft,
     createError,
     announcement,
+    orderOptions,
     selectTab,
     selectFilter,
     showAll,
@@ -153,7 +206,13 @@ export function useReturns() {
       setIsCreateOpen(true);
     },
     closeCreate: () => setIsCreateOpen(false),
-    handleCreateOpenChange: setIsCreateOpen,
+    handleCreateOpenChange: (isOpen: boolean) => {
+      setIsCreateOpen(isOpen);
+      if (!isOpen) {
+        setDraft(EMPTY_DRAFT);
+        setCreateError(null);
+      }
+    },
     handleDetailsOpenChange: (isOpen: boolean) => {
       if (!isOpen) {
         setDetails(null);
@@ -170,6 +229,9 @@ export function useReturns() {
       }
     },
     changeDraft,
+    selectOrder,
+    changeEvidence,
+    addEvidenceFiles,
     submitCreate,
     confirmCancel,
     confirmDelete,

@@ -16,6 +16,9 @@ export interface DisputeRecord {
   readonly status: DisputeStatus;
   readonly registeredAt: string;
   readonly tab: DisputeTab;
+  readonly description?: string;
+  readonly paymentAccount?: string;
+  readonly evidenceNames?: readonly string[];
 }
 
 export const DEMO_MY_DISPUTES: readonly DisputeRecord[] = [

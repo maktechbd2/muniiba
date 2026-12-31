@@ -1,5 +1,9 @@
 import { DASHBOARD_ROUTES } from "./constants";
-import { RETURNS_COPY, RETURNS_RULES } from "./returns-constants";
+import {
+  RETURNS_COPY,
+  RETURNS_EVIDENCE_TYPES,
+  RETURNS_RULES,
+} from "./returns-constants";
 import type {
   DisputeFilter,
   DisputeRecord,
@@ -97,19 +101,52 @@ export function nextDisputeId(
   return `${prefix}${String(next).padStart(RETURNS_RULES.ID_PAD, "0")}`;
 }
 
+export function listDisputeOrders(
+  disputes: readonly DisputeRecord[],
+  tab: DisputeTab
+): readonly string[] {
+  const orderIds: string[] = [];
+  for (const dispute of disputes) {
+    if (dispute.tab === tab && !orderIds.includes(dispute.orderId)) {
+      orderIds.push(dispute.orderId);
+    }
+  }
+  return orderIds;
+}
+
+export function findOrderParty(
+  disputes: readonly DisputeRecord[],
+  orderId: string,
+  tab: DisputeTab
+): string | null {
+  return (
+    disputes.find((dispute) => dispute.tab === tab && dispute.orderId === orderId)
+      ?.party ?? null
+  );
+}
+
+export function isAllowedEvidenceFile(file: File): boolean {
+  const allowedType = RETURNS_EVIDENCE_TYPES.some((type) => type === file.type);
+  return allowedType && file.size <= RETURNS_RULES.MAX_EVIDENCE_BYTES;
+}
+
 export function validateDisputeDraft(draft: {
   readonly orderId: string;
-  readonly party: string;
-  readonly issue: string;
+  readonly issueType: string;
+  readonly paymentAccount: string;
+  readonly description: string;
 }): string | null {
   if (!draft.orderId.trim()) {
     return RETURNS_COPY.ORDER_REQUIRED;
   }
-  if (!draft.party.trim()) {
-    return RETURNS_COPY.PARTY_REQUIRED;
+  if (!draft.issueType.trim()) {
+    return RETURNS_COPY.ISSUE_TYPE_REQUIRED;
   }
-  if (!draft.issue.trim()) {
-    return RETURNS_COPY.ISSUE_REQUIRED;
+  if (!draft.paymentAccount.trim()) {
+    return RETURNS_COPY.PAYMENT_REQUIRED;
+  }
+  if (!draft.description.trim()) {
+    return RETURNS_COPY.DESCRIPTION_REQUIRED;
   }
   return null;
 }

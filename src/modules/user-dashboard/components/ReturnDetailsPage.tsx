@@ -23,7 +23,7 @@ export function ReturnDetailsPage({
 }) {
   const router = useRouter();
   const details = useDisputeDetails(disputeId);
-  const list = useReturns();
+  const list = useReturns(details.dispute?.tab ?? "mine");
 
   if (!details.dispute) {
     notFound();
@@ -68,10 +68,13 @@ export function ReturnDetailsPage({
       </p>
       <NewDisputeDialog
         isOpen={list.isCreateOpen}
-        tab={details.dispute.tab}
+        orderOptions={list.orderOptions}
         draft={list.draft}
         error={list.createError}
+        onOrderChange={list.selectOrder}
         onDraftChange={list.changeDraft}
+        onEvidenceChange={list.changeEvidence}
+        onEvidenceDrop={list.addEvidenceFiles}
         onSubmit={list.submitCreate}
         onOpenChange={list.handleCreateOpenChange}
       />

@@ -73,10 +73,13 @@ export function ReturnsPage() {
       )}
       <NewDisputeDialog
         isOpen={state.isCreateOpen}
-        tab={state.tab}
+        orderOptions={state.orderOptions}
         draft={state.draft}
         error={state.createError}
+        onOrderChange={state.selectOrder}
         onDraftChange={state.changeDraft}
+        onEvidenceChange={state.changeEvidence}
+        onEvidenceDrop={state.addEvidenceFiles}
         onSubmit={state.submitCreate}
         onOpenChange={state.handleCreateOpenChange}
       />

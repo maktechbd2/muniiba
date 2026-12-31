@@ -5,7 +5,9 @@ import { useReturnsStore } from "../returns-store";
 import {
   filterDisputes,
   formatDisputeSummary,
+  listDisputeOrders,
   paginateDisputes,
+  validateDisputeDraft,
 } from "../returns-utils";
 import { DEMO_MY_DISPUTES } from "../returns-data";
 
@@ -62,21 +64,70 @@ describe("ReturnsPage", () => {
     expect(screen.getByText("Cancelled")).toBeInTheDocument();
   });
 
+  it("opens the Figma raise dispute dialog", () => {
+    render(<ReturnsPage />);
+    fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
+    expect(
+      screen.getByRole("heading", { name: "Raise a New Dispute" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Provide details about the issue you're experiencing with your order."
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Select Order")).toBeInTheDocument();
+    expect(screen.getByLabelText("Issue Type")).toBeInTheDocument();
+    expect(screen.getByLabelText("Payment Account Number")).toBeInTheDocument();
+    expect(screen.getByLabelText("Description")).toBeInTheDocument();
+    expect(screen.getByText("Evidence (Photos/Videos)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Click to upload or drag and drop")
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Submit Dispute" })
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Select Order")).not.toHaveFocus();
+    expect(screen.getByText("PNG, JPG, MP4 up to 10MB")).toBeInTheDocument();
+  });
+
   it("creates a new dispute from the dialog", () => {
     render(<ReturnsPage />);
     fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
-    fireEvent.change(screen.getByLabelText("Order ID"), {
-      target: { value: "ORD-010" },
+    fireEvent.change(screen.getByLabelText("Select Order"), {
+      target: { value: "ORD-001" },
     });
-    fireEvent.change(screen.getByLabelText("Supplier"), {
-      target: { value: "Labiso Atelier" },
-    });
-    fireEvent.change(screen.getByLabelText("Issue"), {
+    fireEvent.change(screen.getByLabelText("Issue Type"), {
       target: { value: "Wrong size delivered" },
+    });
+    fireEvent.change(screen.getByLabelText("Payment Account Number"), {
+      target: { value: "01700000000" },
+    });
+    fireEvent.change(screen.getByLabelText("Description"), {
+      target: { value: "The delivered size does not match the listing." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Submit Dispute" }));
     expect(screen.getByText("DIS-007")).toBeInTheDocument();
     expect(screen.getByText("Wrong size delivered")).toBeInTheDocument();
+  });
+
+  it("keeps the dialog open when required dispute fields are empty", () => {
+    render(<ReturnsPage />);
+    fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit Dispute" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Choose an order to dispute.");
+    expect(
+      screen.getByRole("heading", { name: "Raise a New Dispute" })
+    ).toBeInTheDocument();
+  });
+
+  it("closes the raise dispute dialog from Cancel", () => {
+    render(<ReturnsPage />);
+    fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(
+      screen.queryByRole("heading", { name: "Raise a New Dispute" })
+    ).not.toBeInTheDocument();
   });
 });
 
@@ -87,5 +138,22 @@ describe("returns utils", () => {
     expect(formatDisputeSummary(paginateDisputes(DEMO_MY_DISPUTES, 1))).toBe(
       "Showing 1 to 6 of 6 results"
     );
+  });
+
+  it("lists unique orders and rejects an empty dispute draft", () => {
+    expect(listDisputeOrders(DEMO_MY_DISPUTES, "mine")).toEqual([
+      "ORD-001",
+      "ORD-002",
+      "ORD-003",
+      "ORD-004",
+    ]);
+    expect(
+      validateDisputeDraft({
+        orderId: "",
+        issueType: "",
+        paymentAccount: "",
+        description: "",
+      })
+    ).toBe("Choose an order to dispute.");
   });
 });

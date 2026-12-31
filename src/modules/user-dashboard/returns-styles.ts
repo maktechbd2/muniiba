@@ -10,6 +10,7 @@ import type { DisputeStatus } from "./returns-data";
 export const MANROPE_CLASSES = "font-[family-name:var(--font-manrope)]";
 export const PLEX_CLASSES = "font-[family-name:var(--font-plex)]";
 export const ROBOTO_CLASSES = "font-[family-name:var(--font-roboto)]";
+export const PUBLIC_SANS_CLASSES = "font-[family-name:var(--font-public-sans)]";
 
 export const RETURNS_HEADING_CLASSES = `${FRAUNCES_CLASSES} text-[24px] leading-[normal] text-[#050609] outline-none sm:text-[28px]`;
 
@@ -45,10 +46,24 @@ export const RETURNS_MENU_ITEM_CLASSES = `${MANROPE_CLASSES} flex cursor-pointer
 
 export const RETURNS_PAGE_BUTTON_CLASSES = `${POPPINS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-10 flex-1 cursor-pointer items-center justify-center rounded-[12px] border border-[#5e7563] px-4 text-[16px] font-medium text-[#5e7563] capitalize transition duration-200 enabled:hover:bg-[#eff1ef] motion-safe:enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none`;
 
-export const RETURNS_DIALOG_CLASSES =
-  "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[484px] flex-col gap-4 overflow-y-auto rounded-[16px] bg-white p-5 text-[#1d201e] shadow-[0px_12px_32px_-8px_#00000024] outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200";
+export const RETURNS_CREATE_OVERLAY_CLASSES =
+  "fixed inset-0 z-50 bg-[#040404cc] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200";
 
-export const RETURNS_INPUT_CLASSES = `${FOCUS_RING_CLASSES} h-10 w-full rounded-[8px] border border-[#d8d8d2] bg-white px-3.5 text-[14px] text-[#222422] placeholder:text-[#6f706b] aria-invalid:border-[#a54337]`;
+export const RETURNS_DIALOG_CLASSES =
+  "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[500px] flex-col overflow-hidden rounded-[8px] bg-[#feffff] text-[#2d3036] outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200";
+
+export const RETURNS_DIALOG_SCROLL_CLASSES =
+  "flex max-h-[calc(100dvh-32px)] w-full flex-col overflow-y-auto p-4 [scrollbar-width:none] sm:px-[27px] sm:py-[26px] [&::-webkit-scrollbar]:hidden";
+
+export const RETURNS_CREATE_LABEL_CLASSES = `${MANROPE_CLASSES} text-[16px] leading-[normal] font-medium text-[#2d3036]`;
+
+export const RETURNS_CREATE_FIELD_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} h-[52px] w-full rounded-[8px] border border-[#2d3036] bg-white px-[13px] py-[14px] text-[16px] leading-[20px] font-medium text-[#2d3036] placeholder:text-[#9ca1aa]`;
+
+export const RETURNS_CREATE_TEXTAREA_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} h-[108px] w-full resize-none rounded-[8px] border border-[#2d3036] bg-white px-[13px] py-[14px] text-[16px] leading-[normal] font-medium text-[#2d3036] placeholder:text-[#9ca1aa]`;
+
+export const RETURNS_CREATE_CANCEL_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] cursor-pointer items-center justify-center rounded-[8px] border border-[#2d3036] px-4 text-[16px] leading-[normal] tracking-[0.012em] text-[#2d3036] uppercase`;
+
+export const RETURNS_CREATE_SUBMIT_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] cursor-pointer items-center justify-center rounded-[8px] bg-[#5e7563] px-4 text-[16px] leading-[normal] tracking-[0.012em] text-white uppercase`;
 
 export const RETURNS_DETAILS_CARD_CLASSES =
   "rounded-[12px] border border-[#bbbec5] bg-white";

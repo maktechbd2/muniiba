@@ -12,8 +12,10 @@ export const RETURNS_IDS = {
   HEADING: "returns-heading",
   FILTER: "returns-status-filter",
   ORDER: "returns-order-id",
-  PARTY: "returns-party",
-  ISSUE: "returns-issue",
+  ISSUE_TYPE: "returns-issue-type",
+  PAYMENT: "returns-payment-account",
+  DESCRIPTION: "returns-description",
+  EVIDENCE: "returns-evidence",
   COMPOSER: "returns-thread-composer",
   ATTACH: "returns-thread-attach",
 } as const;
@@ -65,13 +67,26 @@ export const RETURNS_COPY = {
   DETAILS_STATUS: "UNDER REVIEW",
   DETAILS_CREATED: "3/15/2024, PM",
   SENT: "Message sent.",
-  NEW_TITLE: "New Dispute",
-  NEW_DESCRIPTION: "Open a return or refund case for an order.",
+  NEW_TITLE: "Raise a New Dispute",
+  NEW_DESCRIPTION:
+    "Provide details about the issue you're experiencing with your order.",
+  SELECT_ORDER: "Select Order",
+  ORDER_PLACEHOLDER: "Choose an order to dispute",
+  ISSUE_TYPE: "Issue Type",
+  ISSUE_PLACEHOLDER: "What is the problem?",
+  PAYMENT_ACCOUNT: "Payment Account Number",
+  DESCRIPTION: "Description",
+  DESCRIPTION_PLACEHOLDER: "Please describe the issue in detail...",
+  EVIDENCE_UPLOAD: "Evidence (Photos/Videos)",
+  UPLOAD_PROMPT: "Click to upload or drag and drop",
+  UPLOAD_HINT: "PNG, JPG, MP4 up to 10MB",
   SUBMIT: "Submit Dispute",
   CLOSE: "Close",
-  ORDER_REQUIRED: "Enter an order ID.",
-  PARTY_REQUIRED: "Enter a name.",
-  ISSUE_REQUIRED: "Enter the issue.",
+  ORDER_REQUIRED: "Choose an order to dispute.",
+  ISSUE_TYPE_REQUIRED: "Enter the issue type.",
+  PAYMENT_REQUIRED: "Enter a payment account number.",
+  DESCRIPTION_REQUIRED: "Describe the issue.",
+  EVIDENCE_INVALID: "Upload PNG, JPG, or MP4 files up to 10MB.",
   CANCEL_TITLE: "Cancel This Dispute?",
   CANCEL_DESCRIPTION:
     "Are you sure you want to cancel this dispute? The case will be marked as cancelled.",
@@ -107,7 +122,16 @@ export const RETURNS_RULES = {
   ALL_FILTER: "all",
   REGISTERED_ON: "2026-12-31",
   MAX_MESSAGE_LENGTH: 500,
+  MAX_EVIDENCE_BYTES: 10 * 1024 * 1024,
 } as const;
+
+export const RETURNS_EVIDENCE_TYPES = [
+  "image/png",
+  "image/jpeg",
+  "video/mp4",
+] as const;
+
+export const RETURNS_EVIDENCE_ACCEPT = ".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4";
 
 export const RETURNS_SIZES = {
   DOTS_PX: 24,
@@ -118,6 +142,10 @@ export const RETURNS_SIZES = {
   SEND_HEIGHT_PX: 25,
   ITEM_WIDTH_PX: 183,
   ITEM_HEIGHT_PX: 141,
+  ERROR_PX: 24,
+  ORDER_ARROW_WIDTH_PX: 12,
+  ORDER_ARROW_HEIGHT_PX: 24,
+  UPLOAD_PX: 44,
 } as const;
 
 export const RETURNS_ASSETS = {
@@ -131,6 +159,9 @@ export const RETURNS_ASSETS = {
   ATTACH: "/assets/user-dashboard/dispute-attach.svg",
   SEND: "/assets/user-dashboard/dispute-send.svg",
   THREAD_LINE: "/assets/user-dashboard/dispute-thread-line.svg",
+  ERROR: "/assets/user-dashboard/dispute-error.svg",
+  ORDER_ARROW: "/assets/user-dashboard/dispute-order-arrow.svg",
+  UPLOAD: "/assets/user-dashboard/dispute-upload.svg",
 } as const;
 
 export const RETURNS_FILTERS = [
