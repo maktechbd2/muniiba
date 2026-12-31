@@ -42,6 +42,7 @@ const ACCOUNT_PAGES_WITHOUT_BREADCRUMB = [
   "/account/listings",
   "/account/add-listing",
   "/account/sales",
+  "/account/sales/ORD-1001",
   "/account/earnings",
   "/account/messages",
   "/account/profile",

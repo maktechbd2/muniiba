@@ -264,3 +264,31 @@ export interface EarningsEstimate {
   readonly commissionMinor: number;
   readonly earningsMinor: number;
 }
+
+export interface SaleOrder extends DashboardOrder {
+  /** ISO calendar date. */
+  readonly estimatedDelivery: string;
+}
+
+export type SaleStatusChanges = Readonly<
+  Partial<Record<string, DashboardOrderStatus>>
+>;
+
+export interface SalesStat {
+  readonly key: OrderFilterValue;
+  readonly label: string;
+  readonly count: number;
+}
+
+export interface SalesPageResult {
+  readonly items: readonly SaleOrder[];
+  readonly page: number;
+  readonly hasPrevious: boolean;
+  readonly hasNext: boolean;
+  readonly summary: string;
+}
+
+export type SaleStatusAction = (
+  order: SaleOrder,
+  status: DashboardOrderStatus
+) => void;

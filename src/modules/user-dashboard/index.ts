@@ -18,5 +18,9 @@ export {
   REVIEWS_SEO,
 } from "./constants";
 export { DEMO_ORDERS } from "./data";
+export { SalesDetailsPage } from "./components/SalesDetailsPage";
+export { SalesPage } from "./components/SalesPage";
+export { SALES_SEO } from "./sales-constants";
+export { DEMO_SALES } from "./sales-data";
 export { isDemoLoginEnabled } from "./demo-session";
 export { buildComingSoonMetadata, findOrderById } from "./utils";

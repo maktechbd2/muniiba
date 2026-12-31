@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
@@ -15,14 +16,20 @@ import {
   FOCUS_RING_CLASSES,
   INTER_CLASSES,
 } from "../styles";
-import type { DashboardOrder } from "../types";
+import type { DashboardOrder, DashboardOrderStatus } from "../types";
 import { formatOrderTotal } from "../utils";
 import { CopyTrackIdButton } from "./CopyTrackIdButton";
 
-function BackToOrdersLink() {
+interface HeaderOptions {
+  readonly backHref?: string;
+  readonly badgeClasses?: Readonly<Record<DashboardOrderStatus, string>>;
+  readonly aside?: ReactNode;
+}
+
+function BackToOrdersLink({ href }: { readonly href: string }) {
   return (
     <Link
-      href={DASHBOARD_ROUTES.ORDERS}
+      href={href}
       className={cn(
         INTER_CLASSES,
         FOCUS_RING_CLASSES,
@@ -66,7 +73,10 @@ function OrderMetaList({ order }: { readonly order: DashboardOrder }) {
   );
 }
 
-function OrderTitle({ order }: { readonly order: DashboardOrder }) {
+function OrderTitle({
+  order,
+  badgeClasses = DETAILS_BADGE_CLASSES,
+}: Pick<HeaderOptions, "badgeClasses"> & { readonly order: DashboardOrder }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1.5">
       <h1 className={DETAILS_TITLE_CLASSES}>
@@ -76,7 +86,7 @@ function OrderTitle({ order }: { readonly order: DashboardOrder }) {
         className={cn(
           INTER_CLASSES,
           "rounded-[4px] px-2 py-1 text-[12px] leading-4 whitespace-nowrap",
-          DETAILS_BADGE_CLASSES[order.status]
+          badgeClasses[order.status]
         )}
       >
         {ORDER_STATUS_LABELS[order.status]}
@@ -98,17 +108,20 @@ function TrackingBlock({ trackingId }: { readonly trackingId: string }) {
 
 export function OrderDetailsHeader({
   order,
-}: {
+  backHref = DASHBOARD_ROUTES.ORDERS,
+  badgeClasses,
+  aside,
+}: HeaderOptions & {
   readonly order: DashboardOrder;
 }) {
   return (
     <header className="flex flex-col gap-5 @min-[700px]:px-5 @min-[700px]:py-4 @min-[880px]:flex-row @min-[880px]:items-end @min-[880px]:justify-between">
       <div className="flex min-w-0 flex-col gap-2 pt-[3px]">
-        <BackToOrdersLink />
-        <OrderTitle order={order} />
+        <BackToOrdersLink href={backHref} />
+        <OrderTitle order={order} badgeClasses={badgeClasses} />
         <OrderMetaList order={order} />
       </div>
-      <TrackingBlock trackingId={order.trackingId} />
+      {aside ?? <TrackingBlock trackingId={order.trackingId} />}
     </header>
   );
 }

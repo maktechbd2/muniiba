@@ -8,6 +8,7 @@ import {
   ORDERS_COPY,
   REVIEWS_COPY,
 } from "./constants";
+import { SALES_COPY } from "./sales-constants";
 import {
   DASHBOARD_ORDER_STATUSES,
   type ComingSoonSection,
@@ -24,7 +25,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "sales", label: "Sales & Orders", slug: "sales" },
   { iconKey: "earnings", label: "Earnings", slug: "earnings" },
   { iconKey: "messages", label: "Messages", slug: "messages" },
   { iconKey: "profile", label: "My Profile", slug: "profile" },
@@ -59,6 +59,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     iconKey: "addListing",
     label: LISTINGS_COPY.ADD_CTA,
     href: DASHBOARD_ROUTES.ADD_LISTING,
+  },
+  {
+    iconKey: "sales",
+    label: SALES_COPY.NAV_LABEL,
+    href: DASHBOARD_ROUTES.SALES,
   },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,

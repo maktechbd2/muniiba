@@ -106,6 +106,23 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByRole("article")).toHaveCount(2);
   });
 
+  test("updates a sale and opens its details", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/sales", { waitUntil: "networkidle" });
+    const actions = page.getByRole("button", { name: "Actions for ORD-1001" });
+    await actions.click();
+    await page.getByRole("menuitem", { name: "Shipped" }).click();
+    await expect(
+      page.getByRole("row", { name: /ORD-1001/ }).getByText("Shipped")
+    ).toBeVisible();
+    await actions.click();
+    await page.getByRole("menuitem", { name: "View Order" }).click();
+    await expect(page).toHaveURL(/\/account\/sales\/ORD-1001$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Order #ORD-1001" })
+    ).toBeVisible();
+  });
+
   test("publishes a new listing", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/add-listing", { waitUntil: "networkidle" });

@@ -15,12 +15,14 @@ const COPY_ICONS: Readonly<Record<CopyStatus, LucideIcon>> = {
 
 export function CopyTrackIdButton({
   trackingId,
+  idleLabel = COPY_STATUS_LABELS.idle,
 }: {
   readonly trackingId: string;
+  readonly idleLabel?: string;
 }) {
   const { status, copy } = useCopyToClipboard(trackingId);
   const Icon = COPY_ICONS[status];
-  const label = COPY_STATUS_LABELS[status];
+  const label = status === "idle" ? idleLabel : COPY_STATUS_LABELS[status];
 
   return (
     <>

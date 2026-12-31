@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 import { ORDER_DETAILS_COPY, ORDER_DETAILS_IDS } from "../constants";
 import { buildAddressRows } from "../order-details-utils";
@@ -43,7 +44,10 @@ function CustomerAddress({ customer }: CustomerProps) {
   );
 }
 
-export function OrderCustomerSection({ customer }: CustomerProps) {
+export function OrderCustomerSection({
+  customer,
+  aside,
+}: CustomerProps & { readonly aside?: ReactNode }) {
   return (
     <section
       aria-labelledby={ORDER_DETAILS_IDS.CUSTOMER_HEADING}
@@ -54,9 +58,16 @@ export function OrderCustomerSection({ customer }: CustomerProps) {
         eyebrow={ORDER_DETAILS_COPY.CUSTOMER_EYEBROW}
         title={ORDER_DETAILS_COPY.CUSTOMER_HEADING}
       />
-      <div className="grid grid-cols-1 items-start gap-6 @min-[700px]:grid-cols-2 @min-[700px]:gap-4">
+      <div
+        className={cn(
+          "grid grid-cols-1 items-start gap-6 @min-[700px]:grid-cols-2 @min-[700px]:gap-4",
+          aside &&
+            "@min-[1200px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)]"
+        )}
+      >
         <CustomerContact customer={customer} />
         <CustomerAddress customer={customer} />
+        {aside}
       </div>
     </section>
   );
