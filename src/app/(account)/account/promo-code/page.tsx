@@ -1,12 +1,12 @@
-import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
-} from "@/modules/user-dashboard";
+import type { Metadata } from "next";
+import { PROMO_SEO, PromoCodePage } from "@/modules/user-dashboard";
 
-const SECTION = "promo-code";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: PROMO_SEO.TITLE,
+  description: PROMO_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountPromoCodePage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <PromoCodePage />;
 }

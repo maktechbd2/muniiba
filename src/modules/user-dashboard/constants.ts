@@ -21,6 +21,7 @@ export const DASHBOARD_ROUTES = {
   MESSAGES: "/account/messages",
   PROFILE: "/account/profile",
   RETURNS: "/account/returns",
+  PROMO: "/account/promo-code",
   SELLERS: "/sellers",
   SHOP: "/shop-preview",
   CATALOG: "/abayas",

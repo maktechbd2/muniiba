@@ -1,0 +1,115 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+import { PromoCodePage } from "../components/PromoCodePage";
+import { usePromoStore } from "../promo-store";
+import {
+  filterPromoCodes,
+  formatPromoDiscountValue,
+  formatPromoExpiry,
+  formatPromoUsedCount,
+  parsePromoStatusFilter,
+  parsePromoTypeFilter,
+} from "../promo-utils";
+import { DEMO_PROMO_CODES } from "../promo-data";
+
+beforeEach(() => usePromoStore.getState().reset());
+
+function openMenu(promoId: string) {
+  fireEvent.keyDown(
+    screen.getByRole("button", { name: `Actions for ${promoId}` }),
+    { key: "Enter" }
+  );
+  return within(screen.getByRole("menu"));
+}
+
+describe("PromoCodePage", () => {
+  it("shows the Figma promo table, filters, and create button", () => {
+    render(<PromoCodePage />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Promo Code Management" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Create and manage promotional codes for your e-commerce platform"
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Create Promo Code" })
+    ).toHaveAttribute("href", "/account/promo-code/new");
+    expect(screen.getByLabelText("Filter by status")).toHaveValue("all");
+    expect(screen.getByLabelText("Filter by discount type")).toHaveValue(
+      "figma"
+    );
+    expect(screen.getAllByText("OLD2025").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("Ismail").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("Perchatage").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("Active").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("Disabled").length).toBeGreaterThan(1);
+    expect(
+      within(screen.getByRole("table")).getByText("Expired")
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("Dec 31, 2025")).toHaveLength(11);
+    expect(screen.getAllByText("75/100").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("75/unlimited").length).toBeGreaterThan(1);
+  });
+
+  it("filters promo codes by status", () => {
+    render(<PromoCodePage />);
+    fireEvent.change(screen.getByLabelText("Filter by status"), {
+      target: { value: "expired" },
+    });
+    expect(screen.getByText("Ismail")).toBeInTheDocument();
+    expect(screen.queryByText("OLD2025")).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByText("Expired")
+    ).toBeInTheDocument();
+  });
+
+  it("opens the Figma promo details modal from the action menu", () => {
+    render(<PromoCodePage />);
+    fireEvent.click(
+      openMenu("promo-01").getByRole("menuitem", { name: "View Details" })
+    );
+    expect(
+      screen.getByRole("heading", { name: "Promo Code Details" })
+    ).toBeInTheDocument();
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByText("Promo Code Name")).toBeInTheDocument();
+    expect(dialog.getByText("OLD2025")).toBeInTheDocument();
+    expect(dialog.getByText("Update Order Status")).toBeInTheDocument();
+  });
+
+  it("links edit from the action menu", () => {
+    render(<PromoCodePage />);
+    expect(
+      openMenu("promo-01").getByRole("menuitem", { name: "Edit" })
+    ).toHaveAttribute("href", "/account/promo-code/promo-01");
+  });
+
+  it("deletes a promo code after confirmation", () => {
+    render(<PromoCodePage />);
+    fireEvent.click(
+      openMenu("promo-03").getByRole("menuitem", { name: "Delete" })
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Delete Promo Code" }));
+    expect(
+      within(screen.getByRole("table")).queryByText("Expired")
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe("promo utils", () => {
+  it("filters, formats, and parses promo values", () => {
+    expect(filterPromoCodes(DEMO_PROMO_CODES, "expired", "figma")).toHaveLength(
+      1
+    );
+    expect(formatPromoDiscountValue(DEMO_PROMO_CODES[0]!)).toBe("15%");
+    expect(formatPromoUsedCount(DEMO_PROMO_CODES[0]!)).toEqual({
+      used: "75",
+      limit: "/100",
+    });
+    expect(formatPromoExpiry("2025-12-31")).toBe("Dec 31, 2025");
+    expect(parsePromoStatusFilter("active")).toBe("active");
+    expect(parsePromoTypeFilter("fixed")).toBe("fixed");
+  });
+});

@@ -50,6 +50,8 @@ const ACCOUNT_PAGES_WITHOUT_BREADCRUMB = [
   "/account/returns/DIS-001",
   "/account/returns/CUS-001",
   "/account/promo-code",
+  "/account/promo-code/new",
+  "/account/promo-code/promo-01",
   "/account/notifications",
 ] as const;
 
