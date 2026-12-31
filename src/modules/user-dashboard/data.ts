@@ -10,6 +10,7 @@ import {
 } from "./constants";
 import { EARNINGS_COPY } from "./earnings-constants";
 import { MESSAGES_COPY } from "./messages-constants";
+import { PROFILE_COPY } from "./profile-constants";
 import { SALES_COPY } from "./sales-constants";
 import {
   DASHBOARD_ORDER_STATUSES,
@@ -27,7 +28,6 @@ import {
 
 /** Sections that show a placeholder until their design is built. */
 export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "profile", label: "My Profile", slug: "profile" },
   { iconKey: "returns", label: "Return & Refund", slug: "returns" },
   { iconKey: "promo", label: "Promo Code", slug: "promo-code" },
   { iconKey: "notifications", label: "Notifications", slug: "notifications" },
@@ -74,6 +74,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     iconKey: "messages",
     label: MESSAGES_COPY.NAV_LABEL,
     href: DASHBOARD_ROUTES.MESSAGES,
+  },
+  {
+    iconKey: "profile",
+    label: PROFILE_COPY.NAV_LABEL,
+    href: DASHBOARD_ROUTES.PROFILE,
   },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,

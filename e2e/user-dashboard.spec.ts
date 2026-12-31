@@ -106,6 +106,22 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByRole("article")).toHaveCount(2);
   });
 
+  test("shows the profile page and saves changes", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/profile", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "My Profile" })
+    ).toBeAttached();
+    await expect(
+      page.getByRole("heading", { name: "Personal information" })
+    ).toBeVisible();
+    await page.getByLabel("Full name").fill("Nadia Karim");
+    await page.getByRole("button", { name: "Save changes" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Nadia Karim" })
+    ).toBeVisible();
+  });
+
   test("shows messages and sends a reply", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/messages", { waitUntil: "networkidle" });

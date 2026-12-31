@@ -4,6 +4,8 @@ export { EarningsPage } from "./components/EarningsPage";
 export { EARNINGS_SEO } from "./earnings-constants";
 export { MessagesPage } from "./components/MessagesPage";
 export { MESSAGES_SEO } from "./messages-constants";
+export { ProfilePage } from "./components/ProfilePage";
+export { PROFILE_SEO } from "./profile-constants";
 export { ComingSoonPage } from "./components/ComingSoonPage";
 export { CustomerReviewsPage } from "./components/CustomerReviewsPage";
 export { DashboardShell } from "./components/DashboardShell";
