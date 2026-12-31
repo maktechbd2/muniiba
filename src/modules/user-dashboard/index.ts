@@ -2,6 +2,8 @@ export { ADD_LISTING_SEO } from "./add-listing-constants";
 export { AddListingPage } from "./components/AddListingPage";
 export { EarningsPage } from "./components/EarningsPage";
 export { EARNINGS_SEO } from "./earnings-constants";
+export { MessagesPage } from "./components/MessagesPage";
+export { MESSAGES_SEO } from "./messages-constants";
 export { ComingSoonPage } from "./components/ComingSoonPage";
 export { CustomerReviewsPage } from "./components/CustomerReviewsPage";
 export { DashboardShell } from "./components/DashboardShell";

@@ -106,6 +106,20 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page.getByRole("article")).toHaveCount(2);
   });
 
+  test("shows messages and sends a reply", async ({ page }) => {
+    await signInAsDemo(page);
+    await page.goto("/account/messages", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Messages" })
+    ).toBeAttached();
+    await expect(
+      page.getByRole("heading", { name: "Dr. Marcus Weber" })
+    ).toBeVisible();
+    await page.getByPlaceholder("Write a message...").fill("Thanks, Marcus.");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("Thanks, Marcus.")).toBeVisible();
+  });
+
   test("shows earnings and commission details", async ({ page }) => {
     await signInAsDemo(page);
     await page.goto("/account/earnings", { waitUntil: "networkidle" });

@@ -1,12 +1,12 @@
-import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
-} from "@/modules/user-dashboard";
+import type { Metadata } from "next";
+import { MESSAGES_SEO, MessagesPage } from "@/modules/user-dashboard";
 
-const SECTION = "messages";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: MESSAGES_SEO.TITLE,
+  description: MESSAGES_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountMessagesPage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <MessagesPage />;
 }

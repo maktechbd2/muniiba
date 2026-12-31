@@ -3,6 +3,7 @@ import {
   Fraunces,
   Inter,
   Manrope,
+  Plus_Jakarta_Sans,
   Poppins,
   Public_Sans,
   Roboto,
@@ -23,8 +24,14 @@ const manrope = Manrope({
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jakarta",
 });
 
 const poppins = Poppins({
@@ -45,7 +52,15 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-const FONT_VARIABLES = [fraunces, manrope, inter, poppins, publicSans, roboto]
+const FONT_VARIABLES = [
+  fraunces,
+  manrope,
+  inter,
+  jakarta,
+  poppins,
+  publicSans,
+  roboto,
+]
   .map((font) => font.variable)
   .join(" ");
 
