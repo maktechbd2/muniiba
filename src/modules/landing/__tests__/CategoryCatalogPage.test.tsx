@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ABAYAS_COPY } from "@/modules/abayas/constants";
-import { ABAYAS_FILTER_DEFINITIONS } from "@/modules/abayas/data";
+import { getStorefrontFilterDefinitions } from "@/modules/abayas/storefront-filter-options";
 import { CategoryCatalogPage } from "../components/CategoryCatalogPage";
 import { HEADER_COPY } from "../constants";
 import { resolveCategoryPage } from "../data";
@@ -36,7 +36,7 @@ describe("CategoryCatalogPage", () => {
     );
   });
 
-  it("shows the same catalog filters and Supreme chip on Dresses", () => {
+  it("shows the client Dresses filters without a default brand chip", () => {
     const category = resolveCategoryPage("dresses");
     if (!category) {
       throw new Error("Expected the dresses category.");
@@ -47,19 +47,49 @@ describe("CategoryCatalogPage", () => {
     expect(
       screen.getByRole("region", { name: "Filter dresses" })
     ).toBeInTheDocument();
-    for (const filterGroup of ABAYAS_FILTER_DEFINITIONS) {
+    for (const filterGroup of getStorefrontFilterDefinitions("dresses", [])) {
       expect(
         screen.getByRole("button", { name: filterGroup.label })
       ).toBeInTheDocument();
     }
     expect(
-      screen.getByRole("button", {
-        name: new RegExp(`Remove ${ABAYAS_COPY.DEFAULT_ACTIVE_BRAND}`, "i"),
-      })
-    ).toBeInTheDocument();
+      screen.queryByRole("button", { name: ABAYAS_COPY.CLEAR_ALL_CTA })
+    ).not.toBeInTheDocument();
+  });
+
+  it("hides Hijabs filters that the client did not list", () => {
+    const category = resolveCategoryPage("hijabs");
+    if (!category) {
+      throw new Error("Expected the hijabs category.");
+    }
+
+    render(<CategoryCatalogPage category={category} />);
+
+    expect(screen.getByRole("button", { name: "Sheerness" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: ABAYAS_COPY.CLEAR_ALL_CTA })
-    ).toBeInTheDocument();
+      screen.queryByRole("button", { name: "Sleeve Length" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Occasion" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows only Accessories filters from the client list", () => {
+    const category = resolveCategoryPage("accessories");
+    if (!category) {
+      throw new Error("Expected the accessories category.");
+    }
+
+    render(<CategoryCatalogPage category={category} />);
+
+    expect(screen.getByRole("button", { name: "Condition" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Price" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Color" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Brand" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fabric" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Size" })
+    ).not.toBeInTheDocument();
   });
 
   it("hides Dresses that miss a selected filter and restores them with Clear ALL", () => {

@@ -39,10 +39,7 @@ const categorySchema = z.object({
 });
 
 const detailsSchema = z.object({
-  size: requiredText(
-    LISTINGS_RULES.MAX_SIZE_LENGTH,
-    ADD_LISTING_COPY.SIZE_ERROR
-  ),
+  size: optionalText,
   condition: z.enum(LISTING_CONDITIONS, ADD_LISTING_COPY.CONDITION_ERROR),
   sleeveLength: optionalText,
   sheerness: optionalText,

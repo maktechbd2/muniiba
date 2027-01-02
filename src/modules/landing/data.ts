@@ -30,7 +30,9 @@ export const NAV_CATEGORIES: readonly LandingNavCategory[] = [
 ];
 
 export const EXTRA_CATEGORY_PAGES: readonly LandingNavCategory[] = [
+  { id: "cat-jilbabs", label: "Jilbabs", slug: "jilbabs" },
   { id: "cat-swimwear", label: "Swimwear", slug: "swimwear" },
+  { id: "cat-activewear", label: "Activewear", slug: "activewear" },
 ];
 
 export function getNavCategoryHref(slug: string): string {

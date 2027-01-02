@@ -23,6 +23,8 @@ export interface AbayasCatalogGridProps {
   readonly definitions: readonly AbayaFilterDefinition[];
   readonly products: readonly AbayaCatalogProduct[];
   readonly selections: AbayaFilterSelections;
+  readonly minPrice: string;
+  readonly maxPrice: string;
   readonly activeChips: readonly AbayaActiveFilterChip[];
   readonly openDropdownKey: AbayaFilterKey | null;
   readonly submittedQuery: string;
@@ -31,6 +33,8 @@ export interface AbayasCatalogGridProps {
   readonly isWishlisted: (productId: string) => boolean;
   readonly onToggleDropdown: (key: AbayaFilterKey) => void;
   readonly onToggleOption: (key: AbayaFilterKey, option: string) => void;
+  readonly onMinPriceChange: (value: string) => void;
+  readonly onMaxPriceChange: (value: string) => void;
   readonly onRemoveChip: (key: AbayaFilterKey, value: string) => void;
   readonly onClearAll: () => void;
   readonly onToggleWishlist: (productId: string) => void;
@@ -67,6 +71,8 @@ export function AbayasCatalogGrid({
   definitions,
   products,
   selections,
+  minPrice,
+  maxPrice,
   activeChips,
   openDropdownKey,
   submittedQuery,
@@ -75,6 +81,8 @@ export function AbayasCatalogGrid({
   isWishlisted,
   onToggleDropdown,
   onToggleOption,
+  onMinPriceChange,
+  onMaxPriceChange,
   onRemoveChip,
   onClearAll,
   onToggleWishlist,
@@ -105,6 +113,8 @@ export function AbayasCatalogGrid({
         <AbayasFilterBar
           definitions={definitions}
           selections={selections}
+          minPrice={minPrice}
+          maxPrice={maxPrice}
           activeChips={activeChips}
           openDropdownKey={openDropdownKey}
           submittedQuery={submittedQuery}
@@ -112,6 +122,8 @@ export function AbayasCatalogGrid({
           toolbarRef={toolbarRef}
           onToggleDropdown={onToggleDropdown}
           onToggleOption={onToggleOption}
+          onMinPriceChange={onMinPriceChange}
+          onMaxPriceChange={onMaxPriceChange}
           onRemoveChip={onRemoveChip}
           onClearAll={onClearAll}
         />

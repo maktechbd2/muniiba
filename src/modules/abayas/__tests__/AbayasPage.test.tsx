@@ -7,7 +7,7 @@ import { ABAYAS_COPY, ABAYAS_COUNTS, ABAYAS_IDS } from "../constants";
 import { ABAYAS_FILTER_DEFINITIONS } from "../data";
 
 describe("AbayasPage integration", () => {
-  it("renders skip link, Home > Abayas breadcrumb, heading, all 11 filters, Supreme chip, and 55 product cards", () => {
+  it("renders skip link, Home > Abayas breadcrumb, heading, all 11 filters, and 55 product cards", () => {
     render(<AbayasPage />);
 
     expect(
@@ -33,13 +33,8 @@ describe("AbayasPage integration", () => {
     }
 
     expect(
-      screen.getByRole("button", {
-        name: new RegExp(`Remove ${ABAYAS_COPY.DEFAULT_ACTIVE_BRAND}`, "i"),
-      })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: ABAYAS_COPY.CLEAR_ALL_CTA })
-    ).toBeInTheDocument();
+      screen.queryByRole("button", { name: ABAYAS_COPY.CLEAR_ALL_CTA })
+    ).not.toBeInTheDocument();
 
     expect(screen.getAllByRole("article")).toHaveLength(
       ABAYAS_COUNTS.TOTAL_PRODUCTS
@@ -63,6 +58,24 @@ describe("AbayasPage integration", () => {
     }
   });
 
+  it("opens client size, brand, and price dropdowns", () => {
+    render(<AbayasPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Size" }));
+    expect(screen.getByRole("option", { name: "One Size" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "0" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Size" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Brand" }));
+    expect(screen.getByLabelText("Search brands")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Supreme" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Brand" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Price" }));
+    expect(screen.getByLabelText("Minimum Price")).toBeInTheDocument();
+    expect(screen.getByLabelText("Maximum Price")).toBeInTheDocument();
+  });
+
   it("opens filter dropdowns, selects options, removes chips, and clears all filters", () => {
     render(<AbayasPage />);
 
@@ -70,8 +83,8 @@ describe("AbayasPage integration", () => {
     fireEvent.click(colorTrigger);
     expect(colorTrigger).toHaveAttribute("aria-expanded", "true");
 
-    const terracottaOption = screen.getByRole("option", { name: "Terracotta" });
-    fireEvent.click(terracottaOption);
+    const brownOption = screen.getByRole("option", { name: "Brown" });
+    fireEvent.click(brownOption);
 
     const filteredCount = screen.getAllByRole("article").length;
     expect(filteredCount).toBeGreaterThan(0);

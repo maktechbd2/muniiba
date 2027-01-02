@@ -59,4 +59,6 @@ export interface AbayaActiveFilterChip {
 export interface AbayaCatalogCriteria {
   readonly query: string;
   readonly selections: AbayaFilterSelections;
+  readonly minPrice?: number | null;
+  readonly maxPrice?: number | null;
 }

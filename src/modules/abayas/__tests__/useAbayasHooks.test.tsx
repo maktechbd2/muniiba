@@ -2,20 +2,18 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useCartStore } from "@/modules/cart/cart-store";
 import { useWishlistStore } from "@/modules/customers/wishlist-store";
-import { ABAYAS_COPY, ABAYAS_TIMING } from "../constants";
+import { ABAYAS_TIMING } from "../constants";
 import { useAbayasBag } from "../hooks/useAbayasBag";
 import { useAbayasFilters } from "../hooks/useAbayasFilters";
 import { useAbayasMobileNav } from "../hooks/useAbayasMobileNav";
 import { useAbayasWishlist } from "../hooks/useAbayasWishlist";
 
 describe("useAbayasFilters", () => {
-  it("initializes with the Figma Supreme filter chip, toggles options, and clears all", () => {
+  it("starts with no chips, toggles options, keeps brand open, and clears all", () => {
     const { result } = renderHook(() => useAbayasFilters());
 
-    expect(result.current.activeChips).toEqual([
-      { filterKey: "brand", value: ABAYAS_COPY.DEFAULT_ACTIVE_BRAND },
-    ]);
-    expect(result.current.hasActiveFilters).toBe(true);
+    expect(result.current.activeChips).toEqual([]);
+    expect(result.current.hasActiveFilters).toBe(false);
 
     act(() => {
       result.current.toggleDropdown("size");
@@ -29,6 +27,19 @@ describe("useAbayasFilters", () => {
       filterKey: "size",
       value: "M",
     });
+    expect(result.current.openDropdownKey).toBeNull();
+
+    act(() => {
+      result.current.toggleDropdown("brand");
+    });
+    act(() => {
+      result.current.toggleFilterOption("brand", "Supreme");
+    });
+    expect(result.current.openDropdownKey).toBe("brand");
+    expect(result.current.activeChips).toContainEqual({
+      filterKey: "brand",
+      value: "Supreme",
+    });
 
     act(() => {
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
@@ -36,7 +47,7 @@ describe("useAbayasFilters", () => {
     expect(result.current.openDropdownKey).toBeNull();
 
     act(() => {
-      result.current.removeChip("brand", ABAYAS_COPY.DEFAULT_ACTIVE_BRAND);
+      result.current.removeChip("brand", "Supreme");
     });
     expect(result.current.activeChips).toEqual([
       { filterKey: "size", value: "M" },

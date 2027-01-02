@@ -111,6 +111,20 @@ function matchesFilterSelections(
   return true;
 }
 
+function matchesPriceBounds(
+  product: AbayaCatalogProduct,
+  minPrice: number | null | undefined,
+  maxPrice: number | null | undefined
+): boolean {
+  if (minPrice != null && product.price < minPrice) {
+    return false;
+  }
+  if (maxPrice != null && product.price > maxPrice) {
+    return false;
+  }
+  return true;
+}
+
 export function filterAbayasCatalog(
   products: readonly AbayaCatalogProduct[],
   criteria: AbayaCatalogCriteria
@@ -119,7 +133,8 @@ export function filterAbayasCatalog(
   return products.filter(
     (product) =>
       matchesSearchQuery(product, normalizedQuery) &&
-      matchesFilterSelections(product, criteria.selections)
+      matchesFilterSelections(product, criteria.selections) &&
+      matchesPriceBounds(product, criteria.minPrice, criteria.maxPrice)
   );
 }
 

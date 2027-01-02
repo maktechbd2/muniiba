@@ -20,6 +20,10 @@ export const ABAYAS_COUNTS = {
   INCREMENT_STEP: 1,
   MAX_QUERY_LENGTH: 100,
   SLICE_START: 0,
+  PRICE_UNDER_25_MAX: 25,
+  PRICE_UNDER_50_MAX: 50,
+  PRICE_UNDER_100_MAX: 100,
+  PRICE_UNDER_200_MAX: 200,
 } as const;
 
 export const ABAYAS_TIMING = {
@@ -37,10 +41,11 @@ export const ABAYAS_CURRENCY = {
 } as const;
 
 export const ABAYAS_PRICE_TIERS = {
-  UNDER_100: "Under $100",
-  BETWEEN_100_200: "$100 - $200",
-  BETWEEN_200_350: "$200 - $350",
-  OVER_350: "$350+",
+  UNDER_25: "Under $25",
+  BETWEEN_25_50: "$25 – $50",
+  BETWEEN_50_100: "$50 – $100",
+  BETWEEN_100_200: "$100 – $200",
+  OVER_200: "$200+",
 } as const;
 
 export const ABAYAS_COPY = {
@@ -56,6 +61,12 @@ export const ABAYAS_COPY = {
   ACTIVE_FILTERS_ARIA: "Active filters",
   REMOVE_FILTER_PREFIX: "Remove",
   REMOVE_FILTER_SUFFIX: "filter",
+  BRAND_SEARCH_PLACEHOLDER: "Search brands",
+  BRAND_SEARCH_ARIA: "Search brands",
+  BRAND_EMPTY: "No brands listed yet.",
+  BRAND_NO_MATCH: "No brands match.",
+  PRICE_MIN_PLACEHOLDER: "Minimum Price",
+  PRICE_MAX_PLACEHOLDER: "Maximum Price",
   ADD_TO_BAG_CTA: "Add to bag",
   WISHLIST_ADD_PREFIX: "Add",
   WISHLIST_REMOVE_PREFIX: "Remove",

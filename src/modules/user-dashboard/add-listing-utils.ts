@@ -1,4 +1,8 @@
 import {
+  getCategoryFilterKeys,
+  listingCategoryToSlug,
+} from "@/modules/abayas/storefront-filter-options";
+import {
   percentageOf,
   subtractMoney,
   toMinorUnits,
@@ -109,6 +113,19 @@ export function buildDescribedBy(
   return ids.length > ZERO ? ids.join(" ") : undefined;
 }
 
+function categoryRequiresSize(category: string): boolean {
+  return getCategoryFilterKeys(listingCategoryToSlug(category)).includes("size");
+}
+
+function applyCategorySizeRule(
+  draft: ListingDraft,
+  errors: DraftErrors
+): void {
+  if (categoryRequiresSize(draft.category) && !draft.size.trim()) {
+    errors.size ??= ADD_LISTING_COPY.SIZE_ERROR;
+  }
+}
+
 export function validateStep(
   step: AddListingStep,
   draft: ListingDraft
@@ -117,6 +134,9 @@ export function validateStep(
   const errors: DraftErrors = {};
   for (const { path, message } of result.error?.issues ?? []) {
     errors[path[ZERO] as keyof ListingDraft] ??= message;
+  }
+  if (step === "details") {
+    applyCategorySizeRule(draft, errors);
   }
   return errors;
 }
@@ -205,13 +225,19 @@ export function buildListingFromDraft(
   if (!result.success) {
     return null;
   }
+  const sizeErrors: DraftErrors = {};
+  applyCategorySizeRule(draft, sizeErrors);
+  if (sizeErrors.size) {
+    return null;
+  }
   const { photos, title, description, category, price, ...attributes } =
     result.data;
   const photoUrls = photos.map((photo) => photo.url);
+  const listingSize = attributes.size.trim() || "One Size";
   return {
     id,
     title,
-    sizes: [attributes.size],
+    sizes: [listingSize],
     category,
     condition: attributes.condition,
     priceMinor: toMinorUnits(price, DASHBOARD_FORMAT.CURRENCY),

@@ -5,8 +5,12 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { AbayasFilterBar } from "@/modules/abayas/components/AbayasFilterBar";
 import { ABAYAS_COPY } from "@/modules/abayas/constants";
-import { ABAYAS_FILTER_DEFINITIONS } from "@/modules/abayas/data";
 import { useAbayasFilters } from "@/modules/abayas/hooks/useAbayasFilters";
+import {
+  collectStorefrontBrands,
+  getStorefrontFilterDefinitions,
+  parsePriceBound,
+} from "@/modules/abayas/storefront-filter-options";
 import { filterAbayasCatalog } from "@/modules/abayas/utils";
 import { Breadcrumb } from "@/shared/ui";
 import {
@@ -81,13 +85,29 @@ export function CategoryCatalogPage({ category }: CategoryCatalogPageProps) {
     () => categoryProducts.map(toCategoryFilterProduct),
     [categoryProducts]
   );
+  const filterDefinitions = useMemo(
+    () =>
+      getStorefrontFilterDefinitions(
+        category.slug,
+        collectStorefrontBrands(filterProducts)
+      ),
+    [category.slug, filterProducts]
+  );
   const visibleProductIds = useMemo(() => {
     const matched = filterAbayasCatalog(filterProducts, {
       query: filters.submittedQuery,
       selections: filters.selections,
+      minPrice: parsePriceBound(filters.minPrice),
+      maxPrice: parsePriceBound(filters.maxPrice),
     });
     return new Set(matched.map((product) => product.id));
-  }, [filterProducts, filters.selections, filters.submittedQuery]);
+  }, [
+    filterProducts,
+    filters.maxPrice,
+    filters.minPrice,
+    filters.selections,
+    filters.submittedQuery,
+  ]);
   const visibleProducts = useMemo(
     () =>
       categoryProducts.filter((product) => visibleProductIds.has(product.id)),
@@ -154,8 +174,10 @@ export function CategoryCatalogPage({ category }: CategoryCatalogPageProps) {
 
         <div className="mt-[24px] sm:mt-[32px]">
           <AbayasFilterBar
-            definitions={ABAYAS_FILTER_DEFINITIONS}
+            definitions={filterDefinitions}
             selections={filters.selections}
+            minPrice={filters.minPrice}
+            maxPrice={filters.maxPrice}
             activeChips={filters.activeChips}
             openDropdownKey={filters.openDropdownKey}
             submittedQuery={filters.submittedQuery}
@@ -164,6 +186,8 @@ export function CategoryCatalogPage({ category }: CategoryCatalogPageProps) {
             regionLabel={`Filter ${category.label.toLowerCase()}`}
             onToggleDropdown={filters.toggleDropdown}
             onToggleOption={filters.toggleFilterOption}
+            onMinPriceChange={filters.setMinPrice}
+            onMaxPriceChange={filters.setMaxPrice}
             onRemoveChip={filters.removeChip}
             onClearAll={filters.clearAllFilters}
           />

@@ -56,7 +56,7 @@ test.describe("Abayas Page E2E workflows", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test("renders Figma 81:7539 11 filters, Supreme chip, 55 cards, pointer cursors, and interactive states", async ({
+  test("renders 11 client filters, 55 cards, pointer cursors, and interactive states", async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -81,7 +81,7 @@ test.describe("Abayas Page E2E workflows", () => {
       await colorTrigger.evaluate((el) => getComputedStyle(el).cursor)
     ).toBe("pointer");
     await colorTrigger.click();
-    await page.getByRole("option", { name: "Terracotta" }).click();
+    await page.getByRole("option", { name: "Brown" }).click();
 
     const filteredCount = await cards.count();
     expect(filteredCount).toBeGreaterThan(0);

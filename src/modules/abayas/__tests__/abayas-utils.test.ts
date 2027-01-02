@@ -55,6 +55,8 @@ describe("abayas catalog data integrity & filter utilities", () => {
     const attributes = getAbayaFilterAttributes("elegant-womens-dress");
     expect(attributes?.size).toBe("M");
     expect(attributes?.brands).toContain("Supreme");
+    expect(attributes?.color).toBe("Brown");
+    expect(attributes?.priceRange).toBe("$100 – $200");
     expect(getAbayaFilterAttributes("missing-slug")).toBeNull();
   });
 
@@ -87,12 +89,26 @@ describe("abayas catalog data integrity & filter utilities", () => {
 
     const byColor = filterAbayasCatalog(ABAYAS_CATALOG_PRODUCTS, {
       query: "",
-      selections: { color: ["Terracotta"] },
+      selections: { color: ["Brown"] },
     });
     expect(byColor.length).toBeGreaterThan(0);
-    expect(byColor.every((item) => item.attributes.color === "Terracotta")).toBe(
+    expect(byColor.every((item) => item.attributes.color === "Brown")).toBe(
       true
     );
+
+    const byMinPrice = filterAbayasCatalog(ABAYAS_CATALOG_PRODUCTS, {
+      query: "",
+      selections: {},
+      minPrice: 200,
+    });
+    expect(byMinPrice).toHaveLength(0);
+
+    const byMaxPrice = filterAbayasCatalog(ABAYAS_CATALOG_PRODUCTS, {
+      query: "",
+      selections: {},
+      maxPrice: 200,
+    });
+    expect(byMaxPrice).toHaveLength(ABAYAS_COUNTS.TOTAL_PRODUCTS);
 
     const byQuery = filterAbayasCatalog(ABAYAS_CATALOG_PRODUCTS, {
       query: "Handbag",

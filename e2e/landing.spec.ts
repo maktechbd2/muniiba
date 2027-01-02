@@ -78,7 +78,7 @@ test.describe("Landing Page E2E workflows", () => {
     await expect(page.getByRole("button", { name: "Fabric" })).toBeVisible();
     await expect(
       page.getByRole("button", { name: /Remove Supreme/i })
-    ).toBeVisible();
+    ).toHaveCount(0);
     await page.goto("/", { waitUntil: "networkidle" });
 
     // Carousel navigation

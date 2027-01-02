@@ -1,5 +1,6 @@
 import { ABAYAS_ROUTES } from "@/modules/abayas/constants";
 import { getAbayaFilterAttributes } from "@/modules/abayas/data";
+import { getPriceRangeForAmount } from "@/modules/abayas/storefront-filter-options";
 import type {
   AbayaCatalogProduct,
   AbayaProductAttributes,
@@ -18,18 +19,20 @@ import type { CarouselDirection, LandingProductCard } from "./types";
 const DEFAULT_CATEGORY_SELLER = "Noor Collection";
 const DEFAULT_CATEGORY_SIZE = "M";
 
+const DEFAULT_CATEGORY_PRICE = 185;
+
 const DEFAULT_CATEGORY_ATTRIBUTES: AbayaProductAttributes = {
   size: DEFAULT_CATEGORY_SIZE,
-  condition: "New with tags",
-  priceRange: "$100 - $200",
-  sleeveLength: "Full sleeve",
+  condition: "New with Tags",
+  priceRange: getPriceRangeForAmount(DEFAULT_CATEGORY_PRICE),
+  sleeveLength: "Long Sleeve",
   sheerness: "Opaque",
-  length: 'Regular (56")',
+  length: "Ankle Length",
   fit: "Relaxed",
   occasion: "Everyday",
   color: "Black",
   brands: ["Supreme", DEFAULT_CATEGORY_SELLER],
-  fabric: "Nida",
+  fabric: "Crepe",
 };
 
 const CATALOG_DETAIL_SLUG_PATTERN = /^abaya-(.+)-\d+$/;
@@ -50,8 +53,10 @@ export function toCategoryFilterProduct(
   product: LandingProductCard
 ): AbayaCatalogProduct {
   const slug = getProductSlug(product.href);
-  const attributes =
-    getAbayaFilterAttributes(slug) ?? DEFAULT_CATEGORY_ATTRIBUTES;
+  const attributes = {
+    ...(getAbayaFilterAttributes(slug) ?? DEFAULT_CATEGORY_ATTRIBUTES),
+    priceRange: getPriceRangeForAmount(product.priceDollars),
+  };
 
   return {
     id: product.id,

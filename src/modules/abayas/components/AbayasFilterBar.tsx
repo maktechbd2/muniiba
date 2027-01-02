@@ -1,6 +1,11 @@
 "use client";
 
-import type { KeyboardEvent, RefObject } from "react";
+import {
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 import { Check, ChevronDown, X } from "lucide-react";
 import {
   ABAYAS_COPY,
@@ -18,6 +23,8 @@ import type {
 export interface AbayasFilterBarProps {
   readonly definitions: readonly AbayaFilterDefinition[];
   readonly selections: AbayaFilterSelections;
+  readonly minPrice: string;
+  readonly maxPrice: string;
   readonly activeChips: readonly AbayaActiveFilterChip[];
   readonly openDropdownKey: AbayaFilterKey | null;
   readonly submittedQuery: string;
@@ -26,6 +33,8 @@ export interface AbayasFilterBarProps {
   readonly regionLabel?: string;
   readonly onToggleDropdown: (key: AbayaFilterKey) => void;
   readonly onToggleOption: (key: AbayaFilterKey, option: string) => void;
+  readonly onMinPriceChange: (value: string) => void;
+  readonly onMaxPriceChange: (value: string) => void;
   readonly onRemoveChip: (key: AbayaFilterKey, value: string) => void;
   readonly onClearAll: () => void;
 }
@@ -76,26 +85,58 @@ function FilterOptionRow({
 interface FilterDropdownItemProps {
   readonly definition: AbayaFilterDefinition;
   readonly selectedOptions: readonly string[];
+  readonly minPrice: string;
+  readonly maxPrice: string;
   readonly isOpen: boolean;
   readonly onToggleDropdown: (key: AbayaFilterKey) => void;
   readonly onToggleOption: (key: AbayaFilterKey, option: string) => void;
+  readonly onMinPriceChange: (value: string) => void;
+  readonly onMaxPriceChange: (value: string) => void;
 }
 
 function FilterDropdownItem({
   definition,
   selectedOptions,
+  minPrice,
+  maxPrice,
   isOpen,
   onToggleDropdown,
   onToggleOption,
+  onMinPriceChange,
+  onMaxPriceChange,
 }: FilterDropdownItemProps) {
-  const hasSelection = selectedOptions.length > ABAYAS_COUNTS.EMPTY_COUNT;
+  const [brandQuery, setBrandQuery] = useState("");
+  const hasPriceBound = Boolean(minPrice.trim() || maxPrice.trim());
+  const hasSelection =
+    selectedOptions.length > ABAYAS_COUNTS.EMPTY_COUNT ||
+    (definition.key === "price" && hasPriceBound);
   const listboxId = `abayas-filter-listbox-${definition.key}`;
+  const isBrand = definition.key === "brand";
+  const isPrice = definition.key === "price";
+
+  const handleToggleDropdown = () => {
+    setBrandQuery("");
+    onToggleDropdown(definition.key);
+  };
+
+  const visibleOptions = useMemo(() => {
+    if (!isBrand) {
+      return definition.options;
+    }
+    const normalizedQuery = brandQuery.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return definition.options;
+    }
+    return definition.options.filter((option) =>
+      option.toLowerCase().includes(normalizedQuery)
+    );
+  }, [brandQuery, definition.options, isBrand]);
 
   return (
     <div className="relative">
       <button
         type="button"
-        onClick={() => onToggleDropdown(definition.key)}
+        onClick={handleToggleDropdown}
         aria-expanded={isOpen}
         aria-controls={listboxId}
         aria-haspopup="listbox"
@@ -116,21 +157,70 @@ function FilterDropdownItem({
       </button>
 
       {isOpen && (
-        <ul
+        <div
           id={listboxId}
-          role="listbox"
-          aria-label={definition.label}
-          className="absolute top-full left-0 z-30 mt-1.5 max-h-[240px] min-w-[196px] overflow-y-auto rounded-[4px] border border-[#bfc3c0] bg-[#fefdfc] py-1 shadow-lg animate-in fade-in slide-in-from-top-1 duration-150"
+          className="absolute top-full left-0 z-30 mt-1.5 min-w-[196px] rounded-[4px] border border-[#bfc3c0] bg-[#fefdfc] py-1 shadow-lg animate-in fade-in slide-in-from-top-1 duration-150"
         >
-          {definition.options.map((option) => (
-            <FilterOptionRow
-              key={option}
-              option={option}
-              isSelected={selectedOptions.includes(option)}
-              onSelect={() => onToggleOption(definition.key, option)}
-            />
-          ))}
-        </ul>
+          {isBrand && (
+            <div className="px-2 pb-1">
+              <input
+                type="search"
+                value={brandQuery}
+                onChange={(event) => setBrandQuery(event.target.value)}
+                placeholder={ABAYAS_COPY.BRAND_SEARCH_PLACEHOLDER}
+                aria-label={ABAYAS_COPY.BRAND_SEARCH_ARIA}
+                className="w-full cursor-text rounded-[2px] border border-[#bfc3c0] bg-white px-2.5 py-1.5 font-[family-name:var(--font-manrope)] text-[14px] text-[#1e2621] outline-none focus-visible:border-[#5e7563]"
+              />
+            </div>
+          )}
+          <ul
+            role="listbox"
+            aria-label={definition.label}
+            aria-multiselectable={isBrand || undefined}
+            className="max-h-[240px] overflow-y-auto"
+          >
+            {visibleOptions.length === ABAYAS_COUNTS.EMPTY_COUNT ? (
+              <li className="px-3.5 py-2 font-[family-name:var(--font-manrope)] text-[14px] text-[#4b514d]">
+                {isBrand && definition.options.length === ABAYAS_COUNTS.EMPTY_COUNT
+                  ? ABAYAS_COPY.BRAND_EMPTY
+                  : ABAYAS_COPY.BRAND_NO_MATCH}
+              </li>
+            ) : (
+              visibleOptions.map((option) => (
+                <FilterOptionRow
+                  key={option}
+                  option={option}
+                  isSelected={selectedOptions.includes(option)}
+                  onSelect={() => onToggleOption(definition.key, option)}
+                />
+              ))
+            )}
+          </ul>
+          {isPrice && (
+            <div className="flex flex-col gap-2 border-t border-[#eff1ef] px-2 py-2">
+              <input
+                type="number"
+                min={0}
+                inputMode="decimal"
+                value={minPrice}
+                onChange={(event) => onMinPriceChange(event.target.value)}
+                placeholder={ABAYAS_COPY.PRICE_MIN_PLACEHOLDER}
+                aria-label={ABAYAS_COPY.PRICE_MIN_PLACEHOLDER}
+                className="w-full cursor-text rounded-[2px] border border-[#bfc3c0] bg-white px-2.5 py-1.5 font-[family-name:var(--font-manrope)] text-[14px] text-[#1e2621] outline-none focus-visible:border-[#5e7563]"
+              />
+              <input
+                type="number"
+                min={0}
+                inputMode="decimal"
+                value={maxPrice}
+                onChange={(event) => onMaxPriceChange(event.target.value)}
+                placeholder={ABAYAS_COPY.PRICE_MAX_PLACEHOLDER}
+                aria-label={ABAYAS_COPY.PRICE_MAX_PLACEHOLDER}
+                className="w-full cursor-text rounded-[2px] border border-[#bfc3c0] bg-white px-2.5 py-1.5 font-[family-name:var(--font-manrope)] text-[14px] text-[#1e2621] outline-none focus-visible:border-[#5e7563]"
+              />
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
@@ -199,6 +289,8 @@ function ActiveChipsRow({
 export function AbayasFilterBar({
   definitions,
   selections,
+  minPrice,
+  maxPrice,
   activeChips,
   openDropdownKey,
   submittedQuery,
@@ -207,6 +299,8 @@ export function AbayasFilterBar({
   regionLabel = ABAYAS_COPY.FILTERS_REGION_ARIA,
   onToggleDropdown,
   onToggleOption,
+  onMinPriceChange,
+  onMaxPriceChange,
   onRemoveChip,
   onClearAll,
 }: AbayasFilterBarProps) {
@@ -224,9 +318,13 @@ export function AbayasFilterBar({
             key={definition.key}
             definition={definition}
             selectedOptions={selections[definition.key] ?? []}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
             isOpen={openDropdownKey === definition.key}
             onToggleDropdown={onToggleDropdown}
             onToggleOption={onToggleOption}
+            onMinPriceChange={onMinPriceChange}
+            onMaxPriceChange={onMaxPriceChange}
           />
         ))}
       </div>

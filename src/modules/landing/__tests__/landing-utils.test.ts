@@ -149,7 +149,7 @@ describe("landing data & asset integrity", () => {
     const filterProduct = toCategoryFilterProduct(dress);
     expect(filterProduct.attributes.size).toBe("M");
     expect(filterProduct.attributes.brands).toContain("Supreme");
-    expect(filterProduct.attributes.color).toBe("Terracotta");
+    expect(filterProduct.attributes.color).toBe("Brown");
   });
 
   it("stores every asset as a local /assets/ path with zero temporary Figma URLs", () => {

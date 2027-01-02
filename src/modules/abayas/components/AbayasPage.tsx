@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { X } from "lucide-react";
 import { AnnouncementBar } from "@/modules/landing/components/AnnouncementBar";
 import { CategoryNavBar } from "@/modules/landing/components/CategoryNavBar";
@@ -8,7 +8,11 @@ import { LandingFooter } from "@/modules/landing/components/LandingFooter";
 import { LandingHeader } from "@/modules/landing/components/LandingHeader";
 import { NAV_CATEGORIES, NAV_CATEGORY_LINKS } from "@/modules/landing/data";
 import { ABAYAS_COPY, ABAYAS_IDS } from "../constants";
-import { ABAYAS_CATALOG_PRODUCTS, ABAYAS_FILTER_DEFINITIONS } from "../data";
+import { ABAYAS_CATALOG_PRODUCTS } from "../data";
+import {
+  collectStorefrontBrands,
+  getStorefrontFilterDefinitions,
+} from "../storefront-filter-options";
 import { useAbayasBag } from "../hooks/useAbayasBag";
 import { useAbayasFilters } from "../hooks/useAbayasFilters";
 import { useAbayasMobileNav } from "../hooks/useAbayasMobileNav";
@@ -49,10 +53,20 @@ function AbayasBagToast({ itemTitle, onDismiss }: AbayasBagToastProps) {
 
 export function AbayasPage() {
   const filters = useAbayasFilters();
+  const filterDefinitions = useMemo(
+    () =>
+      getStorefrontFilterDefinitions(
+        ABAYAS_COPY.ACTIVE_NAV_SLUG,
+        collectStorefrontBrands(ABAYAS_CATALOG_PRODUCTS)
+      ),
+    []
+  );
   const filteredProducts = useFilteredAbayas(
     ABAYAS_CATALOG_PRODUCTS,
     filters.submittedQuery,
-    filters.selections
+    filters.selections,
+    filters.minPrice,
+    filters.maxPrice
   );
   const wishlist = useAbayasWishlist();
   const bag = useAbayasBag();
@@ -103,9 +117,11 @@ export function AbayasPage() {
 
       <main id={ABAYAS_IDS.MAIN_CONTENT} className="flex-1">
         <AbayasCatalogGrid
-          definitions={ABAYAS_FILTER_DEFINITIONS}
+          definitions={filterDefinitions}
           products={filteredProducts}
           selections={filters.selections}
+          minPrice={filters.minPrice}
+          maxPrice={filters.maxPrice}
           activeChips={filters.activeChips}
           openDropdownKey={filters.openDropdownKey}
           submittedQuery={filters.submittedQuery}
@@ -114,6 +130,8 @@ export function AbayasPage() {
           isWishlisted={wishlist.isWishlisted}
           onToggleDropdown={filters.toggleDropdown}
           onToggleOption={filters.toggleFilterOption}
+          onMinPriceChange={filters.setMinPrice}
+          onMaxPriceChange={filters.setMaxPrice}
           onRemoveChip={filters.removeChip}
           onClearAll={filters.clearAllFilters}
           onToggleWishlist={wishlist.toggleWishlist}

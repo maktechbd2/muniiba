@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import { ADD_LISTING_RULES } from "../add-listing-constants";
-import { ATTRIBUTE_FIELDS } from "../add-listing-data";
+import { getAttributeFieldsForCategory } from "../add-listing-data";
 import { DASHBOARD_ICON } from "../constants";
 import { WIZARD_INPUT_CLASSES } from "../styles";
 import type { AttributeField, DraftOption } from "../types";
@@ -88,9 +88,11 @@ function AttributeControl({
 }
 
 export function DetailsStep({ form }: DraftStepProps) {
+  const attributes = getAttributeFieldsForCategory(form.draft.category);
+
   return (
     <div className="grid gap-x-3 gap-y-4 @min-[480px]:grid-cols-2">
-      {ATTRIBUTE_FIELDS.map((attribute) => (
+      {attributes.map((attribute) => (
         <AttributeControl
           key={attribute.field}
           form={form}
