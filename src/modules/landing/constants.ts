@@ -149,7 +149,7 @@ export const HEADER_COPY = {
   SELL_CTA: "Sell",
   REGISTER_CTA: "Register",
   LOGIN_CTA: "Log in",
-  ACCOUNT_CTA: "Account",
+  ACCOUNT_CTA: "Dashboard",
   CATEGORY_NAV_ARIA: "Product categories",
   MOBILE_MENU_OPEN_ARIA: "Open navigation menu",
   MOBILE_MENU_CLOSE_ARIA: "Close navigation menu",
