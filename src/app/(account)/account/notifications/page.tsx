@@ -1,12 +1,15 @@
+import type { Metadata } from "next";
 import {
-  buildComingSoonMetadata,
-  ComingSoonPage,
+  NOTIFICATIONS_SEO,
+  NotificationsPage,
 } from "@/modules/user-dashboard";
 
-const SECTION = "notifications";
-
-export const metadata = buildComingSoonMetadata(SECTION);
+export const metadata: Metadata = {
+  title: NOTIFICATIONS_SEO.TITLE,
+  description: NOTIFICATIONS_SEO.DESCRIPTION,
+  robots: { index: false, follow: false },
+};
 
 export default function AccountNotificationsPage() {
-  return <ComingSoonPage slug={SECTION} />;
+  return <NotificationsPage />;
 }

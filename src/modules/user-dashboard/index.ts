@@ -6,6 +6,8 @@ export { MessagesPage } from "./components/MessagesPage";
 export { MESSAGES_SEO } from "./messages-constants";
 export { ProfilePage } from "./components/ProfilePage";
 export { PROFILE_SEO } from "./profile-constants";
+export { NotificationsPage } from "./components/NotificationsPage";
+export { NOTIFICATIONS_SEO } from "./notifications-constants";
 export { PromoCodePage } from "./components/PromoCodePage";
 export { PromoFormPage } from "./components/PromoFormPage";
 export { PROMO_SEO, PROMO_FORM_SEO } from "./promo-constants";

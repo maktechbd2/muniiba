@@ -1,13 +1,23 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ComingSoonPage } from "../components/ComingSoonPage";
 
+const notFound = vi.fn();
+
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    notFound();
+    throw new Error("NEXT_NOT_FOUND");
+  },
+}));
+
+beforeEach(() => notFound.mockReset());
+
 describe("ComingSoonPage", () => {
-  it("shows the section name and the coming soon text", () => {
-    render(<ComingSoonPage slug="notifications" />);
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Notifications" })
-    ).toBeInTheDocument();
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
+  it("calls notFound after every dashboard section is built", () => {
+    expect(() => render(<ComingSoonPage slug="notifications" />)).toThrow(
+      "NEXT_NOT_FOUND"
+    );
+    expect(notFound).toHaveBeenCalled();
   });
 });

@@ -11,6 +11,7 @@ import {
 import { EARNINGS_COPY } from "./earnings-constants";
 import { MESSAGES_COPY } from "./messages-constants";
 import { PROFILE_COPY } from "./profile-constants";
+import { NOTIFICATIONS_COPY } from "./notifications-constants";
 import { PROMO_COPY } from "./promo-constants";
 import { RETURNS_COPY } from "./returns-constants";
 import { SALES_COPY } from "./sales-constants";
@@ -29,9 +30,7 @@ import {
 } from "./types";
 
 /** Sections that show a placeholder until their design is built. */
-export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [
-  { iconKey: "notifications", label: "Notifications", slug: "notifications" },
-];
+export const COMING_SOON_SECTIONS: readonly ComingSoonSection[] = [];
 
 export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
   {
@@ -89,6 +88,11 @@ export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
     iconKey: "promo",
     label: PROMO_COPY.NAV_LABEL,
     href: DASHBOARD_ROUTES.PROMO,
+  },
+  {
+    iconKey: "notifications",
+    label: NOTIFICATIONS_COPY.NAV_LABEL,
+    href: DASHBOARD_ROUTES.NOTIFICATIONS,
   },
   ...COMING_SOON_SECTIONS.map(({ iconKey, label, slug }) => ({
     iconKey,

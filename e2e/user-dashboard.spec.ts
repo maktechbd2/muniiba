@@ -63,7 +63,7 @@ test.describe("User dashboard: My Orders", () => {
     await expect(page).toHaveURL(/\/account\/orders$/);
   });
 
-  test("opens a coming soon page and fits the sidebar", async ({ page }) => {
+  test("opens the notifications page and fits the sidebar", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 650 });
     await signInAsDemo(page);
 
@@ -77,7 +77,12 @@ test.describe("User dashboard: My Orders", () => {
 
     await sidebar.getByRole("link", { name: "Notifications" }).click();
     await expect(page).toHaveURL(/\/account\/notifications$/);
-    await expect(page.getByText("Coming soon")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Notifications" })
+    ).toBeVisible();
+    await expect(
+      page.getByText("Everything that happened on your account.")
+    ).toBeVisible();
   });
 
   test("unfollows a seller on the Following page", async ({ page }) => {
