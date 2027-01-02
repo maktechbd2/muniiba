@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/shared/ui";
+import { Button, Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import { fromPaisa, toPaisa } from "@/shared/utils/money";
 import { DEFAULT_CATALOG_FILTER } from "../filter";
@@ -13,6 +13,9 @@ export interface CatalogFiltersProps {
   onFilterChange: (next: CatalogFilter) => void;
   className?: string;
 }
+
+const CATALOG_SELECT_CLASSES =
+  "h-9 w-full cursor-pointer rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/50";
 
 const SORT_LABELS: ReadonlyArray<{ value: CatalogSortOption; label: string }> = [
   { value: "featured", label: "Featured" },
@@ -90,25 +93,22 @@ export function CatalogFilters({
           <label htmlFor="catalog-category" className="text-xs font-medium">
             Category
           </label>
-          <select
+          <Select
             id="catalog-category"
             value={filter.category ?? ""}
-            onChange={(e) =>
+            options={[
+              { value: "", label: "All Categories" },
+              ...categories.map((cat) => ({ value: cat.slug, label: cat.name })),
+            ]}
+            onValueChange={(value) =>
               onFilterChange({
                 ...filter,
-                category: e.target.value || undefined,
+                category: value || undefined,
                 page: 1,
               })
             }
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/50"
-          >
-            <option value="">All Categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.slug}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
+            className={CATALOG_SELECT_CLASSES}
+          />
         </div>
       ) : null}
 
@@ -147,24 +147,19 @@ export function CatalogFilters({
         <label htmlFor="catalog-sort" className="text-xs font-medium">
           Sort By
         </label>
-        <select
+        <Select
           id="catalog-sort"
           value={filter.sort}
-          onChange={(e) =>
+          options={SORT_LABELS}
+          onValueChange={(value) =>
             onFilterChange({
               ...filter,
-              sort: e.target.value as CatalogSortOption,
+              sort: value as CatalogSortOption,
               page: 1,
             })
           }
-          className="h-9 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/50"
-        >
-          {SORT_LABELS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          className={CATALOG_SELECT_CLASSES}
+        />
       </div>
 
       <label className="flex h-9 cursor-pointer items-center gap-2 px-1 text-xs font-medium">

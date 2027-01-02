@@ -26,7 +26,15 @@ const { FIRST_STEP, STEP_OFFSET } = ADD_LISTING_RULES;
 export function useAddListing() {
   const router = useRouter();
   const addListing = useListingsStore((state) => state.add);
-  const { draft, errors, setErrors, handleChange, setPhotos, resetDraft } =
+  const {
+    draft,
+    errors,
+    setErrors,
+    handleChange,
+    setFieldValue,
+    setPhotos,
+    resetDraft,
+  } =
     useListingDraft();
   const { formRef, headingRef, requestFocus } = useWizardFocus();
   const [stepIndex, setStepIndex] = useState<number>(FIRST_STEP);
@@ -76,7 +84,7 @@ export function useAddListing() {
   );
 
   const wizard = {
-    form: { draft, errors, handleChange, setPhotos },
+    form: { draft, errors, handleChange, setFieldValue, setPhotos },
     step,
     copy: ADD_LISTING_STEP_COPY[step],
     progress: formatStepProgress(stepIndex),

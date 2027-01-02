@@ -83,8 +83,10 @@ test.describe("Navbar -> Abayas -> Abayas Details -> Buy Now Checkout Flow", () 
     await billingForm.getByLabel("Last name").fill("Rahman");
     await billingForm.getByLabel("Email").fill("amina@labiso.com");
     await billingForm.getByLabel("Phone Number").fill("+1 206 555 0199");
-    await billingForm.getByLabel("Region/State").selectOption("Washington");
-    await billingForm.getByLabel("City").selectOption("Seattle");
+    await billingForm.getByLabel("Region/State").click();
+    await page.getByRole("option", { name: "Washington" }).click();
+    await billingForm.getByLabel("City").click();
+    await page.getByRole("option", { name: "Seattle" }).click();
     await billingForm.getByLabel("Zip Code").fill("98101");
     await billingForm.getByLabel("Address").fill("410 Pine Street, Apt 4B");
 

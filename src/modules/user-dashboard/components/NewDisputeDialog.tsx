@@ -8,6 +8,7 @@ import {
 } from "react";
 import { ChevronDown, CircleAlert, Upload } from "lucide-react";
 import { Dialog } from "radix-ui";
+import { Select } from "@/shared/ui";
 import { DASHBOARD_ICON } from "../constants";
 import {
   RETURNS_COPY,
@@ -39,7 +40,7 @@ interface NewDisputeDialogProps {
     readonly evidenceNames: readonly string[];
   };
   readonly error: string | null;
-  readonly onOrderChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onOrderChange: (value: string) => void;
   readonly onDraftChange: (
     field: "issueType" | "paymentAccount" | "description"
   ) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
@@ -124,28 +125,24 @@ export function NewDisputeDialog({
                   <span className={RETURNS_CREATE_LABEL_CLASSES}>
                     {RETURNS_COPY.SELECT_ORDER}
                   </span>
-                  <span className="relative block w-full">
-                    <select
-                      id={RETURNS_IDS.ORDER}
-                      value={draft.orderId}
-                      onChange={onOrderChange}
-                      className={`${RETURNS_CREATE_FIELD_CLASSES} cursor-pointer appearance-none pr-10 ${draft.orderId ? "" : "text-[#9ca1aa]"}`}
-                    >
-                      <option value="">{RETURNS_COPY.ORDER_PLACEHOLDER}</option>
-                      {orderOptions.map((orderId) => (
-                        <option key={orderId} value={orderId}>
-                          {orderId}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="pointer-events-none absolute top-1/2 right-[13px] flex h-3 w-6 -translate-y-1/2 items-center justify-center">
+                  <Select
+                    id={RETURNS_IDS.ORDER}
+                    value={draft.orderId}
+                    placeholder={RETURNS_COPY.ORDER_PLACEHOLDER}
+                    options={orderOptions.map((orderId) => ({
+                      value: orderId,
+                      label: orderId,
+                    }))}
+                    onValueChange={onOrderChange}
+                    className={`${RETURNS_CREATE_FIELD_CLASSES} cursor-pointer pr-10 ${draft.orderId ? "" : "text-[#9ca1aa]"}`}
+                    icon={
                       <ChevronDown
                         aria-hidden
                         strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-                        className="size-4"
+                        className="size-4 shrink-0"
                       />
-                    </span>
-                  </span>
+                    }
+                  />
                 </label>
                 <label
                   className="flex w-full flex-col gap-2"

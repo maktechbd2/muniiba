@@ -1,5 +1,5 @@
-import type { ChangeEvent } from "react";
 import { ChevronDown, Funnel } from "lucide-react";
+import { Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import { DASHBOARD_ICON, DASHBOARD_RULES, ORDERS_COPY } from "../constants";
 import { SALES_COPY, SALES_IDS } from "../sales-constants";
@@ -14,7 +14,7 @@ import type { OrderFilterValue } from "../types";
 
 interface SalesHeaderProps {
   readonly filter: OrderFilterValue;
-  readonly onFilterChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onFilterChange: (value: string) => void;
 }
 
 const FILTER_ICON_CLASSES =
@@ -26,25 +26,22 @@ function SalesFilter({ filter, onFilterChange }: SalesHeaderProps) {
       <Funnel
         aria-hidden
         strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-        className={cn(FILTER_ICON_CLASSES, "left-3 text-[#99a1af]")}
+        className={cn(FILTER_ICON_CLASSES, "left-3 z-10 text-[#99a1af]")}
       />
-      <select
+      <Select
         id={SALES_IDS.FILTER}
         aria-label={ORDERS_COPY.FILTERS_ARIA}
         value={filter}
-        onChange={onFilterChange}
+        options={SALES_FILTERS}
+        onValueChange={onFilterChange}
         className={SALES_FILTER_CLASSES}
-      >
-        {SALES_FILTERS.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden
-        strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-        className={cn(FILTER_ICON_CLASSES, "right-3 text-[#262626]")}
+        icon={
+          <ChevronDown
+            aria-hidden
+            strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+            className="size-[15px] shrink-0 text-[#262626] sm:size-4"
+          />
+        }
       />
     </div>
   );

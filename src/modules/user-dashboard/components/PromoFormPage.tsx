@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, ChevronDown, X } from "lucide-react";
+import { Select, toSelectOptions } from "@/shared/ui";
 import { DASHBOARD_ICON, DASHBOARD_ROUTES, DASHBOARD_RULES } from "../constants";
 import { usePromoForm } from "../hooks/usePromoForm";
 import {
@@ -222,50 +223,42 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                 <span className={PROMO_FORM_LABEL_CLASSES}>
                   {PROMO_COPY.APPLICABLE_CATEGORY}
                 </span>
-                <span className="relative block">
-                  <select
-                    id={PROMO_IDS.CATEGORY}
-                    value={state.draft.applicableCategory}
-                    onChange={state.changeField("applicableCategory")}
-                    className={PROMO_FORM_SELECT_CLASSES}
-                  >
-                    {PROMO_RULES.CATEGORY_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    aria-hidden
-                    strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-                    className="pointer-events-none absolute top-1/2 right-2 size-6 -translate-y-1/2"
-                  />
-                </span>
+                <Select
+                  id={PROMO_IDS.CATEGORY}
+                  value={state.draft.applicableCategory}
+                  options={toSelectOptions(PROMO_RULES.CATEGORY_OPTIONS)}
+                  onValueChange={(value) =>
+                    state.setFieldValue("applicableCategory", value)
+                  }
+                  className={PROMO_FORM_SELECT_CLASSES}
+                  icon={
+                    <ChevronDown
+                      aria-hidden
+                      strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                      className="size-6 shrink-0"
+                    />
+                  }
+                />
               </label>
               <label className="flex flex-col gap-2" htmlFor={PROMO_IDS.LISTING}>
                 <span className={PROMO_FORM_LABEL_CLASSES}>
                   {PROMO_COPY.SELECT_LISTING}
                 </span>
-                <span className="relative block">
-                  <select
-                    id={PROMO_IDS.LISTING}
-                    defaultValue=""
-                    onChange={state.addListing}
-                    className={PROMO_FORM_SELECT_CLASSES}
-                  >
-                    <option value="">{listingClosedLabel}</option>
-                    {PROMO_RULES.LISTING_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    aria-hidden
-                    strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-                    className="pointer-events-none absolute top-1/2 right-2 size-6 -translate-y-1/2"
-                  />
-                </span>
+                <Select
+                  id={PROMO_IDS.LISTING}
+                  value=""
+                  placeholder={listingClosedLabel}
+                  options={toSelectOptions(PROMO_RULES.LISTING_OPTIONS)}
+                  onValueChange={state.addListing}
+                  className={PROMO_FORM_SELECT_CLASSES}
+                  icon={
+                    <ChevronDown
+                      aria-hidden
+                      strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                      className="size-6 shrink-0"
+                    />
+                  }
+                />
               </label>
             </div>
           </div>

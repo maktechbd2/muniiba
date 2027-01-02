@@ -76,8 +76,8 @@ export function useReturns(initialTab?: DisputeTab) {
   );
 
   const selectFilter = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) => {
-      setFilter(parseDisputeFilter(event.target.value));
+    (value: string) => {
+      setFilter(parseDisputeFilter(value));
       resetView();
     },
     [resetView]
@@ -97,8 +97,8 @@ export function useReturns(initialTab?: DisputeTab) {
     []
   );
 
-  const selectOrder = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setDraft((current) => ({ ...current, orderId: event.target.value }));
+  const selectOrder = useCallback((value: string) => {
+    setDraft((current) => ({ ...current, orderId: value }));
     setCreateError(null);
   }, []);
 

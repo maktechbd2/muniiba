@@ -34,7 +34,7 @@ export function usePromoForm(promoId?: string) {
 
   const changeField = useCallback(
     (field: keyof PromoDraft) =>
-      (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      (event: ChangeEvent<HTMLInputElement>) => {
         const value =
           event.target instanceof HTMLInputElement &&
           event.target.type === "checkbox"
@@ -51,8 +51,15 @@ export function usePromoForm(promoId?: string) {
     setError(null);
   }, []);
 
-  const addListing = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    const listing = event.target.value;
+  const setFieldValue = useCallback(
+    (field: keyof PromoDraft, value: string) => {
+      setDraft((state) => ({ ...state, [field]: value }));
+      setError(null);
+    },
+    []
+  );
+
+  const addListing = useCallback((listing: string) => {
     if (!listing) {
       return;
     }
@@ -61,7 +68,6 @@ export function usePromoForm(promoId?: string) {
         ? state
         : { ...state, listings: [...state.listings, listing] }
     );
-    event.target.value = "";
   }, []);
 
   const removeListing = useCallback((listing: string) => {
@@ -105,6 +111,7 @@ export function usePromoForm(promoId?: string) {
     error,
     heading: promoId ? PROMO_COPY.EDIT_HEADING : PROMO_COPY.CREATE_HEADING,
     changeField,
+    setFieldValue,
     setDiscountType,
     addListing,
     removeListing,

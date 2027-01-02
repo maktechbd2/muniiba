@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { ReturnsPage } from "../components/ReturnsPage";
 import { useReturnsStore } from "../returns-store";
 import {
@@ -35,9 +36,7 @@ describe("ReturnsPage", () => {
 
   it("filters disputes by status", () => {
     render(<ReturnsPage />);
-    fireEvent.change(screen.getByLabelText("Sort by status"), {
-      target: { value: "pending" },
-    });
+    chooseSelectOption("Sort by status", "Pending");
     expect(screen.getByText("DIS-001")).toBeInTheDocument();
     expect(screen.queryByText("DIS-002")).not.toBeInTheDocument();
     expect(screen.getByText("Showing 1 to 2 of 2 results")).toBeInTheDocument();
@@ -132,9 +131,7 @@ describe("ReturnsPage", () => {
   it("creates a new dispute from the dialog", () => {
     render(<ReturnsPage />);
     fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
-    fireEvent.change(screen.getByLabelText("Select Order"), {
-      target: { value: "ORD-001" },
-    });
+    chooseSelectOption("Select Order", "ORD-001");
     fireEvent.change(screen.getByLabelText("Issue Type"), {
       target: { value: "Wrong size delivered" },
     });

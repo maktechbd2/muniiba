@@ -29,6 +29,11 @@ export function useListingForm(
     setErrors((current) => ({ ...current, [field]: undefined }));
   }, []);
 
+  const setFieldValue = useCallback((field: ListingFormField, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }, []);
+
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -42,5 +47,5 @@ export function useListingForm(
     [listing, values, onSave]
   );
 
-  return { values, errors, handleChange, handleSubmit };
+  return { values, errors, handleChange, setFieldValue, handleSubmit };
 }

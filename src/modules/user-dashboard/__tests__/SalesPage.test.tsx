@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { SalesDetailsPage } from "../components/SalesDetailsPage";
 import { SalesPage } from "../components/SalesPage";
 import { DEMO_SALES } from "../sales-data";
@@ -25,9 +26,7 @@ function getRow(reference: string) {
 }
 
 function filterBy(status: string) {
-  fireEvent.change(screen.getByLabelText("Filter orders by status"), {
-    target: { value: status },
-  });
+  chooseSelectOption("Filter orders by status", status);
 }
 
 beforeEach(() => useSalesStore.getState().reset());
@@ -48,7 +47,7 @@ describe("SalesPage", () => {
 
   it("filters by status", () => {
     render(<SalesPage />);
-    filterBy("cancelled");
+    filterBy("Cancelled");
     expect(screen.getByText("Showing 1 to 2 of 2 results")).toBeInTheDocument();
   });
 

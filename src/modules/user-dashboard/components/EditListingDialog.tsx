@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
 import { Dialog } from "radix-ui";
+import { Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import {
   DASHBOARD_ICON,
@@ -97,17 +98,25 @@ function TextField({
 }
 
 function SelectField({
-  children,
+  options,
   ...props
-}: FieldProps & { readonly children: ReactNode }) {
+}: FieldProps & {
+  readonly options: readonly { readonly value: string; readonly label: string }[];
+}) {
+  const control = buildControlProps(props);
+
   return (
     <FieldShell {...props}>
-      <select
-        {...buildControlProps(props)}
+      <Select
+        id={control.id}
+        name={control.name}
+        value={control.value}
+        options={options}
+        onValueChange={(value) => props.form.setFieldValue(props.field, value)}
+        aria-invalid={control["aria-invalid"]}
+        aria-describedby={control["aria-describedby"]}
         className={cn(FORM_INPUT_CLASSES, "cursor-pointer")}
-      >
-        {children}
-      </select>
+      />
     </FieldShell>
   );
 }
@@ -132,24 +141,20 @@ function ListingFields({
           form={form}
           field="category"
           label={LISTINGS_COPY.CATEGORY_LABEL}
-        >
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </SelectField>
+          options={categories.map((category) => ({
+            value: category,
+            label: category,
+          }))}
+        />
         <SelectField
           form={form}
           field="condition"
           label={LISTINGS_COPY.CONDITION_LABEL}
-        >
-          {LISTING_CONDITIONS.map((condition) => (
-            <option key={condition} value={condition}>
-              {LISTING_CONDITION_LABELS[condition]}
-            </option>
-          ))}
-        </SelectField>
+          options={LISTING_CONDITIONS.map((condition) => ({
+            value: condition,
+            label: LISTING_CONDITION_LABELS[condition],
+          }))}
+        />
       </FormRow>
       <FormRow>
         <TextField

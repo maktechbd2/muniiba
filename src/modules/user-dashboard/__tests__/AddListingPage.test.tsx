@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import {
   buildListingFromDraft,
   estimateEarnings,
@@ -32,7 +33,12 @@ function click(name: string) {
 }
 
 function fill(label: string, value: string) {
-  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  const field = screen.getByLabelText(label);
+  if (field.getAttribute("role") === "combobox") {
+    chooseSelectOption(label, label === "Condition" ? "Like New" : value);
+    return;
+  }
+  fireEvent.change(field, { target: { value } });
 }
 
 beforeEach(() => {

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { MyListingsPage } from "../components/MyListingsPage";
 import { DEMO_LISTINGS } from "../data";
 import { useListingsStore } from "../listings-store";
@@ -22,9 +23,7 @@ function openDialog(name: string, role: "dialog" | "alertdialog") {
 }
 
 function filterBy(category: string) {
-  fireEvent.change(screen.getByLabelText("Sort by:"), {
-    target: { value: category },
-  });
+  chooseSelectOption("Sort by:", category);
 }
 
 beforeEach(() => useListingsStore.getState().reset());

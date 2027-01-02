@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { PromoCodePage } from "../components/PromoCodePage";
 import { usePromoStore } from "../promo-store";
 import {
@@ -37,9 +38,11 @@ describe("PromoCodePage", () => {
     expect(
       screen.getByRole("link", { name: "Create Promo Code" })
     ).toHaveAttribute("href", "/account/promo-code/new");
-    expect(screen.getByLabelText("Filter by status")).toHaveValue("all");
-    expect(screen.getByLabelText("Filter by discount type")).toHaveValue(
-      "figma"
+    expect(screen.getByLabelText("Filter by status")).toHaveTextContent(
+      "All Status"
+    );
+    expect(screen.getByLabelText("Filter by discount type")).toHaveTextContent(
+      "Expired"
     );
     expect(screen.getAllByText("OLD2025").length).toBeGreaterThan(1);
     expect(screen.getAllByText("Ismail").length).toBeGreaterThan(1);
@@ -56,9 +59,7 @@ describe("PromoCodePage", () => {
 
   it("filters promo codes by status", () => {
     render(<PromoCodePage />);
-    fireEvent.change(screen.getByLabelText("Filter by status"), {
-      target: { value: "expired" },
-    });
+    chooseSelectOption("Filter by status", "Expired");
     expect(screen.getByText("Ismail")).toBeInTheDocument();
     expect(screen.queryByText("OLD2025")).not.toBeInTheDocument();
     expect(

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { BuyNowCheckoutPage } from "../components/BuyNowCheckoutPage";
 
 describe("BuyNowCheckoutPage integration", () => {
@@ -90,12 +91,8 @@ describe("BuyNowCheckoutPage integration", () => {
     fireEvent.change(screen.getByLabelText("Phone Number"), {
       target: { value: "+1 206 555 0199" },
     });
-    fireEvent.change(screen.getByLabelText("Region/State"), {
-      target: { value: "Washington" },
-    });
-    fireEvent.change(screen.getByLabelText("City"), {
-      target: { value: "Seattle" },
-    });
+    chooseSelectOption("Region/State", "Washington");
+    chooseSelectOption("City", "Seattle");
     fireEvent.change(screen.getByLabelText("Zip Code"), {
       target: { value: "98101" },
     });

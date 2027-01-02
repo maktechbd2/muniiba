@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ChangeEvent } from "react";
+import { useCallback, useState } from "react";
 import { DASHBOARD_RULES } from "../constants";
 import { SALES_RULES } from "../sales-constants";
 import { useSalesStore } from "../sales-store";
@@ -35,8 +35,7 @@ function useSalesView(orders: readonly SaleOrder[]) {
   }, []);
 
   const selectFilter = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) =>
-      showFilter(parseSalesFilter(event.target.value)),
+    (value: string) => showFilter(parseSalesFilter(value)),
     [showFilter]
   );
 

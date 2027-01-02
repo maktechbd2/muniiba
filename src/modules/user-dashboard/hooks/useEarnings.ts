@@ -37,8 +37,8 @@ function useEarningsView() {
   const selected =
     points[monthIndex] ?? points[getDefaultMonthIndex()] ?? points[0];
 
-  const selectPeriod = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setPeriod(parseEarningsPeriod(event.target.value));
+  const selectPeriod = useCallback((value: string) => {
+    setPeriod(parseEarningsPeriod(value));
   }, []);
 
   const goPrevious = useCallback(

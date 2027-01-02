@@ -1,8 +1,8 @@
 "use client";
 
-import type { ChangeEvent } from "react";
 import Link from "next/link";
 import { ChevronDown, Funnel, Plus } from "lucide-react";
+import { Select } from "@/shared/ui";
 import { DASHBOARD_ICON, DASHBOARD_ROUTES } from "../constants";
 import {
   PROMO_COPY,
@@ -20,8 +20,8 @@ import {
 interface PromoToolbarProps {
   readonly statusFilter: PromoStatusFilter;
   readonly typeFilter: PromoTypeFilter;
-  readonly onStatusChange: (event: ChangeEvent<HTMLSelectElement>) => void;
-  readonly onTypeChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onStatusChange: (value: string) => void;
+  readonly onTypeChange: (value: string) => void;
 }
 
 export function PromoCreateButton() {
@@ -49,45 +49,39 @@ export function PromoFilters({
         <Funnel
           aria-hidden
           strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+          className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2"
         />
-        <select
+        <Select
           id={PROMO_IDS.STATUS_FILTER}
           aria-label={PROMO_COPY.STATUS_FILTER_ARIA}
           value={statusFilter}
-          onChange={onStatusChange}
+          options={PROMO_STATUS_FILTERS}
+          onValueChange={onStatusChange}
           className={PROMO_STATUS_FILTER_CLASSES}
-        >
-          {PROMO_STATUS_FILTERS.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden
-          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
+          icon={
+            <ChevronDown
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="size-4 shrink-0"
+            />
+          }
         />
       </div>
       <div className="relative w-full sm:w-[149px]">
-        <select
+        <Select
           id={PROMO_IDS.TYPE_FILTER}
           aria-label={PROMO_COPY.TYPE_FILTER_ARIA}
           value={typeFilter}
-          onChange={onTypeChange}
+          options={PROMO_TYPE_FILTERS}
+          onValueChange={onTypeChange}
           className={PROMO_TYPE_FILTER_CLASSES}
-        >
-          {PROMO_TYPE_FILTERS.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden
-          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
+          icon={
+            <ChevronDown
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="size-4 shrink-0"
+            />
+          }
         />
       </div>
     </div>

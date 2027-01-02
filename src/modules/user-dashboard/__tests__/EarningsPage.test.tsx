@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { chooseSelectOption } from "@/shared/ui/choose-select-option";
 import { EarningsPage } from "../components/EarningsPage";
 import { useEarningsStore } from "../earnings-store";
 import {
@@ -64,9 +65,7 @@ describe("EarningsPage", () => {
 
   it("switches the chart year", () => {
     render(<EarningsPage />);
-    fireEvent.change(screen.getByLabelText("Chart period"), {
-      target: { value: "lastYear" },
-    });
+    chooseSelectOption("Chart period", "Last year");
     expect(
       screen.getByRole("button", { name: /^May 2025:/ })
     ).toBeInTheDocument();

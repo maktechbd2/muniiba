@@ -26,6 +26,11 @@ export function useListingDraft() {
     setErrors((current) => ({ ...current, [field]: undefined }));
   }, []);
 
+  const setFieldValue = useCallback((field: DraftTextField, value: string) => {
+    setDraft((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }, []);
+
   const setPhotos = useCallback(
     (photos: readonly ListingPhoto[], error: string | null = null) => {
       setDraft((current) => ({ ...current, photos }));
@@ -39,5 +44,13 @@ export function useListingDraft() {
     setErrors({});
   }, []);
 
-  return { draft, errors, setErrors, handleChange, setPhotos, resetDraft };
+  return {
+    draft,
+    errors,
+    setErrors,
+    handleChange,
+    setFieldValue,
+    setPhotos,
+    resetDraft,
+  };
 }

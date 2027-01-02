@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import { ADD_LISTING_RULES } from "../add-listing-constants";
 import { ATTRIBUTE_FIELDS } from "../add-listing-data";
@@ -25,28 +26,29 @@ function AttributeSelect({
   const props = buildDraftControlProps(control);
 
   return (
-    <div className="relative">
-      <select
-        {...props}
-        className={cn(
-          WIZARD_INPUT_CLASSES,
-          "cursor-pointer appearance-none pr-10 [&_option]:text-[#1e2621]",
-          !props.value && "text-[#6f776f]"
-        )}
-      >
-        <option value="">{placeholder}</option>
-        {options.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden
-        strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-        className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-black sm:right-[11px] sm:size-6"
-      />
-    </div>
+    <Select
+      id={props.id}
+      name={props.name}
+      value={props.value}
+      placeholder={placeholder}
+      options={options}
+      onValueChange={(value) => control.form.setFieldValue(control.field, value)}
+      aria-invalid={props["aria-invalid"]}
+      aria-describedby={props["aria-describedby"]}
+      aria-required={props["aria-required"]}
+      className={cn(
+        WIZARD_INPUT_CLASSES,
+        "cursor-pointer pr-10",
+        !props.value && "text-[#6f776f]"
+      )}
+      icon={
+        <ChevronDown
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="size-5 shrink-0 text-black sm:size-6"
+        />
+      }
+    />
   );
 }
 

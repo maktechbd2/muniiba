@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ChangeEvent } from "react";
+import { useCallback, useState } from "react";
 import { DASHBOARD_RULES, LISTINGS_RULES } from "../constants";
 import { useListingsStore } from "../listings-store";
 import {
@@ -37,13 +37,10 @@ export function useMyListings(initialListings: readonly Listing[]) {
   const { target: deleteTarget, close: closeDelete } = deleteDialog;
   const { close: closeEdit } = editDialog;
 
-  const selectCategory = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) => {
-      setCategory(event.target.value);
-      setAnnouncement("");
-    },
-    []
-  );
+  const selectCategory = useCallback((value: string) => {
+    setCategory(value);
+    setAnnouncement("");
+  }, []);
 
   const showAll = useCallback(() => {
     setCategory(LISTINGS_RULES.ALL_CATEGORIES);

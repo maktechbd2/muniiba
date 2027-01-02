@@ -1,7 +1,7 @@
 "use client";
 
-import type { ChangeEvent } from "react";
 import { ChevronDown, Plus } from "lucide-react";
+import { Select } from "@/shared/ui";
 import { DASHBOARD_ICON } from "../constants";
 import {
   RETURNS_COPY,
@@ -23,7 +23,7 @@ interface ReturnsToolbarProps {
   readonly tab: DisputeTab;
   readonly filter: DisputeFilter;
   readonly onTabChange: (tab: DisputeTab) => void;
-  readonly onFilterChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onFilterChange: (value: string) => void;
   readonly onCreate: () => void;
 }
 
@@ -70,26 +70,21 @@ export function ReturnsToolbar({
           >
             {RETURNS_COPY.SORT_BY}
           </label>
-          <div className="relative">
-            <select
-              id={RETURNS_IDS.FILTER}
-              aria-label={RETURNS_COPY.FILTER_ARIA}
-              value={filter}
-              onChange={onFilterChange}
-              className={RETURNS_FILTER_CLASSES}
-            >
-              {RETURNS_FILTERS.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden
-              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-              className="pointer-events-none absolute top-1/2 right-2 size-[21px] -translate-y-1/2"
-            />
-          </div>
+          <Select
+            id={RETURNS_IDS.FILTER}
+            aria-label={RETURNS_COPY.FILTER_ARIA}
+            value={filter}
+            options={RETURNS_FILTERS}
+            onValueChange={onFilterChange}
+            className={RETURNS_FILTER_CLASSES}
+            icon={
+              <ChevronDown
+                aria-hidden
+                strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                className="size-[21px] shrink-0"
+              />
+            }
+          />
         </div>
         {tab === "mine" ? (
           <button

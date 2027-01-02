@@ -1,10 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { FormField } from "@/shared/forms";
-import { Button } from "@/shared/ui";
+import { Button, Select } from "@/shared/ui";
 import { fromPaisa, toPaisa } from "@/shared/utils/money";
 import { slugify } from "../rules";
 import type { Category, Product, ProductUpsertInput } from "../types";
@@ -56,6 +56,7 @@ export function ProductForm({
     handleSubmit,
     setValue,
     getValues,
+    control,
     formState: { errors },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -73,6 +74,7 @@ export function ProductForm({
       description: initialProduct?.description ?? "",
     },
   });
+  const categorySlug = useWatch({ control, name: "categorySlug" });
 
   async function handleFormSubmit(values: ProductFormValues) {
     await onSubmit({
@@ -140,18 +142,20 @@ export function ProductForm({
           error={errors.categorySlug?.message}
         >
           {categories.length > 0 ? (
-            <select
+            <Select
               id="product-category"
-              className={inputClass}
-              {...register("categorySlug")}
-            >
-              <option value="">Select category</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.slug}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
+              name="categorySlug"
+              value={categorySlug}
+              placeholder="Select category"
+              options={categories.map((cat) => ({
+                value: cat.slug,
+                label: cat.name,
+              }))}
+              onValueChange={(value) =>
+                setValue("categorySlug", value, { shouldValidate: true })
+              }
+              className={`${inputClass} cursor-pointer`}
+            />
           ) : (
             <input
               id="product-category"

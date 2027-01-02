@@ -147,7 +147,8 @@ test.describe("User dashboard: My Orders", () => {
   test("filters and deletes listings", async ({ page }) => {
     await signInAsDemo(page);
     await openDashboardPath(page, "/account/listings");
-    await page.getByLabel("Sort by:").selectOption("Dresses");
+    await page.getByLabel("Sort by:").click();
+    await page.getByRole("option", { name: "Dresses" }).click();
     await expect(page.getByRole("article")).toHaveCount(3);
     await page.getByRole("button", { name: /^Delete / }).first().click();
     await page.getByRole("button", { name: "Delete Listing" }).click();
@@ -299,8 +300,10 @@ test.describe("User dashboard: My Orders", () => {
     await next.click();
     await page.getByText("Abayas", { exact: true }).click();
     await next.click();
-    await page.getByLabel("Size").selectOption("M");
-    await page.getByLabel("Condition").selectOption("likeNew");
+    await page.getByLabel("Size").click();
+    await page.getByRole("option", { name: "M" }).click();
+    await page.getByLabel("Condition").click();
+    await page.getByRole("option", { name: "Like New" }).click();
     await next.click();
     await page.getByLabel("Listing price (USD)").fill("250");
     await page.getByRole("button", { name: "Publish" }).click();

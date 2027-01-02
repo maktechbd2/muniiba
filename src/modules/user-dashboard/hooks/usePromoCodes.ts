@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type ChangeEvent } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { PROMO_COPY, PROMO_RULES } from "../promo-constants";
 import type {
   PromoCodeRecord,
@@ -37,12 +37,12 @@ export function usePromoCodes() {
     ? (codes.find((code) => code.id === details.id) ?? null)
     : null;
 
-  const selectStatus = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setStatusFilter(parsePromoStatusFilter(event.target.value));
+  const selectStatus = useCallback((value: string) => {
+    setStatusFilter(parsePromoStatusFilter(value));
   }, []);
 
-  const selectType = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setTypeFilter(parsePromoTypeFilter(event.target.value));
+  const selectType = useCallback((value: string) => {
+    setTypeFilter(parsePromoTypeFilter(value));
   }, []);
 
   const showAll = useCallback(() => {

@@ -1,4 +1,4 @@
-import type { ChangeEvent } from "react";
+import { Select } from "@/shared/ui";
 import { useChartScroll } from "../hooks/useChartScroll";
 import Image from "next/image";
 import { cn } from "@/shared/utils/cn";
@@ -93,7 +93,7 @@ interface RevenueChartProps {
   readonly selected: ChartMonth;
   readonly monthIndex: number;
   readonly peak: number;
-  readonly onPeriodChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onPeriodChange: (value: string) => void;
   readonly onMonthSelect: (index: number) => void;
 }
 
@@ -484,29 +484,26 @@ export function RevenueChart({
                 {EARNINGS_COPY.CHART_SUBTITLE}
               </p>
             </div>
-            <div className="relative shrink-0">
+            <div className="shrink-0">
               <label htmlFor={EARNINGS_IDS.PERIOD} className="sr-only">
                 {EARNINGS_COPY.PERIOD_LABEL}
               </label>
-              <select
+              <Select
                 id={EARNINGS_IDS.PERIOD}
                 value={period}
-                onChange={onPeriodChange}
+                options={PERIOD_OPTIONS}
+                onValueChange={onPeriodChange}
                 className={cn(EARNINGS_PERIOD_CLASSES, "w-[123px]")}
-              >
-                {PERIOD_OPTIONS.map(({ value, label }) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <Image
-                src={CHART_ASSETS.CARET}
-                alt=""
-                width={CHART_CARET_SIZE}
-                height={CHART_CARET_SIZE}
-                unoptimized
-                className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2"
+                icon={
+                  <Image
+                    src={CHART_ASSETS.CARET}
+                    alt=""
+                    width={CHART_CARET_SIZE}
+                    height={CHART_CARET_SIZE}
+                    unoptimized
+                    className="size-4 shrink-0"
+                  />
+                }
               />
             </div>
         </div>

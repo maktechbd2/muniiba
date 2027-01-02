@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
+import { Select, toSelectOptions } from "@/shared/ui";
 import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
 import { CHECKOUT_COPY, CHECKOUT_IDS } from "../constants";
 import { CHECKOUT_REGIONS } from "../data";
@@ -109,34 +110,29 @@ function BillingSelectField({
       >
         {label}
       </label>
-      <div className="relative w-full">
-        <select
-          id={id}
-          value={value}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          onChange={(event) => onChange(event.target.value)}
-          className={`h-[44px] w-full cursor-pointer appearance-none rounded-[2px] border bg-[#eff1ef] pl-[15px] pr-[40px] font-[family-name:var(--font-public-sans)] text-[14px] font-normal leading-[20px] transition-colors duration-150 focus:bg-white focus:outline-none ${
-            hasSelection ? "text-[#191c1f]" : "text-[#929fa5]"
-          } ${
-            error
-              ? "border-[#b42318] focus:border-[#b42318]"
-              : "border-[#e4e7e9] focus:border-[#5e7563]"
-          }`}
-        >
-          <option value="">{CHECKOUT_COPY.SELECT_PLACEHOLDER}</option>
-          {options.map((option) => (
-            <option key={option} value={option} className="text-[#191c1f]">
-              {option}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden="true"
-          strokeWidth={1.75}
-          className="pointer-events-none absolute right-[15px] top-1/2 size-[16px] -translate-y-1/2 text-[#929fa5]"
-        />
-      </div>
+      <Select
+        id={id}
+        value={value}
+        placeholder={CHECKOUT_COPY.SELECT_PLACEHOLDER}
+        options={toSelectOptions(options)}
+        onValueChange={onChange}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className={`h-[44px] w-full cursor-pointer rounded-[2px] border bg-[#eff1ef] pl-[15px] pr-[40px] font-[family-name:var(--font-public-sans)] text-[14px] font-normal leading-[20px] transition-colors duration-150 focus:bg-white focus:outline-none ${
+          hasSelection ? "text-[#191c1f]" : "text-[#929fa5]"
+        } ${
+          error
+            ? "border-[#b42318] focus:border-[#b42318]"
+            : "border-[#e4e7e9] focus:border-[#5e7563]"
+        }`}
+        icon={
+          <ChevronDown
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="size-[16px] shrink-0 text-[#929fa5]"
+          />
+        }
+      />
       {error && (
         <p
           id={errorId}

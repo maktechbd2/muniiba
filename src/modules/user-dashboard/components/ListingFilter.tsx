@@ -1,5 +1,5 @@
-import type { ChangeEvent } from "react";
 import { ChevronDown } from "lucide-react";
+import { Select } from "@/shared/ui";
 import { cn } from "@/shared/utils/cn";
 import {
   DASHBOARD_ICON,
@@ -12,7 +12,7 @@ import { INTER_CLASSES, LISTING_FILTER_CLASSES } from "../styles";
 interface ListingFilterProps {
   readonly category: string;
   readonly categories: readonly string[];
-  readonly onChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly onChange: (value: string) => void;
 }
 
 export function ListingFilter({
@@ -28,26 +28,27 @@ export function ListingFilter({
       >
         {LISTINGS_COPY.FILTER_LABEL}
       </label>
-      <div className="relative flex-1 sm:w-[190px] sm:flex-none">
-        <select
+      <div className="flex-1 sm:w-[190px] sm:flex-none">
+        <Select
           id={DASHBOARD_IDS.LISTINGS_FILTER}
           value={category}
-          onChange={onChange}
+          options={[
+            {
+              value: LISTINGS_RULES.ALL_CATEGORIES,
+              label: LISTINGS_COPY.ALL_CATEGORIES,
+            },
+            ...categories.map((option) => ({ value: option, label: option })),
+          ]}
+          placeholder={LISTINGS_COPY.ALL_CATEGORIES}
+          onValueChange={onChange}
           className={LISTING_FILTER_CLASSES}
-        >
-          <option value={LISTINGS_RULES.ALL_CATEGORIES}>
-            {LISTINGS_COPY.ALL_CATEGORIES}
-          </option>
-          {categories.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden
-          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
-          className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-[#898e99] sm:size-[18px]"
+          icon={
+            <ChevronDown
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="size-4 shrink-0 text-[#898e99] sm:size-[18px]"
+            />
+          }
         />
       </div>
     </div>
