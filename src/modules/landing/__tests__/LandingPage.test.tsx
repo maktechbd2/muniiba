@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useAuthStore } from "@/core/auth/auth-store";
 import { useCartStore } from "@/modules/cart/cart-store";
 import {
   ANNOUNCEMENT_COPY,
@@ -18,6 +19,7 @@ import { LandingPage } from "../components/LandingPage";
 describe("LandingPage integration", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    useAuthStore.getState().clearUser();
   });
 
   it("renders all 10 Figma sections with pixel-accurate copy and links", () => {
@@ -50,6 +52,31 @@ describe("LandingPage integration", () => {
     expect(
       screen.getByRole("link", { name: HEADER_COPY.LOGIN_CTA })
     ).toHaveAttribute("href", LANDING_ROUTES.LOGIN);
+  });
+
+  it("sends a logged-in shopper to the account dashboard and add listing", () => {
+    useAuthStore.getState().setUser({
+      userId: "demo-user",
+      email: "demo@labiso.com",
+      name: "Atik Adnan",
+      role: "CUSTOMER",
+    });
+    render(<LandingPage />);
+
+    expect(
+      screen.getByRole("link", { name: HEADER_COPY.ACCOUNT_CTA })
+    ).toHaveAttribute("href", LANDING_ROUTES.ACCOUNT);
+    expect(
+      screen.queryByRole("link", { name: HEADER_COPY.LOGIN_CTA })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: HEADER_COPY.SELL_CTA })
+    ).toHaveAttribute("href", LANDING_ROUTES.ADD_LISTING);
+    expect(
+      screen.getByRole("link", {
+        name: new RegExp(HEADER_COPY.WISHLIST_ARIA, "i"),
+      })
+    ).toHaveAttribute("href", LANDING_ROUTES.LIKES);
 
     // 3. Category Navigation Bar
     const categoryNav = screen.getByRole("navigation", {

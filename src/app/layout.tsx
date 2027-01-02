@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SessionHydrator } from "@/core/auth/SessionHydrator";
 import { siteConfig } from "@/core/config/site";
 import { QueryProvider } from "@/core/providers/query-provider";
 import "./globals.css";
@@ -33,7 +34,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <SessionHydrator />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );

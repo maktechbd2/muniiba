@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useAuthStore } from "@/core/auth/auth-store";
 import { LandingHeader } from "../components/LandingHeader";
 import { HEADER_COPY } from "../constants";
 
@@ -38,6 +39,7 @@ function renderWishlistLink(isWishlistActive?: boolean) {
 describe("LandingHeader wishlist heart", () => {
   beforeEach(() => {
     linkStatus.pending = false;
+    useAuthStore.getState().clearUser();
   });
 
   it("links to the public favourites page with an outlined heart and count by default", () => {
@@ -61,5 +63,16 @@ describe("LandingHeader wishlist heart", () => {
     expect(link).toHaveAttribute("aria-current", "page");
     expect(link.querySelector("svg")).toHaveClass(FILLED_CLASS);
     expect(link).toHaveTextContent("");
+  });
+
+  it("links a signed-in shopper to account likes", () => {
+    useAuthStore.getState().setUser({
+      userId: "demo-user",
+      email: "demo@labiso.com",
+      name: "Atik Adnan",
+      role: "CUSTOMER",
+    });
+
+    expect(renderWishlistLink()).toHaveAttribute("href", "/account/likes");
   });
 });

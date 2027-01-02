@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
+import { StorefrontSellLink } from "@/modules/landing/components/StorefrontSellLink";
 import { ABOUT_COPY, ABOUT_IDS } from "../constants";
 import { ABOUT_STATS } from "../data";
 import type { AboutStat } from "../types";
@@ -16,17 +15,14 @@ function StatItem({ value, label }: AboutStat) {
 
 function CreateStoreLink() {
   return (
-    <Link
-      href={LANDING_ROUTES.SELL}
-      className="group flex h-[48px] w-full cursor-pointer items-center justify-between rounded-[30px] bg-[#5e7563] px-[24px] text-[16px] font-medium transition-colors duration-200 hover:bg-[#4e6353] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
+    <StorefrontSellLink className="group flex h-[48px] w-full cursor-pointer items-center justify-between rounded-[30px] bg-[#5e7563] px-[24px] text-[16px] font-medium transition-colors duration-200 hover:bg-[#4e6353] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
       {ABOUT_COPY.CREATE_STORE_CTA}
       <ArrowRight
         aria-hidden="true"
         strokeWidth={1.5}
         className="size-[20px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-[24px]"
       />
-    </Link>
+    </StorefrontSellLink>
   );
 }
 

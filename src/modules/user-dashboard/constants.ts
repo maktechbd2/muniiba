@@ -310,11 +310,11 @@ export const LISTINGS_SEO = {
 export const LISTING_CONDITION_LABELS: Readonly<
   Record<ListingCondition, string>
 > = {
-  brandNew: "Brand New",
+  brandNew: "New with Tags",
   likeNew: "Like New",
-  usedExcellent: "Used-Excellent",
-  usedGood: "Used-Good",
-  usedFair: "Used-Fair",
+  usedExcellent: "Like New",
+  usedGood: "Good",
+  usedFair: "Fair",
 };
 
 export const LISTINGS_RULES = {
@@ -339,6 +339,7 @@ export const LISTINGS_COPY = {
   ALL_CATEGORIES: "All Categories",
   EDIT_CTA: "Edit",
   DELETE_CTA: "Delete",
+  VIEW_SHOP_CTA: "View in shop",
   ORIGINAL_PRICE: "Original price",
   LISTING: "listing",
   LISTINGS: "listings",

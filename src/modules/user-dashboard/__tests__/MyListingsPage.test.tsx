@@ -35,7 +35,7 @@ describe("MyListingsPage", () => {
       screen.getByRole("heading", { level: 1, name: "My Listings" })
     ).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(FIGMA_LISTING_COUNT);
-    expect(screen.getByText("Brand New")).toBeInTheDocument();
+    expect(screen.getByText("New with Tags")).toBeInTheDocument();
     expect(screen.getAllByText("20% OFF")).toHaveLength(3);
   });
 

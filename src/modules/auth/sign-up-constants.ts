@@ -19,6 +19,7 @@ export const SIGN_UP_PATTERNS = {
 
 export const SIGN_UP_ROUTES = {
   AFTER_SIGN_UP: "/account",
+  AFTER_SELL_SIGN_UP: "/account/add-listing",
   LOGIN: "/login",
   TERMS: "/terms",
   PRIVACY: "/privacy",

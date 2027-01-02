@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight, Tag } from "lucide-react";
-import { ANNOUNCEMENT_COPY, LANDING_ROUTES } from "../constants";
+import { ANNOUNCEMENT_COPY } from "../constants";
+import { StorefrontSellLink } from "./StorefrontSellLink";
 
 export function AnnouncementBar() {
   return (
@@ -25,17 +25,14 @@ export function AnnouncementBar() {
           className="hidden h-[23px] w-px bg-[#93a396]/60 sm:inline-block"
         />
 
-        <Link
-          href={LANDING_ROUTES.SELL}
-          className="group inline-flex cursor-pointer items-center gap-[4px] font-[family-name:var(--font-manrope)] text-[13px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-90 sm:text-[14px]"
-        >
+        <StorefrontSellLink className="group inline-flex cursor-pointer items-center gap-[4px] font-[family-name:var(--font-manrope)] text-[13px] font-medium leading-[1.5] text-[#f3efe4] transition-opacity duration-200 hover:opacity-90 sm:text-[14px]">
           <span>{ANNOUNCEMENT_COPY.CTA}</span>
           <ArrowRight
             aria-hidden="true"
             strokeWidth={1.75}
             className="size-[16px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-[18px] md:size-[20px]"
           />
-        </Link>
+        </StorefrontSellLink>
       </div>
     </div>
   );

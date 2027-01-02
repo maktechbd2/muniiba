@@ -12,7 +12,6 @@ import {
 } from "@/modules/abayas/storefront-filter-options";
 import { LISTING_CONDITION_LABELS } from "./constants";
 import {
-  LISTING_CONDITIONS,
   type AttributeField,
   type CommissionTier,
   type DraftOption,
@@ -71,9 +70,18 @@ function selectField(
   };
 }
 
-const CONDITION_OPTIONS: readonly DraftOption[] = LISTING_CONDITIONS.map(
-  (value) => ({ value, label: LISTING_CONDITION_LABELS[value] })
-);
+const LISTING_CONDITION_OPTION_VALUES = [
+  "brandNew",
+  "likeNew",
+  "usedGood",
+  "usedFair",
+] as const;
+
+const CONDITION_OPTIONS: readonly DraftOption[] =
+  LISTING_CONDITION_OPTION_VALUES.map((value) => ({
+    value,
+    label: LISTING_CONDITION_LABELS[value],
+  }));
 
 export const ATTRIBUTE_FIELDS: readonly AttributeField[] = [
   {

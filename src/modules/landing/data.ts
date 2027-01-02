@@ -18,12 +18,15 @@ import type {
 export const NAV_CATEGORIES: readonly LandingNavCategory[] = [
   { id: "cat-abayas", label: "Abayas", slug: "abayas" },
   { id: "cat-dresses", label: "Dresses", slug: "dresses" },
+  { id: "cat-jilbabs", label: "Jilbabs", slug: "jilbabs" },
   { id: "cat-diracs", label: "Diracs", slug: "diracs" },
   { id: "cat-hijabs", label: "Hijabs", slug: "hijabs" },
   { id: "cat-tops", label: "Tops", slug: "tops" },
   { id: "cat-skirts", label: "Skirts", slug: "skirts" },
   { id: "cat-trousers", label: "Trousers", slug: "trousers" },
   { id: "cat-workwear", label: "Workwear", slug: "workwear" },
+  { id: "cat-activewear", label: "Activewear", slug: "activewear" },
+  { id: "cat-swimwear", label: "Swimwear", slug: "swimwear" },
   { id: "cat-occasion-wear", label: "Occasion wear", slug: "occasion-wear" },
   { id: "cat-outerwear", label: "Outerwear", slug: "outerwear" },
   { id: "cat-accessories", label: "Accessories", slug: "accessories" },
@@ -48,10 +51,7 @@ export const NAV_CATEGORY_LINKS: Readonly<Record<string, string>> =
     NAV_CATEGORIES.map(({ slug }) => [slug, getNavCategoryHref(slug)])
   );
 
-export const CATEGORY_PAGES: readonly LandingNavCategory[] = [
-  ...NAV_CATEGORIES,
-  ...EXTRA_CATEGORY_PAGES,
-];
+export const CATEGORY_PAGES: readonly LandingNavCategory[] = NAV_CATEGORIES;
 
 export function resolveCategoryPage(
   slug: string
@@ -302,9 +302,11 @@ export const DISCOVER_SELLERS: readonly LandingSellerCard[] = [
 
 export const FOOTER_SHOP_PRIMARY_LINKS: readonly LandingFooterLink[] = [
   { label: "Abayas", href: LANDING_ROUTES.ABAYAS },
+  { label: "Jilbabs", href: `${LANDING_ROUTES.CATEGORY_PREFIX}jilbabs` },
   { label: "Hijabs", href: `${LANDING_ROUTES.CATEGORY_PREFIX}hijabs` },
   { label: "Skirts", href: `${LANDING_ROUTES.CATEGORY_PREFIX}skirts` },
   { label: "Workwear", href: `${LANDING_ROUTES.CATEGORY_PREFIX}workwear` },
+  { label: "Activewear", href: `${LANDING_ROUTES.CATEGORY_PREFIX}activewear` },
   {
     label: "Accessories",
     href: `${LANDING_ROUTES.CATEGORY_PREFIX}accessories`,

@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useAuthStore } from "@/core/auth/auth-store";
 import { buildSocialAuthUrl, loginWithCredentials } from "../api";
+import { AUTH_ROUTES } from "../constants";
 import { useLoginForm } from "../hooks/useLoginForm";
 import type {
   LoginFormValues,
@@ -15,6 +16,13 @@ function navigateBrowserTo(path: string): void {
   window.location.assign(path);
 }
 
+function readNextQuery(): string | undefined {
+  if (typeof window === "undefined") {
+    return undefined;
+  }
+  return new URLSearchParams(window.location.search).get("next") ?? undefined;
+}
+
 export function LoginScreen({
   onSubmitCredentials,
   onSocialAuth,
@@ -22,6 +30,7 @@ export function LoginScreen({
   redirectAfterLogin,
 }: LoginScreenCallbacks = {}) {
   const setUser = useAuthStore((state) => state.setUser);
+  const [nextFromQuery] = useState(readNextQuery);
 
   const defaultSubmitCredentials = useCallback(
     async (values: LoginFormValues) => {
@@ -39,7 +48,8 @@ export function LoginScreen({
     onSubmitCredentials: onSubmitCredentials ?? defaultSubmitCredentials,
     onSocialAuth: onSocialAuth ?? defaultSocialAuth,
     onSuccessRedirect: onSuccessRedirect ?? navigateBrowserTo,
-    redirectAfterLogin,
+    redirectAfterLogin:
+      redirectAfterLogin ?? nextFromQuery ?? AUTH_ROUTES.AFTER_LOGIN,
   });
 
   return (

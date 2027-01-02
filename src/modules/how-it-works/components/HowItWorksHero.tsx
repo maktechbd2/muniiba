@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
 import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
@@ -12,6 +11,7 @@ import {
 } from "../constants";
 import { HERO_FIGURES } from "../data";
 import { ACCENT_TEXT_CLASSES, PAGE_CONTAINER_CLASSES } from "../styles";
+import { StorefrontSellLink } from "@/modules/landing/components/StorefrontSellLink";
 import { PrimaryLink } from "./PrimaryLink";
 
 function HeroHeading() {
@@ -44,13 +44,10 @@ function HeroActions() {
       >
         {HOW_IT_WORKS_COPY.EXPLORE_CTA}
       </PrimaryLink>
-      <Link
-        href={HOW_IT_WORKS_ROUTES.SELL}
-        className="inline-flex cursor-pointer items-center gap-[6px] rounded-[12px] bg-white px-[24px] py-[14px] text-[16px] font-medium leading-[1.5] whitespace-nowrap text-[#5e7563] transition-colors duration-200 hover:bg-[#eff1ef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e7563]"
-      >
+      <StorefrontSellLink className="inline-flex cursor-pointer items-center gap-[6px] rounded-[12px] bg-white px-[24px] py-[14px] text-[16px] font-medium leading-[1.5] whitespace-nowrap text-[#5e7563] transition-colors duration-200 hover:bg-[#eff1ef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e7563]">
         {HOW_IT_WORKS_COPY.SELLER_CTA}
         <ArrowRight aria-hidden="true" className="size-[14px] shrink-0" />
-      </Link>
+      </StorefrontSellLink>
     </div>
   );
 }

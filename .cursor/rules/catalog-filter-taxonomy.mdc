@@ -1,0 +1,36 @@
+---
+description: Client-provided storefront catalog filter groups and dropdown options
+globs: src/modules/abayas/**,src/modules/landing/**,src/modules/user-dashboard/add-listing*,src/modules/user-dashboard/components/DetailsStep.tsx
+alwaysApply: false
+---
+
+# Catalog filter taxonomy
+
+Use the client list as the source of truth. Shared options live in `src/modules/abayas/storefront-filter-options.ts`. Do not restore old Figma values such as Terracotta, Full sleeve, Nida, or Under $100.
+
+## Filters by category
+
+- Abayas, Dresses, Jilbabs, Diracs, Occasion Wear: Size, Condition, Price, Sleeve Length, Sheerness, Length, Fit, Occasion, Color, Brand, Fabric
+- Hijabs: Size, Condition, Price, Sheerness, Color, Brand, Fabric
+- Tops: Size, Condition, Price, Sleeve Length, Sheerness, Fit, Color, Brand, Fabric
+- Skirts: Size, Condition, Price, Length, Fit, Occasion, Color, Brand, Fabric
+- Trousers: Size, Condition, Price, Length, Fit, Color, Brand, Fabric
+- Workwear: Size, Condition, Price, Sleeve Length, Sheerness, Length, Fit, Color, Brand, Fabric
+- Activewear: Size, Condition, Price, Sleeve Length, Length, Fit, Color, Brand, Fabric
+- Swimwear: Size, Condition, Price, Sleeve Length, Fit, Color, Brand, Fabric
+- Outerwear: Size, Condition, Price, Sleeve Length, Length, Fit, Color, Brand, Fabric
+- Accessories: Condition, Price, Color, Brand, Fabric
+
+## Option lists
+
+- Size: One Size; US 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20; XXL; XL; L; M; S; XS
+- Condition: Fair; Good; Like New; New with Tags
+- Price: $200+; $100 – $200; $50 – $100; $25 – $50; Under $25; Minimum Price; Maximum Price
+- Sleeve Length: Long Sleeve; 3/4 Sleeve; Short Sleeve; Sleeveless
+- Sheerness: Sheer; Slightly Sheer; Lined; Opaque
+- Length: Floor Length; Ankle Length; Midi; Knee Length; Above Knee
+- Fit: Fitted; Relaxed; Loose
+- Occasion: Party; Nikah; Wedding; Eid; Work; Everyday
+- Color: Black; White; Cream; Beige; Brown; Grey; Navy; Blue; Green; Pink; Red; Purple; Yellow; Orange; Other
+- Brand: multiple select; names come from seller listings; searchable dropdown
+- Fabric: Other; Knit; Denim; Wool; Viscose; Polyester; Jersey; Crepe; Satin; Silk; Georgette; Chiffon; Linen; Cotton

@@ -1,8 +1,10 @@
 "use client";
 
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { Send, X } from "lucide-react";
 import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
+import { useStorefrontAccountLinks } from "@/modules/landing/hooks/useStorefrontAccountLinks";
 import {
   ABAYA_DETAILS_COPY,
   ABAYA_DETAILS_COUNTS,
@@ -28,6 +30,9 @@ export function SellerMessageModal({
   onSubmit,
   onClose,
 }: SellerMessageModalProps) {
+  const { isAuthenticated, messagesHref, loginForMessagesHref } =
+    useStorefrontAccountLinks();
+
   if (!isOpen) {
     return null;
   }
@@ -36,6 +41,8 @@ export function SellerMessageModal({
     event.preventDefault();
     onSubmit();
   };
+
+  const inboxHref = isAuthenticated ? messagesHref : loginForMessagesHref;
 
   return (
     <div
@@ -72,13 +79,21 @@ export function SellerMessageModal({
             <p className="font-[family-name:var(--font-manrope)] text-[14px] font-medium text-[#27312a]">
               {ABAYA_DETAILS_COPY.MESSAGE_SENT_CONFIRMATION}
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="self-end cursor-pointer rounded-[8px] bg-[#2f3d33] px-4 py-2 font-[family-name:var(--font-manrope)] text-[14px] font-medium text-white transition-colors hover:bg-[#3e5043]"
-            >
-              {ABAYA_DETAILS_COPY.MESSAGE_CLOSE_ARIA}
-            </button>
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Link
+                href={inboxHref}
+                className="cursor-pointer rounded-[8px] border border-[#5e7563] bg-white px-4 py-2 font-[family-name:var(--font-manrope)] text-[14px] font-medium text-[#27312a] transition-colors hover:bg-[#e1e7e2]"
+              >
+                {ABAYA_DETAILS_COPY.MESSAGE_INBOX_CTA}
+              </Link>
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-[8px] bg-[#2f3d33] px-4 py-2 font-[family-name:var(--font-manrope)] text-[14px] font-medium text-white transition-colors hover:bg-[#3e5043]"
+              >
+                {ABAYA_DETAILS_COPY.MESSAGE_CLOSE_ARIA}
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">

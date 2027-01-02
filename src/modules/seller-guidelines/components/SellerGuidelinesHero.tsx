@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { cn } from "@/shared/utils/cn";
-import { LANDING_ROUTES } from "@/modules/landing/constants";
+import { StorefrontSellLink } from "@/modules/landing/components/StorefrontSellLink";
 import { SELLER_GUIDELINES_COPY, SELLER_GUIDELINES_IDS } from "../constants";
 import {
   BODY_CLASSES,
@@ -42,15 +41,14 @@ function HeroHeading() {
 
 function HeroAction() {
   return (
-    <Link
-      href={LANDING_ROUTES.SELL}
+    <StorefrontSellLink
       className={cn(
         "inline-flex cursor-pointer items-center justify-center self-start rounded-[2px] bg-[#5e7563] px-[28px] py-[12px] text-center text-[16px] font-medium leading-[1.5] whitespace-nowrap text-white shadow-[0_1px_1px_#0000000d] transition-colors duration-200 hover:bg-[#4e6353]",
         FOCUS_RING_CLASSES
       )}
     >
       {SELLER_GUIDELINES_COPY.HERO_CTA}
-    </Link>
+    </StorefrontSellLink>
   );
 }
 

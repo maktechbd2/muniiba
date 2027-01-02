@@ -4,6 +4,7 @@ export const ABAYA_DETAILS_ROUTES = {
   SELLERS: "/sellers",
   SHOP_PREVIEW: "/shop-preview",
   CHECKOUT: "/checkout",
+  MESSAGES: "/account/messages",
 } as const;
 
 export const ABAYA_DETAILS_ASSETS = {
@@ -112,6 +113,7 @@ export const ABAYA_DETAILS_COPY = {
     "Hi Amina, could you confirm the sleeve and shoulder measurements?",
   MESSAGE_SEND_CTA: "Send Message",
   MESSAGE_CLOSE_ARIA: "Close message dialog",
+  MESSAGE_INBOX_CTA: "View messages",
   MESSAGE_SENT_CONFIRMATION:
     "Your message has been sent to Amina Atelier. Expect a reply within 24 hours.",
   MESSAGE_MIN_ERROR: "Please write at least 5 characters for the seller.",

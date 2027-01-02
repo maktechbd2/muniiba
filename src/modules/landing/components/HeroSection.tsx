@@ -12,6 +12,7 @@ import type {
   LandingHeroHighlight,
   LandingHeroHighlightIconKey,
 } from "../types";
+import { StorefrontSellLink } from "./StorefrontSellLink";
 
 export interface HeroSectionProps {
   readonly highlights: readonly LandingHeroHighlight[];
@@ -109,12 +110,9 @@ export function HeroSection({ highlights }: HeroSectionProps) {
             >
               {HERO_COPY.PRIMARY_CTA}
             </Link>
-            <Link
-              href={LANDING_ROUTES.SELL}
-              className="inline-flex h-[46px] items-center justify-center rounded-[8px] border border-[#5e7563] bg-[#eff1ef] px-[20px] py-[10px] font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#27312a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1e7e2] sm:text-[16px]"
-            >
+            <StorefrontSellLink className="inline-flex h-[46px] items-center justify-center rounded-[8px] border border-[#5e7563] bg-[#eff1ef] px-[20px] py-[10px] font-[family-name:var(--font-manrope)] text-[15px] font-medium leading-[1.5] text-[#27312a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1e7e2] sm:text-[16px]">
               {HERO_COPY.SECONDARY_CTA}
-            </Link>
+            </StorefrontSellLink>
           </div>
 
           <div className="w-full pt-2">

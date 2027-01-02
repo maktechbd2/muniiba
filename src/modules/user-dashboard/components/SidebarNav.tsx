@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { SHELL_COPY } from "../constants";
 import { SIDEBAR_NAV_ITEMS } from "../data";
 import {
+  NAV_HEADING_CLASSES,
   NAV_ICON_CLASSES,
   NAV_ITEM_ACTIVE_CLASSES,
   NAV_ITEM_IDLE_CLASSES,
@@ -70,9 +71,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
       aria-label={SHELL_COPY.NAV_HEADING}
       className="flex min-h-0 flex-1 flex-col gap-[clamp(4px,1.1dvh,11px)]"
     >
-      <p className="shrink-0 pr-[18px] pl-[10px] text-[clamp(13px,2.2dvh,16px)] leading-[1.5] text-[#bababa]">
-        {SHELL_COPY.NAV_HEADING}
-      </p>
+      <p className={NAV_HEADING_CLASSES}>{SHELL_COPY.NAV_HEADING}</p>
       <Suspense
         fallback={<NavList pathname={null} onNavigate={onNavigate} />}
       >

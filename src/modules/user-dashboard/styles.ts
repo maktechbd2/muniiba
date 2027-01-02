@@ -22,6 +22,9 @@ export const ENTER_ANIMATION_CLASSES =
 
 export const NAV_ICON_CLASSES = "size-[clamp(16px,2.6dvh,20px)] shrink-0";
 
+export const NAV_HEADING_CLASSES =
+  "shrink-0 pr-[18px] pl-[10px] text-[clamp(13px,1.8dvh,14px)] font-normal leading-[1.45] text-[#bababa]";
+
 export const NAV_ITEM_BASE_CLASSES = `${INTER_CLASSES} ${SIDEBAR_FOCUS_CLASSES} flex h-full w-full cursor-pointer items-center text-[clamp(13px,2.2dvh,16px)] font-medium leading-none whitespace-nowrap transition-colors duration-200`;
 
 export const NAV_ITEM_ACTIVE_CLASSES = `${NAV_ITEM_BASE_CLASSES} gap-[10px] rounded-[8px] border-l-4 border-[#93a396] bg-[#5a705f] pr-2 pl-3 text-[#f3efe4]`;

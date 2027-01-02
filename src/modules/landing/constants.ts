@@ -4,6 +4,10 @@ export const LANDING_ROUTES = {
   SELL: "/register?intent=sell",
   REGISTER: "/register",
   LOGIN: "/login",
+  ACCOUNT: "/account",
+  ADD_LISTING: "/account/add-listing",
+  LIKES: "/account/likes",
+  MESSAGES: "/account/messages",
   WISHLIST: "/favourites",
   CART: "/cart",
   STORY: "/products?collection=story",
@@ -66,7 +70,7 @@ export const LANDING_CURRENCY = {
 } as const;
 
 export const LANDING_COUNTS = {
-  NAV_CATEGORIES: 11,
+  NAV_CATEGORIES: 14,
   HERO_HIGHLIGHTS: 3,
   PRODUCTS_PER_ROW: 5,
   PRODUCT_ROWS_PER_SECTION: 3,
@@ -145,6 +149,7 @@ export const HEADER_COPY = {
   SELL_CTA: "Sell",
   REGISTER_CTA: "Register",
   LOGIN_CTA: "Log in",
+  ACCOUNT_CTA: "Account",
   CATEGORY_NAV_ARIA: "Product categories",
   MOBILE_MENU_OPEN_ARIA: "Open navigation menu",
   MOBILE_MENU_CLOSE_ARIA: "Close navigation menu",

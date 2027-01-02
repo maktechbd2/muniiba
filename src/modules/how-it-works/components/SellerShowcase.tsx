@@ -1,12 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FRAUNCES_VARIATION_STYLE } from "@/modules/landing/constants";
+import { StorefrontSellLink } from "@/modules/landing/components/StorefrontSellLink";
 import {
   HOW_IT_WORKS_ASSETS,
   HOW_IT_WORKS_COPY,
   HOW_IT_WORKS_IMAGE_SIZES,
-  HOW_IT_WORKS_ROUTES,
 } from "../constants";
 
 /** The gradient is darker than Figma so the caption passes AA over the pale robe. */
@@ -53,13 +52,10 @@ function FoundingSellersCard() {
       <p className="max-w-[500px] text-[16px] leading-[22px] text-[#434844]">
         {HOW_IT_WORKS_COPY.FOUNDING_BODY}
       </p>
-      <Link
-        href={HOW_IT_WORKS_ROUTES.SELL}
-        className="inline-flex cursor-pointer items-center gap-[4px] rounded-[4px] text-[16px] font-semibold leading-[25px] text-[#5e7563] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e7563]"
-      >
+      <StorefrontSellLink className="inline-flex cursor-pointer items-center gap-[4px] rounded-[4px] text-[16px] font-semibold leading-[25px] text-[#5e7563] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e7563]">
         {HOW_IT_WORKS_COPY.FOUNDING_CTA}
         <ArrowRight aria-hidden="true" className="size-[14px] shrink-0" />
-      </Link>
+      </StorefrontSellLink>
     </div>
   );
 }

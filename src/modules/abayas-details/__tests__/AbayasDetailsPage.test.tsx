@@ -138,5 +138,10 @@ describe("AbayasDetailsPage integration", () => {
     expect(
       within(dialog).getByText(ABAYA_DETAILS_COPY.MESSAGE_SENT_CONFIRMATION)
     ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("link", {
+        name: ABAYA_DETAILS_COPY.MESSAGE_INBOX_CTA,
+      })
+    ).toHaveAttribute("href", "/login?next=%2Faccount%2Fmessages");
   });
 });

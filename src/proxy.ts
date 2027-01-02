@@ -30,6 +30,7 @@ export function proxy(request: NextRequest) {
 
   const isAccountRoute = pathname.startsWith("/account");
   const isAdminRoute = pathname.startsWith("/dashboard");
+  const isFavouritesRoute = pathname === "/favourites";
 
   if (isAccountRoute || isAdminRoute) {
     const token = request.cookies.get(env.SESSION_COOKIE_NAME)?.value;
@@ -48,6 +49,18 @@ export function proxy(request: NextRequest) {
     if (isAdminRoute && !canAccessAdminPath(session.role, pathname)) {
       return applySecurityHeaders(
         NextResponse.redirect(new URL("/", request.url)),
+        pathname,
+        isProd
+      );
+    }
+  }
+
+  if (isFavouritesRoute) {
+    const token = request.cookies.get(env.SESSION_COOKIE_NAME)?.value;
+    const session = token ? verifySessionToken(token) : null;
+    if (session) {
+      return applySecurityHeaders(
+        NextResponse.redirect(new URL("/account/likes", request.url)),
         pathname,
         isProd
       );

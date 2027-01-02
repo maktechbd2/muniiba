@@ -296,7 +296,7 @@ const DEMO_SHARED_LISTINGS: readonly DemoListing[] = [
     title: "Hijab For Girl",
     sizes: DEMO_ALL_SIZES,
     category: "Hijabs",
-    condition: "usedExcellent",
+    condition: "likeNew",
     priceMinor: 15000,
     compareAtMinor: 25000,
     imageSrc: DASHBOARD_ASSETS.LISTING_HIJAB,

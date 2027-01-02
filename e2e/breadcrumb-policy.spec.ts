@@ -29,6 +29,7 @@ const PAGES_WITH_BREADCRUMB = [
   "/categories/dresses",
   "/categories/jilbabs",
   "/categories/activewear",
+  "/categories/swimwear",
   "/shop-preview",
   "/sellers",
 ] as const;

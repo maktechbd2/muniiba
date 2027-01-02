@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/shared/utils/cn";
 import {
+  DASHBOARD_ROUTES,
   DASHBOARD_SIZES,
   LISTING_CONDITION_LABELS,
   LISTINGS_COPY,
@@ -171,6 +173,13 @@ export function ListingCard({
         <ListingInfo listing={listing} />
       </div>
       <ListingPrice listing={listing} />
+      <Link
+        href={DASHBOARD_ROUTES.SHOP}
+        aria-label={`${LISTINGS_COPY.VIEW_SHOP_CTA} ${listing.title}`}
+        className="cursor-pointer font-[family-name:var(--font-manrope)] text-[14px] font-medium text-[#5e7563] underline-offset-4 hover:underline"
+      >
+        {LISTINGS_COPY.VIEW_SHOP_CTA}
+      </Link>
       <ListingButtons listing={listing} {...actions} />
     </article>
   );
