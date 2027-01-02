@@ -170,6 +170,39 @@ test.describe("User dashboard: My Orders", () => {
     ).toBeVisible();
   });
 
+  test("keeps returns toolbar controls the same height", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signInAsDemo(page);
+    await openDashboardPath(page, "/account/returns");
+
+    const filter = page.getByLabel("Sort by status");
+    const create = page.getByRole("button", { name: "New Dispute" });
+    const filterBox = await filter.boundingBox();
+    const createBox = await create.boundingBox();
+
+    expect(filterBox).not.toBeNull();
+    expect(createBox).not.toBeNull();
+    expect(Math.round(filterBox!.height)).toBe(Math.round(createBox!.height));
+  });
+
+  test("keeps dispute dialog actions on one line at Mobile S", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await signInAsDemo(page);
+    await openDashboardPath(page, "/account/returns");
+    await page.getByRole("button", { name: "New Dispute" }).click();
+
+    const submit = page.getByRole("button", { name: "Submit Dispute" });
+    await expect(submit).toBeVisible();
+    const submitBox = await submit.boundingBox();
+    expect(submitBox).not.toBeNull();
+    expect(submitBox!.height).toBeLessThan(48);
+    expect(
+      await submit.evaluate((node) => node.scrollWidth <= node.clientWidth)
+    ).toBe(true);
+  });
+
   test("shows disputes and opens the action menu", async ({ page }) => {
     await signInAsDemo(page);
     await openDashboardPath(page, "/account/returns");

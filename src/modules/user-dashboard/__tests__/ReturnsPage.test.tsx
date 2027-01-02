@@ -83,6 +83,15 @@ describe("ReturnsPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps the status filter and New Dispute button the same height", () => {
+    render(<ReturnsPage />);
+    const filter = screen.getByLabelText("Sort by status");
+    const create = screen.getByRole("button", { name: "New Dispute" });
+
+    expect(filter.className).toContain("h-11");
+    expect(create.className).toContain("h-11");
+  });
+
   it("opens the Figma raise dispute dialog", () => {
     render(<ReturnsPage />);
     fireEvent.click(screen.getByRole("button", { name: "New Dispute" }));
@@ -106,6 +115,16 @@ describe("ReturnsPage", () => {
     expect(
       screen.getByRole("button", { name: "Submit Dispute" })
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" }).className).toContain(
+      "whitespace-nowrap"
+    );
+    expect(
+      screen.getByRole("button", { name: "Submit Dispute" }).className
+    ).toContain("whitespace-nowrap");
+    expect(
+      screen.getByRole("button", { name: "Submit Dispute" }).parentElement
+        ?.className
+    ).toContain("flex-col");
     expect(screen.getByLabelText("Select Order")).not.toHaveFocus();
     expect(screen.getByText("PNG, JPG, MP4 up to 10MB")).toBeInTheDocument();
   });

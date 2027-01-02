@@ -22,9 +22,11 @@ export const RETURNS_MY_TAB_RADIUS_CLASSES = "rounded-[4px]";
 
 export const RETURNS_CUSTOMER_TAB_RADIUS_CLASSES = "rounded-[8px]";
 
-export const RETURNS_FILTER_CLASSES = `${PLEX_CLASSES} ${FOCUS_RING_CLASSES} h-[35px] cursor-pointer appearance-none rounded-[8px] border border-[#e5e7eb] bg-white py-[7px] pr-9 pl-[13px] text-[14px] leading-5 text-[#1b1d0e]`;
+export const RETURNS_TOOLBAR_CONTROL_HEIGHT_CLASSES = "h-11";
 
-export const RETURNS_NEW_BUTTON_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1 rounded-[8px] bg-[#5e7563] px-5 text-[14px] font-medium text-white transition duration-200 hover:bg-[#546858] motion-safe:active:scale-[0.97] sm:w-[154px]`;
+export const RETURNS_FILTER_CLASSES = `${PLEX_CLASSES} ${FOCUS_RING_CLASSES} ${RETURNS_TOOLBAR_CONTROL_HEIGHT_CLASSES} cursor-pointer appearance-none rounded-[8px] border border-[#e5e7eb] bg-white py-0 pr-9 pl-[13px] text-[14px] leading-5 text-[#1b1d0e]`;
+
+export const RETURNS_NEW_BUTTON_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} ${RETURNS_TOOLBAR_CONTROL_HEIGHT_CLASSES} inline-flex w-full cursor-pointer items-center justify-center gap-1 rounded-[8px] bg-[#5e7563] px-5 text-[14px] font-medium text-white transition duration-200 hover:bg-[#546858] motion-safe:active:scale-[0.97] sm:w-[154px]`;
 
 export const RETURNS_CARD_CLASSES = `${ENTER_ANIMATION_CLASSES} overflow-hidden rounded-[16px] border border-[#f3f4f6] bg-white shadow-[0px_1px_2px_0px_#0000000d]`;
 
@@ -65,9 +67,12 @@ export const RETURNS_CREATE_FIELD_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLA
 
 export const RETURNS_CREATE_TEXTAREA_CLASSES = `${MANROPE_CLASSES} ${FOCUS_RING_CLASSES} h-[108px] w-full resize-none rounded-[8px] border border-[#2d3036] bg-white px-[13px] py-[14px] text-[16px] leading-[normal] font-medium text-[#2d3036] placeholder:text-[#9ca1aa]`;
 
-export const RETURNS_CREATE_CANCEL_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] cursor-pointer items-center justify-center rounded-[8px] border border-[#2d3036] px-4 text-[16px] leading-[normal] tracking-[0.012em] text-[#2d3036] uppercase`;
+export const RETURNS_CREATE_ACTIONS_CLASSES =
+  "flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center";
 
-export const RETURNS_CREATE_SUBMIT_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] cursor-pointer items-center justify-center rounded-[8px] bg-[#5e7563] px-4 text-[16px] leading-[normal] tracking-[0.012em] text-white uppercase`;
+export const RETURNS_CREATE_CANCEL_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] border border-[#2d3036] px-4 text-[14px] leading-[normal] tracking-[0.012em] text-[#2d3036] uppercase sm:w-auto sm:text-[16px]`;
+
+export const RETURNS_CREATE_SUBMIT_CLASSES = `${PUBLIC_SANS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[35px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] bg-[#5e7563] px-4 text-[14px] leading-[normal] tracking-[0.012em] text-white uppercase sm:w-auto sm:text-[16px]`;
 
 export const RETURNS_DETAILS_CARD_CLASSES =
   "rounded-[12px] border border-[#bbbec5] bg-white";

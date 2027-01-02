@@ -16,6 +16,7 @@ import {
 } from "../returns-constants";
 import {
   MANROPE_CLASSES,
+  RETURNS_CREATE_ACTIONS_CLASSES,
   RETURNS_CREATE_CANCEL_CLASSES,
   RETURNS_CREATE_FIELD_CLASSES,
   RETURNS_CREATE_LABEL_CLASSES,
@@ -246,7 +247,7 @@ export function NewDisputeDialog({
                   {error}
                 </p>
               ) : null}
-              <div className="flex items-center gap-3">
+              <div className={RETURNS_CREATE_ACTIONS_CLASSES}>
                 <Dialog.Close type="button" className={RETURNS_CREATE_CANCEL_CLASSES}>
                   {RETURNS_COPY.CANCEL}
                 </Dialog.Close>
