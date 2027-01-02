@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ProfilePage } from "../components/ProfilePage";
 import { DEMO_PROFILE_FORM, DEMO_PROFILE_PREVIEW } from "../profile-data";
@@ -52,8 +52,9 @@ describe("ProfilePage", () => {
     expect(
       screen.getByRole("heading", { name: "Nadia Karim" })
     ).toBeInTheDocument();
-    expect(screen.getByText("Dhaka")).toBeInTheDocument();
-    expect(screen.getByText("Handmade modest wear.")).toBeInTheDocument();
+    const preview = screen.getByRole("article");
+    expect(within(preview).getByText("Dhaka")).toBeInTheDocument();
+    expect(within(preview).getByText("Handmade modest wear.")).toBeInTheDocument();
     expect(screen.getAllByText("NK").length).toBeGreaterThan(0);
   });
 

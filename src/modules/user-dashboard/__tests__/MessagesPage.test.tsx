@@ -16,6 +16,10 @@ function conversationList() {
   return within(screen.getByRole("list", { name: "Conversations" }));
 }
 
+function conversationThread() {
+  return within(screen.getByRole("region", { name: "Conversation" }));
+}
+
 describe("MessagesPage", () => {
   it("shows the Figma inbox and the selected Marcus thread", () => {
     render(<MessagesPage />);
@@ -36,7 +40,7 @@ describe("MessagesPage", () => {
       screen.getByText("Research Scientist · BioTech GmbH")
     ).toBeInTheDocument();
     for (const message of MARCUS_THREAD) {
-      expect(screen.getByText(message.text)).toBeInTheDocument();
+      expect(conversationThread().getByText(message.text)).toBeInTheDocument();
     }
     expect(
       screen.getByPlaceholderText("Write a message...")
@@ -63,7 +67,7 @@ describe("MessagesPage", () => {
       screen.getByRole("heading", { name: "Isabelle Fontaine" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText("The reagents should arrive by Friday.")
+      conversationThread().getByText("The reagents should arrive by Friday.")
     ).toBeInTheDocument();
   });
 
@@ -88,7 +92,7 @@ describe("MessagesPage", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
     expect(
-      screen.getByText("Please send the method file.")
+      conversationThread().getByText("Please send the method file.")
     ).toBeInTheDocument();
     expect(
       conversationList().getByRole("button", { name: /Dr. Marcus Weber/ })

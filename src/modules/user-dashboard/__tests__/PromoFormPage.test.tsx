@@ -37,12 +37,19 @@ describe("PromoFormPage", () => {
     );
     expect(screen.getByLabelText("Discount Value")).toHaveValue("15");
     expect(screen.getByLabelText("Minimum Order Amount")).toHaveValue("20");
+    expect(screen.getByLabelText("Expiry Date")).toHaveValue("2025-12-31");
     expect(screen.getByLabelText("Usage Limit")).toHaveValue("100");
     expect(screen.getByLabelText("Applicable Category")).toHaveValue("iPhone");
     expect(screen.getByLabelText("Select listing")).toHaveDisplayValue("iPhone");
-    expect(screen.getByText("abayas for women")).toBeInTheDocument();
-    expect(screen.getByText("tops")).toBeInTheDocument();
-    expect(screen.queryByText("iPhone 16 plus")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Remove listing abayas for women" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Remove listing tops" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Remove listing iPhone 16 plus" })
+    ).not.toBeInTheDocument();
     expect(screen.getByText("12/31/2025")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save Changes" })).toBeInTheDocument();
   });

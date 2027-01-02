@@ -6,14 +6,13 @@ import {
   type DragEvent,
   type FormEvent,
 } from "react";
-import Image from "next/image";
+import { ChevronDown, CircleAlert, Upload } from "lucide-react";
 import { Dialog } from "radix-ui";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  RETURNS_ASSETS,
   RETURNS_COPY,
   RETURNS_EVIDENCE_ACCEPT,
   RETURNS_IDS,
-  RETURNS_SIZES,
 } from "../returns-constants";
 import {
   MANROPE_CLASSES,
@@ -97,12 +96,10 @@ export function NewDisputeDialog({
           <div className={`${RETURNS_DIALOG_SCROLL_CLASSES} gap-8`}>
             <header className="flex max-w-[379px] flex-col gap-3">
               <div className="flex items-center gap-[13px]">
-                <Image
-                  src={RETURNS_ASSETS.ERROR}
-                  alt=""
-                  width={RETURNS_SIZES.ERROR_PX}
-                  height={RETURNS_SIZES.ERROR_PX}
-                  unoptimized
+                <CircleAlert
+                  aria-hidden
+                  strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                  className="size-6"
                 />
                 <Dialog.Title
                   className={`${MANROPE_CLASSES} text-[20px] leading-[normal] font-medium text-[#0d1115]`}
@@ -141,13 +138,10 @@ export function NewDisputeDialog({
                       ))}
                     </select>
                     <span className="pointer-events-none absolute top-1/2 right-[13px] flex h-3 w-6 -translate-y-1/2 items-center justify-center">
-                      <Image
-                        src={RETURNS_ASSETS.ORDER_ARROW}
-                        alt=""
-                        width={RETURNS_SIZES.ORDER_ARROW_WIDTH_PX}
-                        height={RETURNS_SIZES.ORDER_ARROW_HEIGHT_PX}
-                        unoptimized
-                        className="rotate-90"
+                      <ChevronDown
+                        aria-hidden
+                        strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                        className="size-4"
                       />
                     </span>
                   </span>
@@ -209,12 +203,10 @@ export function NewDisputeDialog({
                     className={`flex h-[120px] w-full cursor-pointer flex-col items-center justify-center rounded-[8px] border border-[#2d3036] p-4 ${isDragging ? "bg-[#f7f7f4]" : "bg-white"}`}
                   >
                     <span className="flex w-[236px] flex-col items-center gap-1">
-                      <Image
-                        src={RETURNS_ASSETS.UPLOAD}
-                        alt=""
-                        width={RETURNS_SIZES.UPLOAD_PX}
-                        height={RETURNS_SIZES.UPLOAD_PX}
-                        unoptimized
+                      <Upload
+                        aria-hidden
+                        strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                        className="size-11"
                       />
                       <span className="flex w-full flex-col items-center gap-2">
                         <span

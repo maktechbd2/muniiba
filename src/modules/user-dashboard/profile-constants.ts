@@ -56,12 +56,3 @@ export const PROFILE_RULES = {
   EMAIL_PATTERN: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
 } as const;
 
-export const PROFILE_SIZES = {
-  SHIELD_PX: 24,
-  PIN_PX: 14,
-} as const;
-
-export const PROFILE_ASSETS = {
-  SHIELD: "/assets/user-dashboard/profile-shield.svg",
-  PIN: "/assets/user-dashboard/profile-pin.svg",
-} as const;

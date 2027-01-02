@@ -125,33 +125,6 @@ export const PROMO_RULES = {
   MIN_VALUE: 0,
 } as const;
 
-export const PROMO_SIZES = {
-  PLUS_PX: 20,
-  FILTER_PX: 16,
-  CHEVRON_PX: 16,
-  DOTS_PX: 24,
-  CLOSE_PX: 14,
-  TAG_PX: 16,
-  CHIP_CLOSE_PX: 16,
-  BACK_PX: 20,
-  CALENDAR_PX: 20,
-  SELECT_CHEVRON_PX: 24,
-} as const;
-
-export const PROMO_ASSETS = {
-  PLUS: "/assets/user-dashboard/promo-plus.svg",
-  FILTER: "/assets/user-dashboard/promo-filter.svg",
-  CHEVRON: "/assets/user-dashboard/promo-chevron.svg",
-  CHEVRON_ALT: "/assets/user-dashboard/promo-chevron-alt.svg",
-  DOTS: "/assets/user-dashboard/promo-dots.svg",
-  CLOSE: "/assets/user-dashboard/promo-close.svg",
-  TAG: "/assets/user-dashboard/promo-tag.svg",
-  CHIP_CLOSE: "/assets/user-dashboard/promo-chip-close.svg",
-  BACK: "/assets/user-dashboard/promo-back.svg",
-  CALENDAR: "/assets/user-dashboard/promo-calendar.svg",
-  SELECT_CHEVRON: "/assets/user-dashboard/promo-select-chevron.svg",
-} as const;
-
 export const PROMO_STATUS_FILTERS = [
   { value: "all", label: PROMO_COPY.ALL_STATUS },
   { value: "active", label: PROMO_STATUS_LABELS.active },

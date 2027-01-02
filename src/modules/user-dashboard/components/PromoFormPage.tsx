@@ -1,16 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DASHBOARD_ROUTES, DASHBOARD_RULES } from "../constants";
+import { ArrowLeft, Calendar, ChevronDown, X } from "lucide-react";
+import { DASHBOARD_ICON, DASHBOARD_ROUTES, DASHBOARD_RULES } from "../constants";
 import { usePromoForm } from "../hooks/usePromoForm";
 import {
-  PROMO_ASSETS,
   PROMO_COPY,
   PROMO_IDS,
   PROMO_RULES,
-  PROMO_SIZES,
 } from "../promo-constants";
 import {
   INTER_CLASSES,
@@ -46,12 +44,10 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
       className={`${ENTER_ANIMATION_CLASSES} @container flex flex-col gap-4`}
     >
       <Link href={DASHBOARD_ROUTES.PROMO} className={PROMO_BACK_LINK_CLASSES}>
-        <Image
-          src={PROMO_ASSETS.BACK}
-          alt=""
-          width={PROMO_SIZES.BACK_PX}
-          height={PROMO_SIZES.BACK_PX}
-          unoptimized
+        <ArrowLeft
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="size-5"
         />
         {PROMO_COPY.BACK}
       </Link>
@@ -113,10 +109,13 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                 </button>
               </div>
             </fieldset>
-            <label className="flex flex-col gap-2" htmlFor={PROMO_IDS.VALUE}>
-              <span className={PROMO_FORM_LABEL_CLASSES}>
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor={PROMO_IDS.VALUE}
+                className={PROMO_FORM_LABEL_CLASSES}
+              >
                 {PROMO_COPY.DISCOUNT_VALUE}
-              </span>
+              </label>
               <span className="relative block">
                 <input
                   id={PROMO_IDS.VALUE}
@@ -135,17 +134,18 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                   </span>
                 ) : null}
               </span>
-            </label>
+            </div>
             <div className="grid gap-6 lg:grid-cols-[minmax(0,513fr)_minmax(0,513fr)_minmax(0,486fr)]">
-              <label
-                className="flex flex-col gap-2"
-                htmlFor={PROMO_IDS.MIN_ORDER}
-              >
-                <span className={PROMO_FORM_LABEL_CLASSES}>
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor={PROMO_IDS.MIN_ORDER}
+                  className={PROMO_FORM_LABEL_CLASSES}
+                >
                   {PROMO_COPY.MIN_ORDER_AMOUNT}
-                </span>
+                </label>
                 <span className="relative block">
                   <span
+                    aria-hidden="true"
                     className={`${INTER_CLASSES} pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[16px] leading-6 text-[#1a1a1a]`}
                   >
                     $
@@ -158,20 +158,21 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                     className={`${PROMO_FORM_FIELD_CLASSES} pl-8`}
                   />
                 </span>
-              </label>
-              <label className="flex flex-col gap-2" htmlFor={PROMO_IDS.EXPIRY}>
-                <span className={PROMO_FORM_LABEL_CLASSES}>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor={PROMO_IDS.EXPIRY}
+                  className={PROMO_FORM_LABEL_CLASSES}
+                >
                   {PROMO_COPY.EXPIRY_DATE}
-                </span>
+                </label>
                 <span className="relative block rounded-[10px] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#5e7563]">
                   <span aria-hidden="true" className={PROMO_FORM_DATE_CLASSES}>
                     {formatPromoFormExpiry(state.draft.expiryDate)}
-                    <Image
-                      src={PROMO_ASSETS.CALENDAR}
-                      alt=""
-                      width={PROMO_SIZES.CALENDAR_PX}
-                      height={PROMO_SIZES.CALENDAR_PX}
-                      unoptimized
+                    <Calendar
+                      aria-hidden
+                      strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                      className="size-5"
                     />
                   </span>
                   <input
@@ -182,7 +183,7 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                     className="absolute inset-0 cursor-pointer opacity-0"
                   />
                 </span>
-              </label>
+              </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-3">
                   <label
@@ -234,13 +235,10 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                       </option>
                     ))}
                   </select>
-                  <Image
-                    src={PROMO_ASSETS.SELECT_CHEVRON}
-                    alt=""
-                    width={PROMO_SIZES.SELECT_CHEVRON_PX}
-                    height={PROMO_SIZES.SELECT_CHEVRON_PX}
-                    unoptimized
-                    className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
+                  <ChevronDown
+                    aria-hidden
+                    strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                    className="pointer-events-none absolute top-1/2 right-2 size-6 -translate-y-1/2"
                   />
                 </span>
               </label>
@@ -262,13 +260,10 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                       </option>
                     ))}
                   </select>
-                  <Image
-                    src={PROMO_ASSETS.SELECT_CHEVRON}
-                    alt=""
-                    width={PROMO_SIZES.SELECT_CHEVRON_PX}
-                    height={PROMO_SIZES.SELECT_CHEVRON_PX}
-                    unoptimized
-                    className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
+                  <ChevronDown
+                    aria-hidden
+                    strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                    className="pointer-events-none absolute top-1/2 right-2 size-6 -translate-y-1/2"
                   />
                 </span>
               </label>
@@ -285,12 +280,10 @@ export function PromoFormPage({ promoId }: { readonly promoId?: string }) {
                 onClick={() => state.removeListing(listing)}
                 className={`${FOCUS_RING_CLASSES} cursor-pointer`}
               >
-                <Image
-                  src={PROMO_ASSETS.CHIP_CLOSE}
-                  alt=""
-                  width={PROMO_SIZES.CHIP_CLOSE_PX}
-                  height={PROMO_SIZES.CHIP_CLOSE_PX}
-                  unoptimized
+                <X
+                  aria-hidden
+                  strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                  className="size-4"
                 />
               </button>
             </span>

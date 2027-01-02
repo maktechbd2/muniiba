@@ -1,13 +1,12 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import Image from "next/image";
+import { ChevronDown, Plus } from "lucide-react";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  RETURNS_ASSETS,
   RETURNS_COPY,
   RETURNS_FILTERS,
   RETURNS_IDS,
-  RETURNS_SIZES,
 } from "../returns-constants";
 import type { DisputeFilter, DisputeTab } from "../returns-data";
 import {
@@ -85,12 +84,9 @@ export function ReturnsToolbar({
                 </option>
               ))}
             </select>
-            <Image
-              src={RETURNS_ASSETS.CHEVRON}
-              alt=""
-              width={RETURNS_SIZES.CHEVRON_PX}
-              height={RETURNS_SIZES.CHEVRON_PX}
-              unoptimized
+            <ChevronDown
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
               className="pointer-events-none absolute top-1/2 right-2 size-[21px] -translate-y-1/2"
             />
           </div>
@@ -102,12 +98,9 @@ export function ReturnsToolbar({
             className={RETURNS_NEW_BUTTON_CLASSES}
           >
             {RETURNS_COPY.NEW_DISPUTE}
-            <Image
-              src={RETURNS_ASSETS.PLUS}
-              alt=""
-              width={RETURNS_SIZES.PLUS_PX}
-              height={RETURNS_SIZES.PLUS_PX}
-              unoptimized
+            <Plus
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
               className="size-6"
             />
           </button>

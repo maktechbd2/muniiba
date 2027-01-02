@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { MapPin } from "lucide-react";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  PROFILE_ASSETS,
   PROFILE_COPY,
   PROFILE_IDS,
-  PROFILE_SIZES,
 } from "../profile-constants";
 import type { ProfilePreviewValues } from "../profile-data";
 import {
@@ -73,12 +72,9 @@ export function ProfilePreview({ preview, onFollow }: ProfilePreviewProps) {
       <p
         className={`${INTER_CLASSES} flex items-center justify-center gap-1.5 text-[13px] leading-[16.9px] text-[#6d706b]`}
       >
-        <Image
-          src={PROFILE_ASSETS.PIN}
-          alt=""
-          width={PROFILE_SIZES.PIN_PX}
-          height={PROFILE_SIZES.PIN_PX}
-          unoptimized
+        <MapPin
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
           className="size-3.5 shrink-0"
         />
         {preview.location}

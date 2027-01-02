@@ -1,14 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { EllipsisVertical } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
-import {
-  PROMO_ASSETS,
-  PROMO_COPY,
-  PROMO_RULES,
-  PROMO_SIZES,
-} from "../promo-constants";
+import { DASHBOARD_ICON } from "../constants";
+import { PROMO_COPY, PROMO_RULES } from "../promo-constants";
 import type { PromoCodeRecord } from "../promo-data";
 import {
   PROMO_MENU_CLASSES,
@@ -42,12 +38,10 @@ export function PromoActionsMenu({
         aria-label={`Actions for ${promo.id}`}
         className={PROMO_MENU_TRIGGER_CLASSES}
       >
-        <Image
-          src={PROMO_ASSETS.DOTS}
-          alt=""
-          width={PROMO_SIZES.DOTS_PX}
-          height={PROMO_SIZES.DOTS_PX}
-          unoptimized
+        <EllipsisVertical
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="size-6"
         />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content

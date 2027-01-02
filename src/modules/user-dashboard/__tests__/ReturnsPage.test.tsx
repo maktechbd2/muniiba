@@ -45,7 +45,7 @@ describe("ReturnsPage", () => {
 
   it("switches to customer requests", () => {
     render(<ReturnsPage />);
-    fireEvent.click(screen.getByRole("button", { name: "Customer Request" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Customer Request" }));
     expect(screen.getByRole("columnheader", { name: "Customer" })).toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "Supplier" })).not.toBeInTheDocument();
     expect(screen.getByText("DIS-001")).toBeInTheDocument();
@@ -72,11 +72,15 @@ describe("ReturnsPage", () => {
     ).toHaveAttribute("href", "/account/returns/CUS-001");
   });
 
-  it("cancels a pending dispute after confirmation", () => {
+  it("cancels a pending dispute after confirmation", async () => {
     render(<ReturnsPage />);
     fireEvent.click(openMenu("DIS-001").getByRole("menuitem", { name: "Cancel" }));
-    fireEvent.click(screen.getByRole("button", { name: "Cancel Dispute" }));
-    expect(screen.getByText("Cancelled")).toBeInTheDocument();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Cancel Dispute" })
+    );
+    expect(
+      within(screen.getByRole("table")).getByText("Cancelled")
+    ).toBeInTheDocument();
   });
 
   it("opens the Figma raise dispute dialog", () => {

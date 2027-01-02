@@ -1,14 +1,12 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { DASHBOARD_ROUTES } from "../constants";
+import { ChevronDown, Funnel, Plus } from "lucide-react";
+import { DASHBOARD_ICON, DASHBOARD_ROUTES } from "../constants";
 import {
-  PROMO_ASSETS,
   PROMO_COPY,
   PROMO_IDS,
-  PROMO_SIZES,
   PROMO_STATUS_FILTERS,
   PROMO_TYPE_FILTERS,
 } from "../promo-constants";
@@ -29,12 +27,10 @@ interface PromoToolbarProps {
 export function PromoCreateButton() {
   return (
     <Link href={`${DASHBOARD_ROUTES.PROMO}/new`} className={PROMO_CREATE_BUTTON_CLASSES}>
-      <Image
-        src={PROMO_ASSETS.PLUS}
-        alt=""
-        width={PROMO_SIZES.PLUS_PX}
-        height={PROMO_SIZES.PLUS_PX}
-        unoptimized
+      <Plus
+        aria-hidden
+        strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+        className="size-5"
       />
       {PROMO_COPY.CREATE}
     </Link>
@@ -50,13 +46,10 @@ export function PromoFilters({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <div className="relative w-full sm:w-[136px]">
-        <Image
-          src={PROMO_ASSETS.FILTER}
-          alt=""
-          width={PROMO_SIZES.FILTER_PX}
-          height={PROMO_SIZES.FILTER_PX}
-          unoptimized
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
+        <Funnel
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
         />
         <select
           id={PROMO_IDS.STATUS_FILTER}
@@ -71,13 +64,10 @@ export function PromoFilters({
             </option>
           ))}
         </select>
-        <Image
-          src={PROMO_ASSETS.CHEVRON}
-          alt=""
-          width={PROMO_SIZES.CHEVRON_PX}
-          height={PROMO_SIZES.CHEVRON_PX}
-          unoptimized
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
+        <ChevronDown
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
         />
       </div>
       <div className="relative w-full sm:w-[149px]">
@@ -94,13 +84,10 @@ export function PromoFilters({
             </option>
           ))}
         </select>
-        <Image
-          src={PROMO_ASSETS.CHEVRON_ALT}
-          alt=""
-          width={PROMO_SIZES.CHEVRON_PX}
-          height={PROMO_SIZES.CHEVRON_PX}
-          unoptimized
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
+        <ChevronDown
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
         />
       </div>
     </div>

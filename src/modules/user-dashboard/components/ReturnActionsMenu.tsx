@@ -1,14 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { EllipsisVertical } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
-import {
-  RETURNS_ASSETS,
-  RETURNS_COPY,
-  RETURNS_RULES,
-  RETURNS_SIZES,
-} from "../returns-constants";
+import { DASHBOARD_ICON } from "../constants";
+import { RETURNS_COPY, RETURNS_RULES } from "../returns-constants";
 import type { DisputeRecord } from "../returns-data";
 import {
   RETURNS_MENU_CLASSES,
@@ -42,12 +38,9 @@ export function ReturnActionsMenu({
         aria-label={`Actions for ${disputeDisplayId(dispute)}`}
         className={RETURNS_MENU_TRIGGER_CLASSES}
       >
-        <Image
-          src={RETURNS_ASSETS.DOTS}
-          alt=""
-          width={RETURNS_SIZES.DOTS_PX}
-          height={RETURNS_SIZES.DOTS_PX}
-          unoptimized
+        <EllipsisVertical
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
           className="size-6"
         />
       </DropdownMenu.Trigger>

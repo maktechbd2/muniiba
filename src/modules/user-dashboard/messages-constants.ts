@@ -56,6 +56,4 @@ export const MESSAGES_ASSETS = {
   MARCUS: "/assets/user-dashboard/message-marcus.png",
   ISABELLE: "/assets/user-dashboard/message-isabelle.png",
   JAMES: "/assets/user-dashboard/message-james.png",
-  SEARCH: "/assets/user-dashboard/message-search.svg",
-  ATTACH: "/assets/user-dashboard/message-attach.svg",
 } as const;

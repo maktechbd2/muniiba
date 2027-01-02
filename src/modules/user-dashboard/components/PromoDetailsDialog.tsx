@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { Tag, X } from "lucide-react";
 import { Dialog } from "radix-ui";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  PROMO_ASSETS,
   PROMO_COPY,
   PROMO_DETAILS_TYPE_LABELS,
   PROMO_IDS,
-  PROMO_SIZES,
   PROMO_STATUS_LABELS,
 } from "../promo-constants";
 import type { PromoCodeRecord, PromoStatus } from "../promo-data";
@@ -126,23 +125,19 @@ export function PromoDetailsDialog({
                 aria-label={PROMO_COPY.CLOSE}
                 className={`${FOCUS_RING_CLASSES} inline-flex h-8 w-[33px] cursor-pointer items-center justify-center rounded-[4px] bg-[#f5f5f5]`}
               >
-                <Image
-                  src={PROMO_ASSETS.CLOSE}
-                  alt=""
-                  width={PROMO_SIZES.CLOSE_PX}
-                  height={PROMO_SIZES.CLOSE_PX}
-                  unoptimized
+                <X
+                  aria-hidden
+                  strokeWidth={DASHBOARD_ICON.CLOSE_STROKE_WIDTH}
+                  className="size-3.5"
                 />
               </Dialog.Close>
             </div>
             <div className={PROMO_DETAILS_NAME_CLASSES}>
               <div className="flex items-center gap-2">
-                <Image
-                  src={PROMO_ASSETS.TAG}
-                  alt=""
-                  width={PROMO_SIZES.TAG_PX}
-                  height={PROMO_SIZES.TAG_PX}
-                  unoptimized
+                <Tag
+                  aria-hidden
+                  strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                  className="size-4"
                 />
                 <p
                   className={`${POPPINS_CLASSES} text-[14px] leading-[normal] text-[#252628]`}
@@ -202,12 +197,10 @@ export function PromoDetailsDialog({
                     onClick={() => onRemoveListing(listing, index)}
                     className={`${FOCUS_RING_CLASSES} cursor-pointer`}
                   >
-                    <Image
-                      src={PROMO_ASSETS.CHIP_CLOSE}
-                      alt=""
-                      width={PROMO_SIZES.CHIP_CLOSE_PX}
-                      height={PROMO_SIZES.CHIP_CLOSE_PX}
-                      unoptimized
+                    <X
+                      aria-hidden
+                      strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+                      className="size-4"
                     />
                   </button>
                 </span>

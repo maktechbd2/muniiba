@@ -2,13 +2,14 @@
 
 import type { ChangeEvent, FormEvent } from "react";
 import Image from "next/image";
+import { Paperclip, Send } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
+import { DASHBOARD_ICON } from "../constants";
 import {
   RETURNS_ASSETS,
   RETURNS_COPY,
   RETURNS_IDS,
   RETURNS_RULES,
-  RETURNS_SIZES,
 } from "../returns-constants";
 import type { DisputeMessage } from "../returns-details-data";
 import {
@@ -96,12 +97,10 @@ export function DisputeThread({
             className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center"
           >
             <span className="sr-only">{RETURNS_COPY.ATTACH}</span>
-            <Image
-              src={RETURNS_ASSETS.ATTACH}
-              alt=""
-              width={RETURNS_SIZES.ATTACH_PX}
-              height={RETURNS_SIZES.ATTACH_PX}
-              unoptimized
+            <Paperclip
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="size-6"
             />
           </label>
           <input
@@ -130,12 +129,10 @@ export function DisputeThread({
             disabled={!canSend}
             className={RETURNS_SEND_BUTTON_CLASSES}
           >
-            <Image
-              src={RETURNS_ASSETS.SEND}
-              alt=""
-              width={RETURNS_SIZES.SEND_WIDTH_PX}
-              height={RETURNS_SIZES.SEND_HEIGHT_PX}
-              unoptimized
+            <Send
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="h-[25px] w-[22px]"
             />
           </button>
         </div>

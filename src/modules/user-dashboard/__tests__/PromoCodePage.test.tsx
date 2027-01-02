@@ -66,13 +66,13 @@ describe("PromoCodePage", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens the Figma promo details modal from the action menu", () => {
+  it("opens the Figma promo details modal from the action menu", async () => {
     render(<PromoCodePage />);
     fireEvent.click(
       openMenu("promo-01").getByRole("menuitem", { name: "View Details" })
     );
     expect(
-      screen.getByRole("heading", { name: "Promo Code Details" })
+      await screen.findByRole("heading", { name: "Promo Code Details" })
     ).toBeInTheDocument();
     const dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByText("Promo Code Name")).toBeInTheDocument();
@@ -110,12 +110,14 @@ describe("PromoCodePage", () => {
     ).toHaveAttribute("href", "/account/promo-code/promo-01");
   });
 
-  it("deletes a promo code after confirmation", () => {
+  it("deletes a promo code after confirmation", async () => {
     render(<PromoCodePage />);
     fireEvent.click(
       openMenu("promo-03").getByRole("menuitem", { name: "Delete" })
     );
-    fireEvent.click(screen.getByRole("button", { name: "Delete Promo Code" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Delete Promo Code" })
+    );
     expect(
       within(screen.getByRole("table")).queryByText("Expired")
     ).not.toBeInTheDocument();

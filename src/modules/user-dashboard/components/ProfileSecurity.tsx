@@ -1,12 +1,11 @@
 "use client";
 
 import type { ChangeEvent, FormEvent } from "react";
-import Image from "next/image";
+import { Shield } from "lucide-react";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  PROFILE_ASSETS,
   PROFILE_COPY,
   PROFILE_IDS,
-  PROFILE_SIZES,
 } from "../profile-constants";
 import {
   PROFILE_BUTTON_CLASSES,
@@ -88,12 +87,9 @@ export function ProfileSecurity({
             {PROFILE_COPY.SECURITY_SUBTITLE}
           </p>
         </div>
-        <Image
-          src={PROFILE_ASSETS.SHIELD}
-          alt=""
-          width={PROFILE_SIZES.SHIELD_PX}
-          height={PROFILE_SIZES.SHIELD_PX}
-          unoptimized
+        <Shield
+          aria-hidden
+          strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
           className="mt-0.5 size-6 shrink-0"
         />
       </div>

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { ChangeEvent } from "react";
+import { Search } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
+import { DASHBOARD_ICON } from "../constants";
 import {
-  MESSAGES_ASSETS,
   MESSAGES_COPY,
   MESSAGES_IDS,
   MESSAGES_SIZES,
@@ -116,13 +116,10 @@ export function ConversationList({
     >
       <div className="border-b border-[#e2e8f0] p-4">
         <div className="relative pb-3">
-          <Image
-            src={MESSAGES_ASSETS.SEARCH}
-            alt=""
-            width={MESSAGES_SIZES.SEARCH_ICON_WIDTH_PX}
-            height={MESSAGES_SIZES.SEARCH_ICON_HEIGHT_PX}
-            unoptimized
-            className="pointer-events-none absolute top-[9px] left-3 h-6 w-[15px]"
+          <Search
+            aria-hidden
+            strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+            className="pointer-events-none absolute top-[9px] left-3 size-5"
           />
           <label htmlFor={MESSAGES_IDS.SEARCH} className="sr-only">
             {MESSAGES_COPY.SEARCH_LABEL}

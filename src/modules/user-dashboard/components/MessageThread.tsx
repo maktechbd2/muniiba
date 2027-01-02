@@ -1,9 +1,7 @@
-import Image from "next/image";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Paperclip, Send } from "lucide-react";
 import type { ChangeEvent, FormEvent } from "react";
 import { cn } from "@/shared/utils/cn";
 import {
-  MESSAGES_ASSETS,
   MESSAGES_COPY,
   MESSAGES_IDS,
   MESSAGES_RULES,
@@ -170,12 +168,9 @@ export function MessageThread({
             className={MESSAGES_ICON_BUTTON_CLASSES}
           >
             <span className="sr-only">{MESSAGES_COPY.ATTACH}</span>
-            <Image
-              src={MESSAGES_ASSETS.ATTACH}
-              alt=""
-              width={MESSAGES_SIZES.ATTACH_ICON_PX}
-              height={MESSAGES_SIZES.ATTACH_ICON_PX}
-              unoptimized
+            <Paperclip
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
               className="size-5 sm:size-6"
             />
           </label>
@@ -205,7 +200,11 @@ export function MessageThread({
             disabled={!canSend}
             className={MESSAGES_SEND_BUTTON_CLASSES}
           >
-            ➤
+            <Send
+              aria-hidden
+              strokeWidth={DASHBOARD_ICON.STROKE_WIDTH}
+              className="size-5"
+            />
           </button>
         </div>
         {attachmentName ? (

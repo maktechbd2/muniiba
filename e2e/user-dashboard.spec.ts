@@ -15,14 +15,55 @@ const BREAKPOINTS = [
 ] as const;
 
 const SIDEBAR_MIN_WIDTH = 1024;
+const REACT_HOST_KEY_PREFIX = "__react";
+const DASHBOARD_MAIN_SELECTOR = "#main-content";
+
+async function waitForHydratedControl(page: Page) {
+  await expect
+    .poll(async () =>
+      page.evaluate(
+        ({ mainSelector, reactPrefix }) => {
+          const control =
+            document.querySelector(`${mainSelector} button`) ??
+            document.querySelector("header button");
+          return Boolean(
+            control &&
+              Object.keys(control).some((key) => key.startsWith(reactPrefix))
+          );
+        },
+        {
+          mainSelector: DASHBOARD_MAIN_SELECTOR,
+          reactPrefix: REACT_HOST_KEY_PREFIX,
+        }
+      )
+    )
+    .toBe(true);
+}
+
+async function openDashboardPath(page: Page, path: string) {
+  await page.goto(path, { waitUntil: "networkidle" });
+  await waitForHydratedControl(page);
+}
 
 async function signInAsDemo(page: Page) {
   await page.goto("/login", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Continue as demo user" }).click();
+  const demoLogin = page.getByRole("button", { name: "Continue as demo user" });
+  await expect(demoLogin).toBeVisible();
+  await expect
+    .poll(async () =>
+      demoLogin.evaluate(
+        (node, reactPrefix) =>
+          Object.keys(node).some((key) => key.startsWith(reactPrefix)),
+        REACT_HOST_KEY_PREFIX
+      )
+    )
+    .toBe(true);
+  await demoLogin.click();
   await expect(page).toHaveURL(/\/account\/orders$/);
   await expect(
     page.getByRole("heading", { level: 1, name: "My Orders" })
   ).toBeVisible();
+  await waitForHydratedControl(page);
 }
 
 test.describe("User dashboard: My Orders", () => {
@@ -58,6 +99,7 @@ test.describe("User dashboard: My Orders", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Order #LB-24081" })
     ).toBeVisible();
+    await waitForHydratedControl(page);
 
     await page.getByRole("link", { name: "Back to all orders" }).click();
     await expect(page).toHaveURL(/\/account\/orders$/);
@@ -80,6 +122,7 @@ test.describe("User dashboard: My Orders", () => {
     await expect(
       page.getByRole("heading", { name: "Notifications" })
     ).toBeVisible();
+    await waitForHydratedControl(page);
     await expect(
       page.getByText("Everything that happened on your account.")
     ).toBeVisible();
@@ -87,7 +130,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("unfollows a seller on the Following page", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/following", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/following");
     const card = page.getByRole("article").first();
     await card.getByRole("button", { name: /^Following / }).click();
     await expect(card.getByRole("button", { name: /^Follow / })).toBeVisible();
@@ -95,7 +138,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("deletes a customer review", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/reviews", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/reviews");
     await page.getByRole("button", { name: "Delete review by John Doe" }).click();
     await page.getByRole("button", { name: "Delete Review" }).click();
     await expect(page.getByText("Based on 183 reviews")).toBeVisible();
@@ -103,7 +146,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("filters and deletes listings", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/listings", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/listings");
     await page.getByLabel("Sort by:").selectOption("Dresses");
     await expect(page.getByRole("article")).toHaveCount(3);
     await page.getByRole("button", { name: /^Delete / }).first().click();
@@ -113,7 +156,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("shows the profile page and saves changes", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/profile", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/profile");
     await expect(
       page.getByRole("heading", { level: 1, name: "My Profile" })
     ).toBeAttached();
@@ -129,7 +172,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("shows disputes and opens the action menu", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/returns", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/returns");
     await expect(
       page.getByRole("heading", { level: 1, name: "Disputes Resolution" })
     ).toBeVisible();
@@ -145,7 +188,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("opens customer request dispute details", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/returns", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/returns");
     await page.getByRole("tab", { name: "Customer Request" }).click();
     await expect(page.getByRole("columnheader", { name: "Customer" })).toBeVisible();
     await page.getByRole("button", { name: "Actions for DIS-001" }).click();
@@ -165,7 +208,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("shows messages and sends a reply", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/messages", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/messages");
     await expect(
       page.getByRole("heading", { level: 1, name: "Messages" })
     ).toBeAttached();
@@ -174,12 +217,16 @@ test.describe("User dashboard: My Orders", () => {
     ).toBeVisible();
     await page.getByPlaceholder("Write a message...").fill("Thanks, Marcus.");
     await page.getByRole("button", { name: "Send message" }).click();
-    await expect(page.getByText("Thanks, Marcus.")).toBeVisible();
+    await expect(
+      page
+        .getByRole("region", { name: "Conversation" })
+        .getByText("Thanks, Marcus.")
+    ).toBeVisible();
   });
 
   test("shows earnings and commission details", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/earnings", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/earnings");
     await expect(
       page.getByRole("heading", { level: 1, name: "Earnings" })
     ).toBeVisible();
@@ -191,7 +238,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("updates a sale and opens its details", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/sales", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/sales");
     const actions = page.getByRole("button", { name: "Actions for ORD-1001" });
     await actions.click();
     await page.getByRole("menuitem", { name: "Shipped" }).click();
@@ -208,7 +255,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("publishes a new listing", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/add-listing", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/add-listing");
     const next = page.getByRole("button", { name: "Continue" });
     await page
       .getByLabel("Add product photo")
@@ -230,7 +277,7 @@ test.describe("User dashboard: My Orders", () => {
 
   test("removes a product from My Likes", async ({ page }) => {
     await signInAsDemo(page);
-    await page.goto("/account/likes", { waitUntil: "networkidle" });
+    await openDashboardPath(page, "/account/likes");
     const cards = page.getByRole("article");
     await expect(cards).toHaveCount(20);
     await cards
@@ -277,5 +324,63 @@ test.describe("User dashboard: My Orders", () => {
         await expect(page.getByRole("complementary")).toBeVisible();
       }
     });
+  }
+});
+
+const DASHBOARD_PAGES = [
+  { path: "/account/likes", heading: "My Likes" },
+  { path: "/account/following", heading: "Following" },
+  { path: "/account/reviews", heading: "Customer Reviews" },
+  { path: "/account/listings", heading: "My Listings" },
+  { path: "/account/add-listing", heading: "Add New Listing" },
+  { path: "/account/sales", heading: "Regular Customer Orders" },
+  { path: "/account/earnings", heading: "Earnings" },
+  { path: "/account/messages", heading: "Messages" },
+  { path: "/account/profile", heading: "My Profile" },
+  { path: "/account/returns", heading: "Disputes Resolution" },
+  { path: "/account/promo-code", heading: "Promo Code Management" },
+  { path: "/account/notifications", heading: "Notifications" },
+] as const;
+
+test.describe("User dashboard pages", () => {
+  test("marks a notification as read", async ({ page }) => {
+    await signInAsDemo(page);
+    await openDashboardPath(page, "/account/notifications");
+    await page
+      .getByRole("button", { name: "Unread. New Order Received" })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "New Order Received" })
+    ).toBeVisible();
+    await expect(page.getByRole("status")).toHaveText(
+      "Notification marked as read."
+    );
+  });
+
+  for (const dashboardPage of DASHBOARD_PAGES) {
+    for (const breakpoint of BREAKPOINTS) {
+      test(`${dashboardPage.heading} fits at ${breakpoint.name}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({
+          width: breakpoint.width,
+          height: breakpoint.height,
+        });
+        await signInAsDemo(page);
+        await openDashboardPath(page, dashboardPage.path);
+        await expect(
+          page.getByRole("heading", { level: 1, name: dashboardPage.heading })
+        ).toBeAttached();
+        await expect(
+          page.getByRole("navigation", { name: "Breadcrumb" })
+        ).toHaveCount(0);
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth
+        );
+        expect(hasOverflow).toBe(false);
+      });
+    }
   }
 });

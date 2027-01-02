@@ -1,8 +1,5 @@
-import Image from "next/image";
-import {
-  NOTIFICATIONS_ASSETS,
-  NOTIFICATIONS_SIZES,
-} from "../notifications-constants";
+import { Bell } from "lucide-react";
+import { DASHBOARD_ICON } from "../constants";
 import type { DashboardNotification } from "../notifications-data";
 import {
   NOTIFICATIONS_BODY_CLASSES,
@@ -38,12 +35,10 @@ export function NotificationItem({ item, onOpen }: NotificationItemProps) {
           <span className={NOTIFICATIONS_DOT_CLASSES} />
         </span>
         <span className={NOTIFICATIONS_ICON_CLASSES}>
-          <Image
-            src={NOTIFICATIONS_ASSETS.BELL}
-            alt=""
-            width={NOTIFICATIONS_SIZES.BELL_PX}
-            height={NOTIFICATIONS_SIZES.BELL_PX}
-            unoptimized
+          <Bell
+            aria-hidden
+            strokeWidth={DASHBOARD_ICON.THIN_STROKE_WIDTH}
+            className="size-[18px] text-[#5e7563]"
           />
         </span>
         <span className="flex min-w-0 flex-1 flex-col items-start">

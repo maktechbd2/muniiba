@@ -138,7 +138,11 @@ function PromoRow({
         data-label={PROMO_COPY.USED_COUNT}
         className={cn(PROMO_CELL_CLASSES, ROBOTO_CLASSES, "text-[16px] leading-6 text-[#373737]")}
       >
-        <span>{used.used}<span className="text-[#6c6969]">{used.limit}</span></span>
+        <span className="sr-only">{`${used.used}${used.limit}`}</span>
+        <span aria-hidden="true">
+          {used.used}
+          <span className="text-[#6c6969]">{used.limit}</span>
+        </span>
       </td>
       <td role="cell" data-label={PROMO_COPY.STATUS} className={PROMO_CELL_CLASSES}>
         <PromoBadge status={promo.status} />

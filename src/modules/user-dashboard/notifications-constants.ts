@@ -17,10 +17,6 @@ export const NOTIFICATIONS_COPY = {
   TIME: "8 minutes ago",
 } as const;
 
-export const NOTIFICATIONS_ASSETS = {
-  BELL: "/assets/user-dashboard/notification-bell.svg",
-} as const;
-
 export const NOTIFICATIONS_SIZES = {
   BELL_PX: 18,
   ICON_BOX_PX: 36,

@@ -134,34 +134,16 @@ export const RETURNS_EVIDENCE_TYPES = [
 export const RETURNS_EVIDENCE_ACCEPT = ".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4";
 
 export const RETURNS_SIZES = {
-  DOTS_PX: 24,
-  CHEVRON_PX: 21,
-  PLUS_PX: 24,
-  ATTACH_PX: 24,
-  SEND_WIDTH_PX: 22,
-  SEND_HEIGHT_PX: 25,
   ITEM_WIDTH_PX: 183,
   ITEM_HEIGHT_PX: 141,
-  ERROR_PX: 24,
-  ORDER_ARROW_WIDTH_PX: 12,
-  ORDER_ARROW_HEIGHT_PX: 24,
-  UPLOAD_PX: 44,
 } as const;
 
 export const RETURNS_ASSETS = {
-  DOTS: "/assets/user-dashboard/dispute-dots.svg",
-  CHEVRON: "/assets/user-dashboard/dispute-chevron.svg",
-  PLUS: "/assets/user-dashboard/dispute-plus.svg",
   MARBLE: "/assets/user-dashboard/dispute-item-marble.png",
   GRANITE: "/assets/user-dashboard/dispute-item-granite.png",
   EVIDENCE_WOOD: "/assets/user-dashboard/dispute-evidence-wood.png",
   EVIDENCE_ROOF: "/assets/user-dashboard/dispute-evidence-roof.png",
-  ATTACH: "/assets/user-dashboard/dispute-attach.svg",
-  SEND: "/assets/user-dashboard/dispute-send.svg",
   THREAD_LINE: "/assets/user-dashboard/dispute-thread-line.svg",
-  ERROR: "/assets/user-dashboard/dispute-error.svg",
-  ORDER_ARROW: "/assets/user-dashboard/dispute-order-arrow.svg",
-  UPLOAD: "/assets/user-dashboard/dispute-upload.svg",
 } as const;
 
 export const RETURNS_FILTERS = [
