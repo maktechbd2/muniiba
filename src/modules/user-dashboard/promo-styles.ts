@@ -55,11 +55,17 @@ export const PROMO_DIALOG_SCROLL_CLASSES =
 
 export const PROMO_FORM_LABEL_CLASSES = `${INTER_CLASSES} text-[14px] leading-5 font-medium text-[#364153]`;
 
-export const PROMO_FORM_FIELD_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} h-[42px] w-full rounded-[10px] border border-[#d1d5dc] bg-white px-4 text-[16px] text-[#0a0a0a]`;
+export const PROMO_FORM_FIELD_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} h-[42px] w-full rounded-[10px] border border-[#d1d5dc] bg-white px-4 text-[16px] leading-[normal] text-[#0a0a0a]`;
+
+export const PROMO_FORM_SELECT_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} h-[41px] w-full cursor-pointer appearance-none rounded-[10px] border border-[#d1d5dc] bg-white pr-10 pl-3 text-[14px] leading-5 font-medium text-[#1c1d1d]`;
+
+export const PROMO_FORM_DATE_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} flex h-[42px] w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#d1d5dc] bg-white px-[17px] py-[9px] text-[16px] leading-6 font-medium text-[#1e1f20]`;
 
 export const PROMO_TYPE_ACTIVE_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[52px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border-2 border-[#5e7563] bg-[#eff1ef] text-[16px] leading-6 font-medium text-[#5e7563]`;
 
 export const PROMO_TYPE_IDLE_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-[52px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border-2 border-[#d1d5dc] bg-transparent text-[16px] leading-6 font-medium text-[#364153]`;
+
+export const PROMO_BACK_LINK_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} inline-flex w-fit cursor-pointer items-center gap-2 self-start text-[14px] leading-5 font-medium text-[#5e7563]`;
 
 export const PROMO_CHIP_CLASSES = `${INTER_CLASSES} inline-flex items-center gap-2.5 rounded-full bg-[#ebecf0] px-2.5 py-[5px] text-[14px] leading-5 font-medium text-[#323f64]`;
 

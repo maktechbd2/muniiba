@@ -72,6 +72,7 @@ export const PROMO_COPY = {
   UNLIMITED: "Unlimited",
   APPLICABLE_CATEGORY: "Applicable Category",
   SELECT_LISTING: "Select listing",
+  FIGMA_LISTING_VALUE: "iPhone",
   CODE_REQUIRED: "Enter a promo code.",
   VALUE_REQUIRED: "Enter a discount value.",
   MIN_ORDER_REQUIRED: "Enter a minimum order amount.",

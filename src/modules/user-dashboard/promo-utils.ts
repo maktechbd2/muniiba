@@ -105,6 +105,28 @@ export function formatPromoDetailsExpiry(isoDate: string): string {
   return `${month}/${day}/${year}`;
 }
 
+export function formatPromoFormExpiry(isoDate: string): string {
+  return isoDate ? formatPromoDetailsExpiry(isoDate) : "";
+}
+
+export function isDefaultDetailsListings(
+  listings: readonly string[]
+): boolean {
+  return (
+    listings.length === PROMO_RULES.DEFAULT_LISTING_COUNT &&
+    listings.every((listing) => listing === PROMO_RULES.DEFAULT_LISTING)
+  );
+}
+
+function isUnchangedEditListings(listings: readonly string[]): boolean {
+  return (
+    listings.length === PROMO_RULES.EDIT_LISTINGS.length &&
+    listings.every(
+      (listing, index) => listing === PROMO_RULES.EDIT_LISTINGS[index]
+    )
+  );
+}
+
 export function formatPromoTypeLabel(type: PromoDiscountType): string {
   return PROMO_TYPE_LABELS[type];
 }
@@ -138,7 +160,9 @@ export function draftFromPromo(code: PromoCodeRecord): PromoDraft {
     usageLimit: code.usageLimit === null ? "" : String(code.usageLimit),
     isUnlimited: code.usageLimit === null,
     applicableCategory: code.applicableCategory,
-    listings: code.listings,
+    listings: isDefaultDetailsListings(code.listings)
+      ? PROMO_RULES.EDIT_LISTINGS
+      : code.listings,
   };
 }
 
@@ -197,6 +221,11 @@ export function promoFromDraft(
     expiryDate: draft.expiryDate,
     applicableUser: current?.applicableUser ?? PROMO_RULES.DEFAULT_USER,
     applicableCategory: draft.applicableCategory,
-    listings: draft.listings,
+    listings:
+      current &&
+      isDefaultDetailsListings(current.listings) &&
+      isUnchangedEditListings(draft.listings)
+        ? current.listings
+        : draft.listings,
   };
 }

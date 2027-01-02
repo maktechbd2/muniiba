@@ -6,6 +6,7 @@ import {
   filterPromoCodes,
   formatPromoDiscountValue,
   formatPromoExpiry,
+  formatPromoFormExpiry,
   formatPromoUsedCount,
   parsePromoStatusFilter,
   parsePromoTypeFilter,
@@ -109,6 +110,8 @@ describe("promo utils", () => {
       limit: "/100",
     });
     expect(formatPromoExpiry("2025-12-31")).toBe("Dec 31, 2025");
+    expect(formatPromoFormExpiry("2025-12-31")).toBe("12/31/2025");
+    expect(formatPromoFormExpiry("2026-04-27")).toBe("4/27/2026");
     expect(parsePromoStatusFilter("active")).toBe("active");
     expect(parsePromoTypeFilter("fixed")).toBe("fixed");
   });

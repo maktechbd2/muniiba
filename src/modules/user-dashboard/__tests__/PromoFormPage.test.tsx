@@ -38,8 +38,13 @@ describe("PromoFormPage", () => {
     expect(screen.getByLabelText("Discount Value")).toHaveValue("15");
     expect(screen.getByLabelText("Minimum Order Amount")).toHaveValue("20");
     expect(screen.getByLabelText("Usage Limit")).toHaveValue("100");
-    expect(screen.getByLabelText("Applicable Category")).toBeInTheDocument();
-    expect(screen.getByLabelText("Select listing")).toBeInTheDocument();
+    expect(screen.getByLabelText("Applicable Category")).toHaveValue("iPhone");
+    expect(screen.getByLabelText("Select listing")).toHaveDisplayValue("iPhone");
+    expect(screen.getByText("abayas for women")).toBeInTheDocument();
+    expect(screen.getByText("tops")).toBeInTheDocument();
+    expect(screen.queryByText("iPhone 16 plus")).not.toBeInTheDocument();
+    expect(screen.getByText("12/31/2025")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save Changes" })).toBeInTheDocument();
   });
 
   it("shows the create promo form", () => {
