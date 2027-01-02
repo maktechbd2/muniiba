@@ -6,6 +6,7 @@ import {
   PROMO_ASSETS,
   PROMO_COPY,
   PROMO_DETAILS_TYPE_LABELS,
+  PROMO_IDS,
   PROMO_SIZES,
   PROMO_STATUS_LABELS,
 } from "../promo-constants";
@@ -13,6 +14,17 @@ import type { PromoCodeRecord, PromoStatus } from "../promo-data";
 import {
   POPPINS_CLASSES,
   PROMO_CHIP_CLASSES,
+  PROMO_DETAILS_ACTIVE_LABEL_CLASSES,
+  PROMO_DETAILS_CHIPS_CLASSES,
+  PROMO_DETAILS_LISTING_CLASSES,
+  PROMO_DETAILS_NAME_CLASSES,
+  PROMO_DETAILS_ROW_CLASSES,
+  PROMO_DETAILS_ROWS_CLASSES,
+  PROMO_DETAILS_STATUS_BUTTON_CLASSES,
+  PROMO_DETAILS_STATUS_CLASSES,
+  PROMO_DETAILS_STATUS_WIDTH_CLASSES,
+  PROMO_DETAILS_VALUE_CLASSES,
+  PROMO_DETAILS_VALUE_MUTED_CLASSES,
   PROMO_DIALOG_CLASSES,
   PROMO_DIALOG_SCROLL_CLASSES,
   PROMO_OVERLAY_CLASSES,
@@ -25,7 +37,6 @@ import {
 } from "../promo-utils";
 import { useReturnFocus } from "../hooks/useReturnFocus";
 import { FOCUS_RING_CLASSES } from "../styles";
-import { PROMO_IDS } from "../promo-constants";
 
 interface PromoDetailsDialogProps {
   readonly promo: PromoCodeRecord | null;
@@ -37,14 +48,24 @@ interface PromoDetailsDialogProps {
 function DetailRow({
   label,
   value,
+  isEmphasized = false,
 }: {
   readonly label: string;
   readonly value: string;
+  readonly isEmphasized?: boolean;
 }) {
   return (
-    <p className={`${POPPINS_CLASSES} text-[14px] leading-[normal] text-[#252628]`}>
-      <span>{label} </span>
-      <span className="font-medium text-[#101010]">{value}</span>
+    <p className={PROMO_DETAILS_ROW_CLASSES}>
+      <span className="shrink-0">{label}</span>
+      <span
+        className={
+          isEmphasized
+            ? PROMO_DETAILS_VALUE_CLASSES
+            : PROMO_DETAILS_VALUE_MUTED_CLASSES
+        }
+      >
+        {value}
+      </span>
     </p>
   );
 }
@@ -52,23 +73,30 @@ function DetailRow({
 function StatusButton({
   label,
   isActive,
+  isWide = false,
+  widthClass,
   onClick,
 }: {
   readonly label: string;
   readonly isActive: boolean;
+  readonly isWide?: boolean;
+  readonly widthClass: string;
   readonly onClick: () => void;
 }) {
   return (
     <button
       type="button"
+      aria-pressed={isActive}
       onClick={onClick}
-      className={`${POPPINS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex cursor-pointer items-center justify-center rounded-[2px] border px-[17px] py-1 text-[16px] capitalize shadow-[0px_2px_9.7px_0px_#0000001a] ${
+      className={`${PROMO_DETAILS_STATUS_BUTTON_CLASSES} ${widthClass} ${
         isActive
           ? "border-[#9a9999] font-medium text-[#727272]"
           : "border-[#969696] text-[#4b4949]"
       }`}
     >
-      {label}
+      <span className={isWide ? PROMO_DETAILS_ACTIVE_LABEL_CLASSES : undefined}>
+        {label}
+      </span>
     </button>
   );
 }
@@ -87,7 +115,7 @@ export function PromoDetailsDialog({
       <Dialog.Overlay className={PROMO_OVERLAY_CLASSES} />
       {promo ? (
         <Dialog.Content {...returnFocus} className={PROMO_DIALOG_CLASSES}>
-          <div className={`${PROMO_DIALOG_SCROLL_CLASSES} gap-5`}>
+          <div className={PROMO_DIALOG_SCROLL_CLASSES}>
             <div className="flex items-center justify-between gap-3">
               <Dialog.Title
                 className={`${POPPINS_CLASSES} text-[20px] leading-[normal] font-semibold text-[#050609]`}
@@ -107,7 +135,7 @@ export function PromoDetailsDialog({
                 />
               </Dialog.Close>
             </div>
-            <div className="flex flex-col gap-1">
+            <div className={PROMO_DETAILS_NAME_CLASSES}>
               <div className="flex items-center gap-2">
                 <Image
                   src={PROMO_ASSETS.TAG}
@@ -116,26 +144,33 @@ export function PromoDetailsDialog({
                   height={PROMO_SIZES.TAG_PX}
                   unoptimized
                 />
-                <p className={`${POPPINS_CLASSES} text-[14px] text-[#252628]`}>
+                <p
+                  className={`${POPPINS_CLASSES} text-[14px] leading-[normal] text-[#252628]`}
+                >
                   {PROMO_COPY.DETAILS_NAME}
                 </p>
               </div>
-              <p className={`${POPPINS_CLASSES} text-[18px] font-semibold text-[#050609]`}>
+              <p
+                className={`${POPPINS_CLASSES} text-[18px] leading-[normal] font-semibold text-[#050609]`}
+              >
                 {promo.code}
               </p>
             </div>
-            <div className="flex max-w-[343px] flex-col gap-3">
+            <div className={PROMO_DETAILS_ROWS_CLASSES}>
               <DetailRow
                 label={PROMO_COPY.DETAILS_TYPE}
                 value={PROMO_DETAILS_TYPE_LABELS[promo.discountType]}
+                isEmphasized
               />
               <DetailRow
                 label={PROMO_COPY.DETAILS_VALUE}
                 value={formatPromoDiscountValue(promo)}
+                isEmphasized
               />
               <DetailRow
                 label={PROMO_COPY.DETAILS_MIN_ORDER}
                 value={formatPromoMinOrder(promo)}
+                isEmphasized
               />
               <DetailRow
                 label={PROMO_COPY.DETAILS_EXPIRY}
@@ -154,50 +189,54 @@ export function PromoDetailsDialog({
                 value={promo.applicableCategory}
               />
             </div>
-            <div className="flex flex-col gap-2">
-              <p className={`${POPPINS_CLASSES} text-[14px] text-[#252628]`}>
-                {PROMO_COPY.DETAILS_LISTING}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {promo.listings.map((listing, index) => (
-                  <span key={`${listing}-${index}`} className={PROMO_CHIP_CLASSES}>
-                    {listing}
-                    <button
-                      type="button"
-                      aria-label={`${PROMO_COPY.REMOVE_LISTING} ${listing}`}
-                      onClick={() => onRemoveListing(listing, index)}
-                      className={`${FOCUS_RING_CLASSES} cursor-pointer`}
-                    >
-                      <Image
-                        src={PROMO_ASSETS.CHIP_CLOSE}
-                        alt=""
-                        width={PROMO_SIZES.CHIP_CLOSE_PX}
-                        height={PROMO_SIZES.CHIP_CLOSE_PX}
-                        unoptimized
-                      />
-                    </button>
-                  </span>
-                ))}
-              </div>
+            <p className={PROMO_DETAILS_LISTING_CLASSES}>
+              {PROMO_COPY.DETAILS_LISTING}
+            </p>
+            <div className={PROMO_DETAILS_CHIPS_CLASSES}>
+              {promo.listings.map((listing, index) => (
+                <span key={`${listing}-${index}`} className={PROMO_CHIP_CLASSES}>
+                  {listing}
+                  <button
+                    type="button"
+                    aria-label={`${PROMO_COPY.REMOVE_LISTING} ${listing}`}
+                    onClick={() => onRemoveListing(listing, index)}
+                    className={`${FOCUS_RING_CLASSES} cursor-pointer`}
+                  >
+                    <Image
+                      src={PROMO_ASSETS.CHIP_CLOSE}
+                      alt=""
+                      width={PROMO_SIZES.CHIP_CLOSE_PX}
+                      height={PROMO_SIZES.CHIP_CLOSE_PX}
+                      unoptimized
+                    />
+                  </button>
+                </span>
+              ))}
             </div>
-            <div className="flex flex-col gap-3.5">
-              <p className={`${POPPINS_CLASSES} text-[18px] font-semibold text-[#050609]`}>
+            <div className={PROMO_DETAILS_STATUS_CLASSES}>
+              <p
+                className={`${POPPINS_CLASSES} text-[18px] leading-[normal] font-semibold text-[#050609]`}
+              >
                 {PROMO_COPY.UPDATE_STATUS}
               </p>
               <div className="flex flex-wrap gap-2">
                 <StatusButton
                   label={PROMO_STATUS_LABELS.active}
                   isActive={promo.status === "active"}
+                  isWide
+                  widthClass={PROMO_DETAILS_STATUS_WIDTH_CLASSES.active}
                   onClick={() => onStatusChange("active")}
                 />
                 <StatusButton
                   label={PROMO_STATUS_LABELS.disabled}
                   isActive={promo.status === "disabled"}
+                  widthClass={PROMO_DETAILS_STATUS_WIDTH_CLASSES.disabled}
                   onClick={() => onStatusChange("disabled")}
                 />
                 <StatusButton
                   label={PROMO_COPY.EXPIRY_STATUS}
                   isActive={promo.status === "expired"}
+                  widthClass={PROMO_DETAILS_STATUS_WIDTH_CLASSES.expired}
                   onClick={() => onStatusChange("expired")}
                 />
               </div>

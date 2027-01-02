@@ -77,7 +77,30 @@ describe("PromoCodePage", () => {
     const dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByText("Promo Code Name")).toBeInTheDocument();
     expect(dialog.getByText("OLD2025")).toBeInTheDocument();
+    expect(dialog.getByText("Discount Type:")).toBeInTheDocument();
+    expect(dialog.getByText("Perchantage")).toBeInTheDocument();
+    expect(dialog.getByText("Discount Value:")).toBeInTheDocument();
+    expect(dialog.getByText("15%")).toBeInTheDocument();
+    expect(dialog.getByText("Minimum Order:")).toBeInTheDocument();
+    expect(dialog.getByText("$20")).toBeInTheDocument();
+    expect(dialog.getByText("Expiry Date:")).toBeInTheDocument();
+    expect(dialog.getByText("12/31/2025")).toBeInTheDocument();
+    expect(dialog.getByText("Usage Limited:")).toBeInTheDocument();
+    expect(dialog.getByText("100")).toBeInTheDocument();
+    expect(dialog.getByText("Applicable User:")).toBeInTheDocument();
+    expect(dialog.getByText("New User")).toBeInTheDocument();
+    expect(dialog.getByText("Applicable Category:")).toBeInTheDocument();
+    expect(dialog.getByText("iPhone")).toBeInTheDocument();
+    expect(dialog.getByText("Applicable Listing")).toBeInTheDocument();
+    expect(dialog.getAllByText("iPhone 16 plus")).toHaveLength(10);
     expect(dialog.getByText("Update Order Status")).toBeInTheDocument();
+    expect(dialog.getByRole("button", { name: "Active" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    expect(dialog.getByRole("button", { name: "Disabled" })).toBeInTheDocument();
+    expect(dialog.getByRole("button", { name: "Expiry" })).toBeInTheDocument();
+    expect(dialog.getByRole("button", { name: "Close" })).toBeInTheDocument();
   });
 
   it("links edit from the action menu", () => {

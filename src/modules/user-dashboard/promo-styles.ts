@@ -53,6 +53,33 @@ export const PROMO_DIALOG_CLASSES =
 export const PROMO_DIALOG_SCROLL_CLASSES =
   "flex max-h-[calc(100dvh-32px)] w-full flex-col overflow-y-auto px-4 py-5 [scrollbar-width:none] sm:px-[27px] sm:py-7 [&::-webkit-scrollbar]:hidden";
 
+export const PROMO_DETAILS_NAME_CLASSES = "mt-3 flex flex-col gap-1";
+
+export const PROMO_DETAILS_ROWS_CLASSES =
+  "mt-3 flex w-full max-w-[343px] flex-col gap-3";
+
+export const PROMO_DETAILS_ROW_CLASSES = `${POPPINS_CLASSES} flex w-full items-start justify-between gap-4 text-[14px] leading-[normal] text-[#252628]`;
+
+export const PROMO_DETAILS_VALUE_CLASSES = "text-right font-medium text-[#101010]";
+
+export const PROMO_DETAILS_VALUE_MUTED_CLASSES = "text-right font-medium";
+
+export const PROMO_DETAILS_LISTING_CLASSES = `${POPPINS_CLASSES} mt-3 text-[14px] leading-[normal] text-[#252628]`;
+
+export const PROMO_DETAILS_CHIPS_CLASSES = "mt-2 flex flex-wrap gap-1.5";
+
+export const PROMO_DETAILS_STATUS_CLASSES = "mt-6 flex flex-col gap-3.5";
+
+export const PROMO_DETAILS_STATUS_BUTTON_CLASSES = `${POPPINS_CLASSES} ${FOCUS_RING_CLASSES} inline-flex h-8 cursor-pointer items-center justify-center rounded-[2px] border px-[17px] text-[16px] leading-[normal] capitalize shadow-[0px_2px_9.7px_0px_#0000001a]`;
+
+export const PROMO_DETAILS_ACTIVE_LABEL_CLASSES = "w-[75px] text-center";
+
+export const PROMO_DETAILS_STATUS_WIDTH_CLASSES = {
+  active: "w-[109px]",
+  disabled: "w-[104px]",
+  expired: "w-[80px]",
+} as const;
+
 export const PROMO_FORM_LABEL_CLASSES = `${INTER_CLASSES} text-[14px] leading-5 font-medium text-[#364153]`;
 
 export const PROMO_FORM_FIELD_CLASSES = `${INTER_CLASSES} ${FOCUS_RING_CLASSES} h-[42px] w-full rounded-[10px] border border-[#d1d5dc] bg-white px-4 text-[16px] leading-[normal] text-[#0a0a0a]`;
